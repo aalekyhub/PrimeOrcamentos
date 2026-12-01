@@ -11,18 +11,29 @@ interface CompanyHeaderOptions {
   subtitle?: string;
 }
 
+/** (62) 99993-2676: telefone de 10 ou 11 dígitos com hífen; outros formatos ficam como estão. */
+const formatPhone = (phone: string) => {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length === 11) return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  if (digits.length === 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  return phone;
+};
+
 /**
  * Cabeçalho único dos documentos: logo com divisória, nome da empresa em uma linha,
- * CNPJ | Inscrição Municipal e FONE e endereço. Orçamento, contrato e O.S. usam este.
+ * CNPJ | Inscrição Municipal, e endereço | FONE. Orçamento, contrato e O.S. usam este.
  */
 export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, subtitle }: CompanyHeaderOptions) => {
-  const registrationLines = [
-    [
-      company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
-      company.municipalRegistration ? `INSCRIÇÃO MUNICIPAL: ${escapeHtml(company.municipalRegistration)}` : ''
-    ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;'),
-    company.phone ? `FONE: ${escapeHtml(company.phone)}` : ''
-  ].filter(Boolean);
+  const registration = [
+    company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
+    company.municipalRegistration ? `INSCRIÇÃO MUNICIPAL: ${escapeHtml(company.municipalRegistration)}` : ''
+  ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;');
+
+  // Endereço e telefone na mesma linha; se faltar espaço, o telefone quebra junto, sem partir ao meio.
+  const addressLine = [
+    company.address ? escapeHtml(company.address) : '',
+    company.phone ? `<span style="white-space:nowrap;">FONE: ${escapeHtml(formatPhone(company.phone))}</span>` : ''
+  ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;');
 
   return `
     <div class="report-header" style="${containerStyle}">
@@ -42,14 +53,14 @@ export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, sub
                         ${subtitle}
                     </p>
                     ` : ''}
-                    ${registrationLines.length ? `
+                    ${registration ? `
                     <p style="margin: 5px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.5;">
-                        ${registrationLines.join('<br>')}
+                        ${registration}
                     </p>
                     ` : ''}
-                    ${company.address ? `
-                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
-                        ${escapeHtml(company.address)}
+                    ${addressLine ? `
+                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4; text-transform: uppercase;">
+                        ${addressLine}
                     </p>
                     ` : ''}
                 </td>
