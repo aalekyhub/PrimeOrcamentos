@@ -21,7 +21,7 @@ const formatPhone = (phone: string) => {
 
 /**
  * Cabeçalho único dos documentos: logo com divisória, nome da empresa em uma linha,
- * CNPJ | Inscrição Municipal, e endereço | FONE. Orçamento, contrato e O.S. usam este.
+ * CNPJ | Inscrição Municipal, endereço e FONE, cada um em sua linha. Orçamento, contrato e O.S. usam este.
  */
 export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, subtitle }: CompanyHeaderOptions) => {
   const registration = [
@@ -29,11 +29,7 @@ export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, sub
     company.municipalRegistration ? `INSCRIÇÃO MUNICIPAL: ${escapeHtml(company.municipalRegistration)}` : ''
   ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;');
 
-  // Endereço e telefone na mesma linha; se faltar espaço, o telefone quebra junto, sem partir ao meio.
-  const addressLine = [
-    company.address ? escapeHtml(company.address) : '',
-    company.phone ? `<span style="white-space:nowrap;">FONE: ${escapeHtml(formatPhone(company.phone))}</span>` : ''
-  ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;');
+  const phoneLine = company.phone ? `FONE: ${escapeHtml(formatPhone(company.phone))}` : '';
 
   return `
     <div class="report-header" style="${containerStyle}">
@@ -58,9 +54,14 @@ export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, sub
                         ${registration}
                     </p>
                     ` : ''}
-                    ${addressLine ? `
-                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4; text-transform: uppercase;">
-                        ${addressLine}
+                    ${company.address ? `
+                    <p style="margin: 5px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4;">
+                        ${escapeHtml(company.address)}
+                    </p>
+                    ` : ''}
+                    ${phoneLine ? `
+                    <p style="margin: 1px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4;">
+                        ${phoneLine}
                     </p>
                     ` : ''}
                 </td>
