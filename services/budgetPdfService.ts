@@ -33,11 +33,11 @@ export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProf
                     <table style="width:100%; border-collapse:collapse;">
                         <tr>
                             ${company.logo ? `
-                            <td style="width:100px; vertical-align:middle; padding:0 14px 0 0;">
+                            <td style="width:100px; vertical-align:top; padding:0 14px 0 0;">
                                 <img src="${company.logo}" style="height: ${company.logoSize || 80}px; max-width: 250px; object-fit: contain;">
                             </td>
                             ` : ''}
-                            <td style="vertical-align:middle; padding:0;">
+                            <td style="vertical-align:top; padding:0;">
                                 <h1 style="font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0 0 3px 0; text-transform: uppercase;">
                                     ${escapeHtml(company.name)}
                                 </h1>
