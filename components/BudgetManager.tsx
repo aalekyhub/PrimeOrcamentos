@@ -11,7 +11,8 @@ import {
   ChevronUp,
   ChevronDown,
   GripVertical,
-  ScrollText
+  ScrollText,
+  FileUp
 } from 'lucide-react';
 import { ServiceOrder, OrderStatus, Customer, ServiceItem, CatalogService, CompanyProfile, DescriptionBlock, UserAccount } from '../types';
 import { useNotify } from './ToastProvider';
@@ -24,6 +25,7 @@ import BudgetDescriptionEditor from './budget/BudgetDescriptionEditor';
 import BudgetSummarySidebar from './budget/BudgetSummarySidebar';
 import ReportPreview from './ReportPreview';
 import BillingModal from './budget/BillingModal';
+import ImportPdfModal, { PdfImportResult } from './budget/ImportPdfModal';
 import { getTodayIsoDate, addDaysToDate } from '../services/dateService';
 import { generateBudgetReportHtml } from '../services/budgetPdfService';
 import { getContractHtml, getMaintenanceContractHtml } from '../services/contractPdfService';
@@ -98,6 +100,7 @@ const BudgetManager: React.FC<Props> = ({
   const [bdiRate, setBdiRate] = useState<string | number>(0);
   const [inssRate, setInssRate] = useState<string | number>(0);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [showPdfImport, setShowPdfImport] = useState(false);
   const [importSearch, setImportSearch] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedCatalogId, setSelectedCatalogId] = useState('');
@@ -272,6 +275,35 @@ const BudgetManager: React.FC<Props> = ({
     bdiRate,
     inssRate
   ]);
+
+  // Acrescenta ao orçamento o que foi conferido na importação do PDF; nada do que já existe é apagado.
+  const handlePdfImport = useCallback((result: PdfImportResult) => {
+    const stamp = Date.now();
+    setItems(prev => [
+      ...prev,
+      ...result.items.map((item, index): ServiceItem => ({
+        id: `ITEM-${stamp}-${index}`,
+        description: item.description,
+        quantity: item.quantity,
+        unitPrice: 0,
+        unit: item.unit,
+        type: 'Serviço'
+      }))
+    ]);
+
+    if (result.descriptionHtml) {
+      const block: DescriptionBlock = { id: `BLK-${stamp}`, type: 'text', content: result.descriptionHtml };
+      setDescriptionBlocks(prev => {
+        const onlyEmptyText = prev.every(b => b.type === 'text' && !b.content.replace(/<[^>]*>/g, '').trim());
+        return onlyEmptyText ? [block] : [...prev, block];
+      });
+    }
+
+    if (result.title) setProposalTitle(prev => (prev.trim() ? prev : result.title));
+
+    setShowPdfImport(false);
+    notify(`${result.items.length} ${result.items.length === 1 ? 'item importado' : 'itens importados'}. Agora preencha os preços.`);
+  }, [notify]);
 
   const handleAddItem = useCallback(() => {
     if (!currentDesc.trim()) {
@@ -626,6 +658,11 @@ const BudgetManager: React.FC<Props> = ({
                     ID: {editingBudgetId}
                   </div>
                 )}
+                {(!editingBudgetId || isAdmin) && (
+                  <button onClick={() => setShowPdfImport(true)} className="bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all">
+                    <FileUp className="w-4 h-4" /> Importar PDF
+                  </button>
+                )}
                 {!editingBudgetId && (
                   <button onClick={() => setShowImportModal(true)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all">
                     <Database className="w-4 h-4" /> Importar de Existente
@@ -880,6 +917,10 @@ const BudgetManager: React.FC<Props> = ({
             notify(`Orçamento faturado com sucesso!`);
           }}
         />
+      )}
+
+      {showPdfImport && (
+        <ImportPdfModal onClose={() => setShowPdfImport(false)} onImport={handlePdfImport} />
       )}
 
       {showPaymentModal && (
