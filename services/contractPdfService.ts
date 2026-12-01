@@ -32,7 +32,7 @@ const buildContractHeaderHtml = (
     <div style="background:#f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #dbeafe;">
       <h4 style="font-size:10px; font-weight:900; color:#3b82f6; text-transform:uppercase; letter-spacing:1px; margin:0 0 2mm 0;">CONTRATADA</h4>
       <p style="font-size:14px; font-weight:900; color:#0f172a; text-transform:uppercase; margin:0;">${escapeHtml(company.name)}</p>
-      <p style="font-size:11px; font-weight:600; color:#64748b; margin:1mm 0 0 0;">CNPJ: ${escapeHtml(company.cnpj || "")}${company.municipalRegistration ? ` | INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : ""}</p>
+      <p style="font-size:11px; font-weight:600; color:#64748b; margin:1mm 0 0 0;">CNPJ: ${escapeHtml(company.cnpj || "")}${company.municipalRegistration ? ` | INSCRIÇÃO MUNICIPAL: ${escapeHtml(company.municipalRegistration)}` : ""}</p>
       <p style="font-size:11px; font-weight:600; color:#64748b; margin:0;">${escapeHtml(company.address || "")}</p>
     </div>
     <div style="background:#f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #dbeafe;">

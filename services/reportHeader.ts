@@ -13,12 +13,14 @@ interface CompanyHeaderOptions {
 
 /**
  * Cabeçalho único dos documentos: logo com divisória, nome da empresa em uma linha,
- * CNPJ / INSC. MUN. / FONE em lista e endereço. Orçamento, contrato e O.S. usam este.
+ * CNPJ | Inscrição Municipal e FONE e endereço. Orçamento, contrato e O.S. usam este.
  */
 export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, subtitle }: CompanyHeaderOptions) => {
   const registrationLines = [
-    company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
-    company.municipalRegistration ? `INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : '',
+    [
+      company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
+      company.municipalRegistration ? `INSCRIÇÃO MUNICIPAL: ${escapeHtml(company.municipalRegistration)}` : ''
+    ].filter(Boolean).join('&nbsp;&nbsp;|&nbsp;&nbsp;'),
     company.phone ? `FONE: ${escapeHtml(company.phone)}` : ''
   ].filter(Boolean);
 
