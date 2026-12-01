@@ -50,17 +50,17 @@ export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, sub
                     </p>
                     ` : ''}
                     ${registration ? `
-                    <p style="margin: 5px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.5;">
+                    <p style="margin: 3px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.25; text-transform: uppercase;">
                         ${registration}
                     </p>
                     ` : ''}
                     ${company.address ? `
-                    <p style="margin: 5px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4;">
+                    <p style="margin: 1px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.25; text-transform: uppercase;">
                         ${escapeHtml(company.address)}
                     </p>
                     ` : ''}
                     ${phoneLine ? `
-                    <p style="margin: 1px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.4;">
+                    <p style="margin: 0; font-size: 8.5px; color: #000; font-weight: 600; line-height: 1.25; text-transform: uppercase;">
                         ${phoneLine}
                     </p>
                     ` : ''}
