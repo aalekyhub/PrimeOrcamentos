@@ -2,6 +2,7 @@
 import { ServiceOrder, ServiceItem, CompanyProfile, DescriptionBlock } from '../types';
 import { escapeHtml, toNumber, roundMoney, formatMoney } from './formatUtils';
 import { financeUtils } from './financeUtils';
+import { buildCompanyHeaderHtml } from './reportHeader';
 
 // Helper to format dates
 const formatDate = (dateStr?: string) => {
@@ -25,37 +26,10 @@ export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProf
       ).toISOString()
     );
 
-  const registrationLines = [
-    company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
-    company.municipalRegistration ? `INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : '',
-    company.phone ? `FONE: ${escapeHtml(company.phone)}` : ''
-  ].filter(Boolean);
-
-  return `
-    <div class="report-header" style="padding-bottom:18px; border-bottom:2px solid #000; margin-bottom:18px;">
-        <table style="width:100%; border-collapse:collapse;">
-            <tr>
-                ${company.logo ? `
-                <td style="width:1%; vertical-align:middle; padding:0 16px 0 0;">
-                    <img src="${company.logo}" style="display:block; width:auto; height:auto; max-height:${company.logoSize || 80}px; max-width:200px; object-fit:contain;">
-                </td>
-                ` : ''}
-                <td style="vertical-align:middle; padding:0 0 0 ${company.logo ? '16px' : '0'}; ${company.logo ? 'border-left:2px solid #e2e8f0;' : ''}">
-                    <h1 style="font-size: 13px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0; text-transform: uppercase; white-space: nowrap;">
-                        ${escapeHtml(company.name)}
-                    </h1>
-                    ${registrationLines.length ? `
-                    <p style="margin: 5px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.5;">
-                        ${registrationLines.join('<br>')}
-                    </p>
-                    ` : ''}
-                    ${company.address ? `
-                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
-                        ${escapeHtml(company.address)}
-                    </p>
-                    ` : ''}
-                </td>
-                <td style="width:1%; vertical-align:top; text-align:right; white-space:nowrap; padding:0 0 0 16px;">
+  return buildCompanyHeaderHtml({
+    company,
+    containerStyle: 'padding-bottom:18px; border-bottom:2px solid #000; margin-bottom:18px;',
+    rightHtml: `
                     <p style="margin: 0; font-size: 20px; font-weight: 900; color: #2563eb; line-height: 1.1;">
                         ${budget.id}
                     </p>
@@ -64,11 +38,8 @@ export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProf
                     </p>
                     <p style="margin: 2px 0 0 0; font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase;">
                         VALIDADE: ${vDate}
-                    </p>
-                </td>
-            </tr>
-        </table>
-    </div>`;
+                    </p>`
+  });
 };
 
 export const buildBudgetFooterHtml = (company: CompanyProfile) => {

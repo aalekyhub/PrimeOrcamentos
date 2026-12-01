@@ -1,35 +1,20 @@
 import { ServiceOrder, CompanyProfile, DescriptionBlock, ServiceItem } from '../types';
 import { financeUtils } from './financeUtils';
 import { escapeHtml, formatDateBR as formatDate } from './formatUtils';
+import { buildCompanyHeaderHtml } from './reportHeader';
 
 // Modular Header for OS
 export const buildOsHeaderHtml = (order: ServiceOrder, company: CompanyProfile, title: string) => {
-    return `
-    <div class="report-header" style="padding: 10mm 0 8mm 0; border-bottom: 4px solid #0f172a; margin-bottom: 10mm;">
-        <table style="width:100%; border-collapse:collapse; table-layout: fixed;">
-            <tr>
-                <td style="width:72%; vertical-align:top; padding:0;">
-                    <table style="width:100%; border-collapse:collapse;">
-                        <tr>
-                            <td style="width:105px; vertical-align:middle; padding:0 18px 0 0;">
-                                ${company.logo ? `<img src="${company.logo}" style="max-height: 85px; max-width: 250px; object-fit: contain;">` : '<div style="font-weight:900; font-size:36px; color:#2563eb;">PO</div>'}
-                            </td>
-                            <td style="vertical-align:middle; padding:0;">
-                                <h1 style="font-size:20px; font-weight:900; color:#0f172a; margin:0 0 1mm 0; text-transform:uppercase; letter-spacing:-0.8px;">${escapeHtml(company.name)}</h1>
-                                <p style="font-size:11px; font-weight:800; color:#2563eb; text-transform:uppercase; letter-spacing:1px; margin:0 0 2mm 0;">${title}</p>
-                                <p style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:-0.3px; margin:0;">${escapeHtml(company.cnpj || '')} | ${escapeHtml(company.phone || '')}</p>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-                <td style="width:28%; vertical-align:top; text-align:right; padding:0;">
+    return buildCompanyHeaderHtml({
+        company,
+        subtitle: title,
+        containerStyle: 'padding: 10mm 0 8mm 0; border-bottom: 4px solid #0f172a; margin-bottom: 10mm;',
+        rightHtml: `
                     <div style="background:#2563eb; color:white; padding:3mm 5mm; border-radius:3mm; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4mm; display:inline-block; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">ORDEM DE SERVIÇO</div>
                     <p style="font-size:26px; font-weight:900; color:#0f172a; letter-spacing:-1.2px; margin:0 0 1mm 0; white-space:nowrap; line-height: 1;">${order.id}</p>
                     <p style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:1px; text-align:right; margin:8px 0 0 0;">ABERTURA: ${formatDate(order.createdAt || '')}</p>
-                </td>
-            </tr>
-        </table>
-    </div>`;
+                `
+    });
 };
 
 // Modular Boxes for Customer and Details

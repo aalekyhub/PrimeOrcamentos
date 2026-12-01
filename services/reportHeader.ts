@@ -1,0 +1,60 @@
+import { CompanyProfile } from '../types';
+import { escapeHtml } from './formatUtils';
+
+interface CompanyHeaderOptions {
+  company: CompanyProfile;
+  /** Conteúdo da coluna da direita (número do documento, datas...). */
+  rightHtml: string;
+  /** Estilo do contêiner (espaçamentos e linha inferior), que varia por documento. */
+  containerStyle: string;
+  /** Linha azul opcional abaixo do nome (ex.: tipo do documento). */
+  subtitle?: string;
+}
+
+/**
+ * Cabeçalho único dos documentos: logo com divisória, nome da empresa em uma linha,
+ * CNPJ / INSC. MUN. / FONE em lista e endereço. Orçamento, contrato e O.S. usam este.
+ */
+export const buildCompanyHeaderHtml = ({ company, rightHtml, containerStyle, subtitle }: CompanyHeaderOptions) => {
+  const registrationLines = [
+    company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
+    company.municipalRegistration ? `INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : '',
+    company.phone ? `FONE: ${escapeHtml(company.phone)}` : ''
+  ].filter(Boolean);
+
+  return `
+    <div class="report-header" style="${containerStyle}">
+        <table style="width:100%; border-collapse:collapse;">
+            <tr>
+                ${company.logo ? `
+                <td style="width:1%; vertical-align:middle; padding:0 16px 0 0;">
+                    <img src="${company.logo}" style="display:block; width:auto; height:auto; max-height:${company.logoSize || 80}px; max-width:200px; object-fit:contain;">
+                </td>
+                ` : ''}
+                <td style="vertical-align:middle; padding:0 0 0 ${company.logo ? '16px' : '0'}; ${company.logo ? 'border-left:2px solid #e2e8f0;' : ''}">
+                    <h1 style="font-size: 13px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0; text-transform: uppercase; white-space: nowrap;">
+                        ${escapeHtml(company.name)}
+                    </h1>
+                    ${subtitle ? `
+                    <p style="margin: 3px 0 0 0; font-size: 10px; font-weight: 800; color: #2563eb; text-transform: uppercase; letter-spacing: 0.04em;">
+                        ${subtitle}
+                    </p>
+                    ` : ''}
+                    ${registrationLines.length ? `
+                    <p style="margin: 5px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.5;">
+                        ${registrationLines.join('<br>')}
+                    </p>
+                    ` : ''}
+                    ${company.address ? `
+                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
+                        ${escapeHtml(company.address)}
+                    </p>
+                    ` : ''}
+                </td>
+                <td style="width:1%; vertical-align:top; text-align:right; white-space:nowrap; padding:0 0 0 16px;">
+                    ${rightHtml}
+                </td>
+            </tr>
+        </table>
+    </div>`;
+};

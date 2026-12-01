@@ -1,6 +1,7 @@
 // No longer using html2pdf here
 import { ServiceOrder, CompanyProfile } from '../types';
 import { escapeHtml, toNumber, formatMoney, valorPorExtenso } from './formatUtils';
+import { buildCompanyHeaderHtml } from './reportHeader';
 
 // Styles are now handled by the unified ReportPreview component.
 
@@ -13,54 +14,25 @@ const buildContractHeaderHtml = (
   subtitle: string,
   contractLabel: string
 ) => `
-  <div class="report-header" style="padding-bottom:18px; border-bottom:2px solid #e2e8f0; margin-bottom:18px;">
-      <table style="width:100%; border-collapse:collapse; table-layout: fixed;">
-          <tr>
-              <td style="width:72%; vertical-align:top; padding:0;">
-                  <table style="width:100%; border-collapse:collapse;">
-                      <tr>
-                          ${company.logo ? `
-                          <td style="width:90px; vertical-align:middle; padding:0 14px 0 0;">
-                              <img src="${company.logo}" style="height: ${company.logoSize || 70}px; max-width: 250px; object-fit: contain;" crossorigin="anonymous">
-                          </td>
-                          ` : ''}
-                          <td style="vertical-align:middle; padding:0;">
-                              <h1 style="font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0 0 3px 0; text-transform: uppercase;">
-                                  ${escapeHtml(company.name)}
-                              </h1>
-                              <p style="font-size: 11px; font-weight: 800; color: #2563eb; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;">
-                                  ${subtitle}
-                              </p>
-                              <p style="font-size: 9px; color: #000; font-weight: 700; line-height: 1.2;">
-                                  ${escapeHtml(company.cnpj || "")}${company.cnpj && company.phone ? '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : ''}${escapeHtml(company.phone || "")}
-                              </p>
-                              ${company.address ? `
-                              <p style="margin: 1px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
-                                  ${escapeHtml(company.address)}
-                              </p>
-                              ` : ''}
-                          </td>
-                      </tr>
-                  </table>
-              </td>
-              <td style="width:28%; vertical-align:top; text-align:right; padding:0;">
-                  <h2 style="font-size: 17px; font-weight: 900; color: #2563eb; margin: 0; letter-spacing: -0.5px; line-height: 1.1;">
+  ${buildCompanyHeaderHtml({
+    company,
+    subtitle,
+    containerStyle: 'padding-bottom:18px; border-bottom:2px solid #e2e8f0; margin-bottom:18px;',
+    rightHtml: `
+                  <h2 style="font-size: 15px; font-weight: 900; color: #2563eb; margin: 0; letter-spacing: -0.5px; line-height: 1.1;">
                       ${contractLabel}
                   </h2>
-                  <p style="font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase; margin-top: 6px;">
+                  <p style="font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase; margin: 6px 0 0 0;">
                       EMISSÃO: ${new Date().toLocaleDateString("pt-BR")}
-                  </p>
-              </td>
-          </tr>
-      </table>
-  </div>
+                  </p>`
+  })}
 
   <!-- Info Boxes -->
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 15px;">
     <div style="background:#f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #dbeafe;">
       <h4 style="font-size:10px; font-weight:900; color:#3b82f6; text-transform:uppercase; letter-spacing:1px; margin:0 0 2mm 0;">CONTRATADA</h4>
       <p style="font-size:14px; font-weight:900; color:#0f172a; text-transform:uppercase; margin:0;">${escapeHtml(company.name)}</p>
-      <p style="font-size:11px; font-weight:600; color:#64748b; margin:1mm 0 0 0;">CNPJ: ${escapeHtml(company.cnpj || "")}</p>
+      <p style="font-size:11px; font-weight:600; color:#64748b; margin:1mm 0 0 0;">CNPJ: ${escapeHtml(company.cnpj || "")}${company.municipalRegistration ? ` | INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : ""}</p>
       <p style="font-size:11px; font-weight:600; color:#64748b; margin:0;">${escapeHtml(company.address || "")}</p>
     </div>
     <div style="background:#f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #dbeafe;">
