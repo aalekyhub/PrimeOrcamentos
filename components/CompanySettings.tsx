@@ -285,6 +285,10 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
                 </div>
               </div>
               <div>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Inscrição Municipal</label>
+                <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.municipalRegistration || ''} onChange={e => setCompany({ ...company, municipalRegistration: e.target.value })} disabled={!isAdmin} />
+              </div>
+              <div>
                 <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Slogan</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.tagline} onChange={e => setCompany({ ...company, tagline: e.target.value })} disabled={!isAdmin} />
               </div>

@@ -30,6 +30,7 @@ export interface CompanyProfile {
   name: string;
   tagline: string;
   cnpj: string;
+  municipalRegistration?: string; // Inscrição Municipal
   email: string;
   phone: string;
   address: string;

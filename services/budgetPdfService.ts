@@ -25,39 +25,38 @@ export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProf
       ).toISOString()
     );
 
+  const registrationLines = [
+    company.cnpj ? `CNPJ: ${escapeHtml(company.cnpj)}` : '',
+    company.municipalRegistration ? `INSC. MUN.: ${escapeHtml(company.municipalRegistration)}` : '',
+    company.phone ? `FONE: ${escapeHtml(company.phone)}` : ''
+  ].filter(Boolean);
+
   return `
     <div class="report-header" style="padding-bottom:18px; border-bottom:2px solid #000; margin-bottom:18px;">
-        <table style="width:100%; border-collapse:collapse; table-layout: fixed;">
+        <table style="width:100%; border-collapse:collapse;">
             <tr>
-                <td style="width:72%; vertical-align:top; padding:0;">
-                    <table style="width:100%; border-collapse:collapse;">
-                        <tr>
-                            ${company.logo ? `
-                            <td style="width:100px; vertical-align:top; padding:0 14px 0 0;">
-                                <img src="${company.logo}" style="height: ${company.logoSize || 80}px; max-width: 250px; object-fit: contain;">
-                            </td>
-                            ` : ''}
-                            <td style="vertical-align:top; padding:0;">
-                                <h1 style="font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0 0 3px 0; text-transform: uppercase;">
-                                    ${escapeHtml(company.name)}
-                                </h1>
-                                <p style="margin: 0; font-size: 11px; font-weight: 800; color: #2563eb; text-transform: uppercase; letter-spacing: 0.04em;">
-                                    SOLUÇÕES em Gestão Profissional
-                                </p>
-                                <p style="margin: 4px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.2;">
-                                    ${escapeHtml(company.cnpj || '')}${company.cnpj && company.phone ? ' | ' : ''}${escapeHtml(company.phone || '')}
-                                </p>
-                                ${company.address ? `
-                                <p style="margin: 1px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
-                                    ${escapeHtml(company.address)}
-                                </p>
-                                ` : ''}
-                            </td>
-                        </tr>
-                    </table>
+                ${company.logo ? `
+                <td style="width:1%; vertical-align:middle; padding:0 16px 0 0;">
+                    <img src="${company.logo}" style="display:block; width:auto; height:auto; max-height:${company.logoSize || 80}px; max-width:200px; object-fit:contain;">
                 </td>
-                <td style="width:28%; vertical-align:top; text-align:right; padding:0;">
-                    <p style="margin: 0; font-size: 24px; font-weight: 900; color: #2563eb; line-height: 1.1;">
+                ` : ''}
+                <td style="vertical-align:middle; padding:0 0 0 ${company.logo ? '16px' : '0'}; ${company.logo ? 'border-left:2px solid #e2e8f0;' : ''}">
+                    <h1 style="font-size: 13px; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0; text-transform: uppercase; white-space: nowrap;">
+                        ${escapeHtml(company.name)}
+                    </h1>
+                    ${registrationLines.length ? `
+                    <p style="margin: 5px 0 0 0; font-size: 9px; color: #000; font-weight: 700; line-height: 1.5;">
+                        ${registrationLines.join('<br>')}
+                    </p>
+                    ` : ''}
+                    ${company.address ? `
+                    <p style="margin: 3px 0 0 0; font-size: 8.5px; color: #000; font-weight: 600; text-transform: uppercase;">
+                        ${escapeHtml(company.address)}
+                    </p>
+                    ` : ''}
+                </td>
+                <td style="width:1%; vertical-align:top; text-align:right; white-space:nowrap; padding:0 0 0 16px;">
+                    <p style="margin: 0; font-size: 20px; font-weight: 900; color: #2563eb; line-height: 1.1;">
                         ${budget.id}
                     </p>
                     <p style="margin: 6px 0 0 0; font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase;">
