@@ -929,7 +929,7 @@ const AppContent: React.FC = () => {
                       : 'text-slate-500'
                     }`}
                 />
-                <span className="text-[16px] leading-relaxed">{item.label}</span>
+                <span className="text-[1rem] leading-relaxed">{item.label}</span>
               </button>
             ))}
           </nav>
@@ -950,7 +950,7 @@ const AppContent: React.FC = () => {
             </button>
 
             <div className="px-5 py-2">
-              <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest text-center">
+              <p className="text-[0.75rem] text-slate-400 font-medium uppercase tracking-widest text-center">
                 Versão {APP_VERSION}
               </p>
             </div>
@@ -972,7 +972,7 @@ const AppContent: React.FC = () => {
             </button>
 
             <div className="flex items-center gap-3">
-              <h2 className="font-semibold text-slate-400 text-[12px] uppercase tracking-[0.2em]">
+              <h2 className="font-semibold text-slate-400 text-[0.75rem] uppercase tracking-[0.2em]">
                 {currentTabLabel}
               </h2>
 
@@ -996,7 +996,7 @@ const AppContent: React.FC = () => {
                 )}
 
                 <span
-                  className={`text-[11px] font-semibold uppercase tracking-tighter ${isSyncing
+                  className={`text-[0.6875rem] font-semibold uppercase tracking-tighter ${isSyncing
                       ? 'text-blue-500'
                       : db.isConnected()
                         ? 'text-emerald-600'
@@ -1029,7 +1029,7 @@ const AppContent: React.FC = () => {
               <p className={darkMode ? 'text-sm font-semibold text-white' : 'text-sm font-semibold text-slate-900'}>
                 {company.name}
               </p>
-              <p className="text-[12px] text-blue-600 font-medium uppercase tracking-widest">
+              <p className="text-[0.75rem] text-blue-600 font-medium uppercase tracking-widest">
                 {new Intl.DateTimeFormat('pt-BR', {
                   day: '2-digit',
                   month: 'short',
@@ -1084,7 +1084,7 @@ const AppContent: React.FC = () => {
                   />
 
                   <span
-                    className={`text-[12px] font-medium truncate ${isActive
+                    className={`text-[0.75rem] font-medium truncate ${isActive
                         ? darkMode
                           ? 'text-blue-400'
                           : 'text-blue-600'
