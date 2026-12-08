@@ -643,7 +643,7 @@ const BudgetManager: React.FC<Props> = ({
 
       {showForm && (
         <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-950 w-full max-w-[1240px] h-[95vh] rounded-[2rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-950 w-full max-w-[1560px] h-[95vh] rounded-[2rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col animate-in zoom-in-95">
             <div className="px-8 py-4 border-b dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 shrink-0">
               <div className="flex items-center gap-3">
                 <div className="bg-blue-600 p-2 rounded-xl text-white shadow-md shadow-blue-950/20"><FileText className="w-5 h-5" /></div>
@@ -783,7 +783,7 @@ const BudgetManager: React.FC<Props> = ({
                             setDraggedItemIndex(null);
                             setDragOverItemIndex(null);
                           }}
-                          className={`grid grid-cols-[44px_1fr_64px_64px_96px_100px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
+                          className={`grid grid-cols-[44px_1fr_80px_80px_110px_110px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
                         >
                           <div className="flex items-center justify-center gap-0.5 shrink-0">
                             <div
