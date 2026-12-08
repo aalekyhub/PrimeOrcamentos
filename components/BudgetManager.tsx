@@ -226,11 +226,8 @@ const BudgetManager: React.FC<Props> = ({
   // depois, o texto é recalculado (texto escrito à mão não é alterado).
   useEffect(() => {
     const updated = refreshPaymentText(paymentTerms, totalAmount, paymentEntryPercent);
-    if (updated) {
-      setPaymentTerms(updated);
-      notify('Condição de pagamento atualizada com o novo total.');
-    }
-  }, [totalAmount, paymentTerms, paymentEntryPercent, notify]);
+    if (updated) setPaymentTerms(updated);
+  }, [totalAmount, paymentTerms, paymentEntryPercent]);
 
   const buildBudgetFromForm = useCallback((): ServiceOrder | null => {
     const customer = customers.find(c => c.id === selectedCustomerId);
