@@ -783,7 +783,7 @@ const BudgetManager: React.FC<Props> = ({
                             setDraggedItemIndex(null);
                             setDragOverItemIndex(null);
                           }}
-                          className={`grid grid-cols-[44px_1fr_80px_80px_110px_110px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
+                          className={`grid grid-cols-[44px_1fr_64px_64px_96px_100px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
                         >
                           <div className="flex items-center justify-center gap-0.5 shrink-0">
                             <div
@@ -822,6 +822,7 @@ const BudgetManager: React.FC<Props> = ({
                           <div className="min-w-0">
                             <textarea
                               className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none break-words leading-[15px] h-[32px] py-0"
+                              title={item.description}
                               value={item.description}
                               onChange={e => updateItem(item.id, 'description', e.target.value)}
                               disabled={editingBudgetId !== null && !isAdmin}
