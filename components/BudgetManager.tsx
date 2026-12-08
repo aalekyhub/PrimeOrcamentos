@@ -821,7 +821,7 @@ const BudgetManager: React.FC<Props> = ({
 
                           <div className="min-w-0">
                             <textarea
-                              className="w-full bg-transparent text-[12px] font-black text-slate-900 dark:text-slate-100 uppercase outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none break-words leading-tight h-[32px] py-1.5"
+                              className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none break-words leading-[15px] h-[32px] py-0"
                               value={item.description}
                               onChange={e => updateItem(item.id, 'description', e.target.value)}
                               disabled={editingBudgetId !== null && !isAdmin}
