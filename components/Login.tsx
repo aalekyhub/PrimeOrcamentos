@@ -61,16 +61,16 @@ const Login: React.FC<Props> = ({ company, onSync, isSyncing, isConnected }) => 
               </div>
             )}
           </div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tighter">Prime Pro</h1>
+          <h1 className="text-3xl font-semibold text-slate-900 tracking-tighter">Prime Pro</h1>
           <p className="text-slate-500 font-medium mt-2">Gestão de Ordens de Serviço & Finanças</p>
         </div>
 
         <div className="bg-white p-8 rounded-[2.5rem] shadow-2xl shadow-slate-200 border border-slate-100">
-          <h2 className="text-xl font-bold text-slate-800 mb-8">Acessar Sistema</h2>
+          <h2 className="text-xl font-medium text-slate-800 mb-8">Acessar Sistema</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-[12px] font-bold text-slate-400 uppercase tracking-widest ml-1">Seu E-mail</label>
+              <label className="text-[12px] font-medium text-slate-400 uppercase tracking-widest ml-1">Seu E-mail</label>
               <div className="relative">
                 <Mail className="absolute left-4 top-3.5 w-5 h-5 text-slate-300" />
                 <input
@@ -85,7 +85,7 @@ const Login: React.FC<Props> = ({ company, onSync, isSyncing, isConnected }) => 
             </div>
 
             <div className="space-y-2">
-              <label className="text-[12px] font-bold text-slate-400 uppercase tracking-widest ml-1">Sua Senha</label>
+              <label className="text-[12px] font-medium text-slate-400 uppercase tracking-widest ml-1">Sua Senha</label>
               <div className="relative">
                 <Lock className="absolute left-4 top-3.5 w-5 h-5 text-slate-300" />
                 <input
@@ -108,7 +108,7 @@ const Login: React.FC<Props> = ({ company, onSync, isSyncing, isConnected }) => 
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 text-rose-500 bg-rose-50 p-3 rounded-xl text-xs font-bold border border-rose-100 animate-in fade-in slide-in-from-top-2">
+              <div className="flex items-center gap-2 text-rose-500 bg-rose-50 p-3 rounded-xl text-xs font-medium border border-rose-100 animate-in fade-in slide-in-from-top-2">
                 <AlertCircle className="w-4 h-4" />
                 {error}
               </div>
@@ -117,7 +117,7 @@ const Login: React.FC<Props> = ({ company, onSync, isSyncing, isConnected }) => 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-2"
+              className="w-full bg-slate-900 text-white py-4 rounded-2xl font-medium hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Entrar no Painel'}
             </button>
@@ -132,12 +132,12 @@ const Login: React.FC<Props> = ({ company, onSync, isSyncing, isConnected }) => 
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all ${isSyncing ? 'bg-blue-50 border-blue-100' : isConnected ? 'bg-emerald-50 border-emerald-100 hover:bg-emerald-100' : 'bg-slate-50 border-slate-100'}`}
               >
                 <div className={`w-2 h-2 rounded-full ${isSyncing ? 'bg-blue-500 animate-pulse' : isConnected ? 'bg-emerald-500' : 'bg-slate-300'}`} />
-                <span className={`text-[12px] font-bold uppercase tracking-widest ${isSyncing ? 'text-blue-600' : isConnected ? 'text-emerald-600' : 'text-slate-400'}`}>
+                <span className={`text-[12px] font-medium uppercase tracking-widest ${isSyncing ? 'text-blue-600' : isConnected ? 'text-emerald-600' : 'text-slate-400'}`}>
                   {isSyncing ? 'Sincronizando...' : isConnected ? 'Nuvem Conectada' : 'Modo Offline'}
                 </span>
               </button>
             </div>
-            <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+            <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest flex items-center justify-center gap-2">
               Segurança Prime &copy; 2024 • Ver: {APP_VERSION}
             </p>
           </div>

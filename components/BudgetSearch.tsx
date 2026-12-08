@@ -49,11 +49,11 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex justify-between items-end">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Consultar</h2>
+          <h2 className="text-2xl font-medium text-slate-900 dark:text-white">Consultar</h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm">Localize rapidamente propostas por cliente ou período.</p>
         </div>
         {!isAdmin && (
-          <div className="bg-slate-100 dark:bg-slate-800 text-slate-500 px-4 py-2 rounded-xl text-[12px] font-black uppercase tracking-widest border border-slate-200 dark:border-slate-700">
+          <div className="bg-slate-100 dark:bg-slate-800 text-slate-500 px-4 py-2 rounded-xl text-[12px] font-semibold uppercase tracking-widest border border-slate-200 dark:border-slate-700">
             Modo de Consulta
           </div>
         )}
@@ -70,8 +70,8 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
               <User className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">Busca por Cliente</h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-widest">Filtrar orçamentos de um cliente específico</p>
+              <h3 className="font-medium text-lg text-slate-900 dark:text-white">Busca por Cliente</h3>
+              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium uppercase tracking-widest">Filtrar orçamentos de um cliente específico</p>
             </div>
           </div>
           <div className="relative group">
@@ -100,7 +100,7 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
                         setClientTerm(c.name);
                       }}
                     >
-                      <p className="text-xs font-bold text-slate-900 dark:text-white uppercase">{c.name}</p>
+                      <p className="text-xs font-medium text-slate-900 dark:text-white uppercase">{c.name}</p>
                       <p className="text-[12px] text-slate-400 dark:text-slate-500">{c.city || 'Cidade não inf.'} - {c.phone || c.whatsapp || 'Sem contato'}</p>
                     </div>
                   ))}
@@ -119,13 +119,13 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
               <Calendar className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">Busca por Período</h3>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-widest">Consultar orçamentos por data ou intervalo</p>
+              <h3 className="font-medium text-lg text-slate-900 dark:text-white">Busca por Período</h3>
+              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium uppercase tracking-widest">Consultar orçamentos por data ou intervalo</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[12px] font-bold text-slate-400 uppercase mb-1">De:</label>
+              <label className="block text-[12px] font-medium text-slate-400 uppercase mb-1">De:</label>
               <input
                 type="date"
                 className="w-full p-3 bg-white border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 text-sm"
@@ -136,7 +136,7 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
               />
             </div>
             <div>
-              <label className="block text-[12px] font-bold text-slate-400 uppercase mb-1">Até:</label>
+              <label className="block text-[12px] font-medium text-slate-400 uppercase mb-1">Até:</label>
               <input
                 type="date"
                 className="w-full p-3 bg-white border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 text-sm"
@@ -152,7 +152,7 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
 
       <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/20">
-          <h4 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h4 className="font-medium text-slate-900 dark:text-white flex items-center gap-2">
             <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             {isLoading ? <Skeleton width={150} height={20} /> : `Resultados Encontrados (${filteredOrders.length})`}
           </h4>
@@ -177,21 +177,21 @@ const BudgetSearch: React.FC<Props> = ({ orders, setOrders, customers, company, 
           ) : filteredOrders.map(order => (
             <div key={order.id} className="p-6 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors flex items-center justify-between group">
               <div className="flex items-center gap-6">
-                <div className={`w-12 h-12 bg-white dark:bg-slate-800 border rounded-2xl flex items-center justify-center font-bold shadow-sm ${order.status === OrderStatus.APPROVED ? 'text-emerald-600 border-emerald-200 dark:border-emerald-900' : 'text-blue-600 border-slate-200 dark:border-slate-700'}`}>
+                <div className={`w-12 h-12 bg-white dark:bg-slate-800 border rounded-2xl flex items-center justify-center font-medium shadow-sm ${order.status === OrderStatus.APPROVED ? 'text-emerald-600 border-emerald-200 dark:border-emerald-900' : 'text-blue-600 border-slate-200 dark:border-slate-700'}`}>
                   {order.id.split('-')[1] || order.id}
                 </div>
                 <div>
-                  <h5 className="font-bold text-slate-900 dark:text-white leading-tight">{order.customerName}</h5>
+                  <h5 className="font-medium text-slate-900 dark:text-white leading-tight">{order.customerName}</h5>
                   <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-1">{order.description} • Emissão: {new Date(order.createdAt).toLocaleDateString('pt-BR')}</p>
                 </div>
               </div>
               <div className="flex items-center gap-8">
                 <div className="text-right">
-                  <p className="text-sm font-black text-slate-900 dark:text-white">R$ {order.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                  <p className={`text-[12px] font-bold uppercase tracking-widest ${order.status === OrderStatus.APPROVED ? 'text-emerald-600' : 'text-blue-600'}`}>{order.status === OrderStatus.APPROVED ? 'Orçamento Aprovado' : 'Orçamento Pendente'}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">R$ {order.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                  <p className={`text-[12px] font-medium uppercase tracking-widest ${order.status === OrderStatus.APPROVED ? 'text-emerald-600' : 'text-blue-600'}`}>{order.status === OrderStatus.APPROVED ? 'Orçamento Aprovado' : 'Orçamento Pendente'}</p>
                 </div>
                 <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <p className="text-[12px] text-blue-600 dark:text-blue-400 font-bold">Gerencie na aba Orçamentos</p>
+                  <p className="text-[12px] text-blue-600 dark:text-blue-400 font-medium">Gerencie na aba Orçamentos</p>
                   <ChevronRight className="w-5 h-5 text-slate-300 dark:text-slate-600" />
                 </div>
               </div>

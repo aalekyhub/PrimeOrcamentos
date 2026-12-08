@@ -29,10 +29,10 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
       {/* DRE Header */}
       <div className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-widest flex items-center gap-3">
+          <h3 className="text-xl font-semibold text-slate-900 dark:text-white uppercase tracking-widest flex items-center gap-3">
             <PieChart className="text-blue-500" /> DRE Gerencial
           </h3>
-          <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest mt-1">Demonstrativo de Resultados do Exercício • Ano {selectedYear}</p>
+          <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest mt-1">Demonstrativo de Resultados do Exercício • Ano {selectedYear}</p>
         </div>
         <div className="flex items-center gap-3">
             <button 
@@ -44,7 +44,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
                 });
                 notify("Gerando Relatório DRE...");
               }}
-              className="px-6 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-slate-200 transition-all flex items-center gap-2"
+              className="px-6 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl font-medium text-xs uppercase tracking-widest hover:bg-slate-200 transition-all flex items-center gap-2"
             >
               <PieChart className="w-4 h-4" /> Exportar PDF
             </button>
@@ -54,7 +54,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
       {/* Distribution Charts */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white dark:bg-slate-800 p-8 rounded-[2rem] border border-slate-200 dark:border-slate-700 shadow-sm">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
+          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
             <PieChart className="w-4 h-4" /> Distribuição de Receitas
           </h4>
           <div className="space-y-4">
@@ -64,7 +64,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
               const percent = grandTotal > 0 ? (total / grandTotal) * 100 : 0;
               return (
                 <div key={cat.id}>
-                  <div className="flex justify-between text-xs font-bold mb-1 uppercase">
+                  <div className="flex justify-between text-xs font-medium mb-1 uppercase">
                     <span className="text-slate-600 dark:text-slate-400">{cat.name}</span>
                     <span className="text-slate-900 dark:text-white">R$ {total.toLocaleString('pt-BR')}</span>
                   </div>
@@ -78,7 +78,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
         </div>
 
         <div className="bg-white dark:bg-slate-800 p-8 rounded-[2rem] border border-slate-200 dark:border-slate-700 shadow-sm">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
+          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
             <Filter className="w-4 h-4" /> Distribuição de Despesas
           </h4>
           <div className="space-y-4">
@@ -88,7 +88,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
               const percent = grandTotal > 0 ? (total / grandTotal) * 100 : 0;
               return (
                 <div key={cat.id}>
-                  <div className="flex justify-between text-xs font-bold mb-1 uppercase">
+                  <div className="flex justify-between text-xs font-medium mb-1 uppercase">
                     <span className="text-slate-600 dark:text-slate-400">{cat.name}</span>
                     <span className="text-slate-900 dark:text-white">R$ {total.toLocaleString('pt-BR')}</span>
                   </div>
@@ -104,30 +104,30 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
 
       {/* Resultado do Período Summary Card */}
       <div className="bg-slate-900 p-8 rounded-[2.5rem] text-white">
-        <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-4">Resultado do Período (Entradas vs Despesas)</h4>
+        <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">Resultado do Período (Entradas vs Despesas)</h4>
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
           <div>
-            <p className="text-4xl font-black">
+            <p className="text-4xl font-semibold">
               R$ {(
                 allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) -
                 allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)
               ).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
             <div className="flex items-center gap-4 mt-2">
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
                 VENDAS: R$ {allRealized.filter(t => t.type === 'RECEITA' && !isAporte(t.category) && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
-              <span className="text-xs font-bold text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded">
                 DESPESAS: R$ {allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
-              <span className="text-xs font-bold text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded">
                 APORTES: R$ {allRealized.filter(t => isAporte(t.category) && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Índice de Sobra</p>
-            <p className="text-2xl font-black">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-widest mb-1">Índice de Sobra</p>
+            <p className="text-2xl font-semibold">
               {allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) > 0
                 ? (((allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) - allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)) / allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)) * 100).toFixed(1)
                 : '0'
@@ -139,7 +139,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
 
       {/* Partner Contributions Summary */}
       <div className="bg-indigo-50/30 dark:bg-indigo-900/10 p-8 rounded-[2.5rem] border border-indigo-100 dark:border-indigo-900/30">
-        <h4 className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-6 flex items-center gap-2">
+        <h4 className="text-xs font-semibold text-indigo-500 uppercase tracking-widest mb-6 flex items-center gap-2">
           <Info className="w-4 h-4" /> Resumo de Aportes/Empréstimos por Sócio ({selectedYear})
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -154,14 +154,14 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
             const partners = Object.entries(partnerMap).sort((a, b) => b[1] - a[1]);
 
             if (partners.length === 0) {
-              return <p className="text-xs font-bold text-slate-400 uppercase italic col-span-full">Nenhum aporte registrado para este ano.</p>;
+              return <p className="text-xs font-medium text-slate-400 uppercase italic col-span-full">Nenhum aporte registrado para este ano.</p>;
             }
 
             return partners.map(([name, total]) => (
               <div key={name} className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-900 shadow-sm flex items-center justify-between">
                 <div>
-                  <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest mb-1">{name}</p>
-                  <p className="text-lg font-black text-indigo-600">R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                  <p className="text-[12px] font-semibold text-slate-400 uppercase tracking-widest mb-1">{name}</p>
+                  <p className="text-lg font-semibold text-indigo-600">R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                 </div>
                 <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center text-indigo-600">
                   <Coins className="w-5 h-5" />
@@ -178,23 +178,23 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
           <table className="w-full text-left border-collapse min-w-[1200px]">
             <thead>
               <tr className="bg-slate-50 dark:bg-slate-900/50">
-                <th className="p-6 text-[12px] font-black text-slate-400 uppercase tracking-widest sticky left-0 z-20 bg-slate-50 dark:bg-slate-900 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">Descrição / Categoria</th>
+                <th className="p-6 text-[12px] font-semibold text-slate-400 uppercase tracking-widest sticky left-0 z-20 bg-slate-50 dark:bg-slate-900 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">Descrição / Categoria</th>
                 {monthsKeys.map(m => (
-                  <th key={m} className="p-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-center border-l border-slate-100 dark:border-slate-800">{m}</th>
+                  <th key={m} className="p-4 text-[12px] font-semibold text-slate-400 uppercase tracking-widest text-center border-l border-slate-100 dark:border-slate-800">{m}</th>
                 ))}
-                <th className="p-4 text-[12px] font-black text-blue-500 uppercase tracking-widest text-center border-l-2 border-slate-100 dark:border-slate-800 bg-blue-50/30">Total</th>
+                <th className="p-4 text-[12px] font-semibold text-blue-500 uppercase tracking-widest text-center border-l-2 border-slate-100 dark:border-slate-800 bg-blue-50/30">Total</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {/* RECEITAS SECTION */}
               <tr className="bg-emerald-50/30 dark:bg-emerald-900/10">
-                <td colSpan={14} className="p-4 px-6 text-[12px] font-black text-emerald-600 uppercase tracking-widest">1. Faturamento Total (Prest. Serviços)</td>
+                <td colSpan={14} className="p-4 px-6 text-[12px] font-semibold text-emerald-600 uppercase tracking-widest">1. Faturamento Total (Prest. Serviços)</td>
               </tr>
               {categories.filter(c => c.type === 'RECEITA' && !isAporte(c.name)).map(cat => {
                 let catTotal = 0;
                 return (
                   <tr key={cat.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                    <td className="p-4 px-8 text-xs font-bold text-slate-600 dark:text-slate-300 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
+                    <td className="p-4 px-8 text-xs font-medium text-slate-600 dark:text-slate-300 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
                     {monthsKeys.map((_, i) => {
                       const monthIdx = i + 1;
                       const monthFix = monthIdx < 10 ? `0${monthIdx}` : `${monthIdx}`;
@@ -202,14 +202,14 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
                       const val = allRealized.filter(t => t.category === cat.name && t.date.startsWith(realPrefix) && t.type === 'RECEITA').reduce((a, c) => a + c.amount, 0);
                       catTotal += val;
                       return (
-                        <td key={i} className="p-4 text-xs font-bold text-slate-500 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
+                        <td key={i} className="p-4 text-xs font-medium text-slate-500 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
                       );
                     })}
-                    <td className="p-4 text-xs font-black text-emerald-600 text-center bg-emerald-50/10 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
+                    <td className="p-4 text-xs font-semibold text-emerald-600 text-center bg-emerald-50/10 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
                   </tr>
                 );
               })}
-              <tr className="bg-emerald-50/40 dark:bg-emerald-900/20 font-black">
+              <tr className="bg-emerald-50/40 dark:bg-emerald-900/20 font-semibold">
                 <td className="p-4 px-6 text-xs text-emerald-700 dark:text-emerald-400 uppercase sticky left-0 z-20 bg-emerald-50 dark:bg-slate-900 border-r border-emerald-100 dark:border-emerald-900/30">Total Faturamento (A)</td>
                 {monthsKeys.map((_, i) => {
                   const monthIdx = i + 1;
@@ -225,13 +225,13 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
 
               {/* DESPESAS SECTION */}
               <tr className="bg-rose-50/30 dark:bg-rose-900/10">
-                <td colSpan={14} className="p-4 px-6 text-[12px] font-black text-rose-600 uppercase tracking-widest">2. Despesas Operacionais</td>
+                <td colSpan={14} className="p-4 px-6 text-[12px] font-semibold text-rose-600 uppercase tracking-widest">2. Despesas Operacionais</td>
               </tr>
               {categories.filter(c => c.type === 'DESPESA').map(cat => {
                 let catTotal = 0;
                 return (
                   <tr key={cat.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                    <td className="p-4 px-8 text-xs font-bold text-slate-600 dark:text-slate-300 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
+                    <td className="p-4 px-8 text-xs font-medium text-slate-600 dark:text-slate-300 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
                     {monthsKeys.map((_, i) => {
                       const monthIdx = i + 1;
                       const monthFix = monthIdx < 10 ? `0${monthIdx}` : `${monthIdx}`;
@@ -239,14 +239,14 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
                       const val = allRealized.filter(t => t.category === cat.name && t.date.startsWith(prefix) && t.type === 'DESPESA').reduce((a, c) => a + c.amount, 0);
                       catTotal += val;
                       return (
-                        <td key={i} className="p-4 text-xs font-bold text-slate-500 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
+                        <td key={i} className="p-4 text-xs font-medium text-slate-500 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
                       );
                     })}
-                    <td className="p-4 text-xs font-black text-rose-600 text-center bg-rose-50/10 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
+                    <td className="p-4 text-xs font-semibold text-rose-600 text-center bg-rose-50/10 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
                   </tr>
                 );
               })}
-              <tr className="bg-rose-50/40 dark:bg-rose-900/20 font-black">
+              <tr className="bg-rose-50/40 dark:bg-rose-900/20 font-semibold">
                 <td className="p-4 px-6 text-xs text-rose-700 dark:text-rose-400 uppercase sticky left-0 z-20 bg-rose-50 dark:bg-slate-900 border-r border-rose-100 dark:border-rose-900/30">Total Despesas (B)</td>
                 {monthsKeys.map((_, i) => {
                   const monthIdx = i + 1;
@@ -261,7 +261,7 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
               </tr>
 
               {/* RESULTADO OPERACIONAL */}
-              <tr className="bg-slate-900 text-white font-black">
+              <tr className="bg-slate-900 text-white font-semibold">
                 <td className="p-6 px-6 text-xs uppercase sticky left-0 z-20 bg-slate-900">Resultado Operacional (A - B)</td>
                 {monthsKeys.map((_, i) => {
                   const monthIdx = i + 1;
@@ -279,13 +279,13 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
 
               {/* APORTES SECTION */}
               <tr className="bg-indigo-50/20 dark:bg-indigo-900/5">
-                <td colSpan={14} className="p-4 px-6 text-[12px] font-black text-indigo-500 uppercase tracking-widest italic">3. Fluxo de Capital (Aportes/Empréstimos)</td>
+                <td colSpan={14} className="p-4 px-6 text-[12px] font-semibold text-indigo-500 uppercase tracking-widest italic">3. Fluxo de Capital (Aportes/Empréstimos)</td>
               </tr>
               {categories.filter(c => isAporte(c.name)).map(cat => {
                 let catTotal = 0;
                 return (
                   <tr key={cat.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors italic">
-                    <td className="p-4 px-10 text-[12px] font-bold text-slate-400 dark:text-slate-500 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
+                    <td className="p-4 px-10 text-[12px] font-medium text-slate-400 dark:text-slate-500 sticky left-0 z-20 bg-white dark:bg-slate-800 border-r border-slate-100 dark:border-slate-800">{cat.name}</td>
                     {monthsKeys.map((_, i) => {
                       const monthIdx = i + 1;
                       const monthFix = monthIdx < 10 ? `0${monthIdx}` : `${monthIdx}`;
@@ -293,16 +293,16 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
                       const val = allRealized.filter(t => t.category === cat.name && t.date.startsWith(prefix)).reduce((a, c) => a + c.amount, 0);
                       catTotal += val;
                       return (
-                        <td key={i} className="p-4 text-xs font-bold text-slate-400 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
+                        <td key={i} className="p-4 text-xs font-medium text-slate-400 text-center">{val > 0 ? val.toLocaleString('pt-BR') : '-'}</td>
                       );
                     })}
-                    <td className="p-4 text-xs font-black text-indigo-400 text-center bg-indigo-50/5 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
+                    <td className="p-4 text-xs font-semibold text-indigo-400 text-center bg-indigo-50/5 border-l border-slate-100 dark:border-slate-800">{catTotal.toLocaleString('pt-BR')}</td>
                   </tr>
                 );
               })}
               
               {/* SALDO FINAL DE CAIXA */}
-              <tr className="bg-blue-600 text-white font-black">
+              <tr className="bg-blue-600 text-white font-semibold">
                 <td className="p-6 px-6 text-xs uppercase sticky left-0 z-20 bg-blue-600">Saldo Final de Caixa (Líquido)</td>
                 {monthsKeys.map((_, i) => {
                   const monthIdx = i + 1;

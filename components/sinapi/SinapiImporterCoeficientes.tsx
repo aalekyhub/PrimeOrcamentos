@@ -31,12 +31,12 @@ const SinapiImporterCoeficientes: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
             <div className="flex items-center gap-3 mb-2">
                 <Database className="w-5 h-5 text-indigo-600" />
-                <h4 className="font-black text-slate-900 uppercase tracking-tighter">Importar Famílias (Coeficientes/BOM)</h4>
+                <h4 className="font-semibold text-slate-900 uppercase tracking-tighter">Importar Famílias (Coeficientes/BOM)</h4>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
                 <select
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
                     value={config.uf} onChange={e => setConfig({ ...config, uf: e.target.value })}
                 >
                     {['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'].map(uf => (
@@ -45,11 +45,11 @@ const SinapiImporterCoeficientes: React.FC = () => {
                 </select>
                 <input
                     type="text" placeholder="MM/AAAA"
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
                     value={config.mes_ref} onChange={e => setConfig({ ...config, mes_ref: e.target.value })}
                 />
                 <select
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
                     value={config.modo} onChange={e => setConfig({ ...config, modo: e.target.value })}
                 >
                     <option value="SE">SEM ENCARGOS (SE)</option>
@@ -62,12 +62,12 @@ const SinapiImporterCoeficientes: React.FC = () => {
                 {isProcessing ? (
                     <div className="flex flex-col items-center">
                         <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mb-2" />
-                        <span className="text-[12px] font-bold text-slate-500 uppercase">Processando...</span>
+                        <span className="text-[12px] font-medium text-slate-500 uppercase">Processando...</span>
                     </div>
                 ) : (
                     <div className="flex flex-col items-center">
                         <Upload className="w-6 h-6 text-slate-300 mb-2" />
-                        <span className="text-[12px] font-bold text-slate-500 uppercase">Clique para subir XLSX ou CSV de Coeficientes</span>
+                        <span className="text-[12px] font-medium text-slate-500 uppercase">Clique para subir XLSX ou CSV de Coeficientes</span>
                     </div>
                 )}
                 <input type="file" accept=".xlsx,.csv" className="hidden" onChange={handleFile} disabled={isProcessing} />

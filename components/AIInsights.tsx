@@ -74,7 +74,7 @@ const AIInsights: React.FC<AIInsightsProps> = ({ orders, transactions }) => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5" />
-          <h4 className="font-bold uppercase tracking-wider text-xs opacity-90">
+          <h4 className="font-medium uppercase tracking-wider text-xs opacity-90">
             Inteligência Gemini
           </h4>
         </div>

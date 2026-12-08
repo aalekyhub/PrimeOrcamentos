@@ -191,13 +191,13 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Usuários e Acessos</h2>
+          <h2 className="text-2xl font-medium text-slate-900 dark:text-white">Usuários e Acessos</h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm">Controle quem pode acessar o ServiFlow Pro e quais módulos.</p>
         </div>
         {isAdmin && (
           <button
             onClick={handleOpenCreate}
-            className="bg-blue-600 text-white px-6 py-2 rounded-xl flex items-center gap-2 font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all"
+            className="bg-blue-600 text-white px-6 py-2 rounded-xl flex items-center gap-2 font-medium shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all"
           >
             <UserPlus className="w-5 h-5" /> Adicionar Usuário
           </button>
@@ -207,7 +207,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
       {!isAdmin && (
         <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-4 rounded-2xl flex items-center gap-3">
           <Shield className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-          <p className="text-xs font-bold text-amber-700 dark:text-amber-300">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
             Atenção: Apenas administradores podem criar, editar ou excluir usuários. Seus privilégios atuais são de Operador.
           </p>
         </div>
@@ -226,7 +226,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form onSubmit={handleSaveUser} className="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl shadow-2xl p-8 space-y-6 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-xl font-medium text-slate-900 dark:text-white">
                 {editingUser ? 'Editar Acesso' : 'Novo Acesso'}
               </h3>
               <button type="button" onClick={() => { setShowForm(false); setEditingUser(null); }} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
@@ -236,9 +236,9 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-widest border-b dark:border-slate-800 pb-1">Credenciais</h4>
+                <h4 className="text-[12px] font-medium text-slate-400 uppercase tracking-widest border-b dark:border-slate-800 pb-1">Credenciais</h4>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Nome Completo</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nome Completo</label>
                   <div className="relative">
                     <User className="absolute left-3 top-3 w-4 h-4 text-slate-300 dark:text-slate-600" />
                     <input
@@ -251,7 +251,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">E-mail de Login</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">E-mail de Login</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-300 dark:text-slate-600" />
                     <input
@@ -264,7 +264,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                     ID do Usuário (Supabase Auth)
                   </label>
                   <div className="relative">
@@ -282,7 +282,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                 </div>
                 {editingUser && (
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                    <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                       Nova senha (deixe em branco para não alterar)
                     </label>
                     <div className="relative">
@@ -307,9 +307,9 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Nível de Permissão</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nível de Permissão</label>
                   <select
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-sm dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500 font-bold"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-sm dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                     value={formData.role}
                     onChange={e => setFormData({ ...formData, role: e.target.value as any })}
                   >
@@ -320,7 +320,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-widest border-b dark:border-slate-800 pb-1">Módulos Disponíveis</h4>
+                <h4 className="text-[12px] font-medium text-slate-400 uppercase tracking-widest border-b dark:border-slate-800 pb-1">Módulos Disponíveis</h4>
                 <div className="grid grid-cols-1 gap-2 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800">
                   {MODULES.map(module => (
                     <button
@@ -336,7 +336,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                         ${module.id === 'dashboard' ? 'opacity-100' : ''}
                       `}
                     >
-                      <span className="text-xs font-bold">{module.label}</span>
+                      <span className="text-xs font-medium">{module.label}</span>
                       {formData.permissions?.includes(module.id) && <CheckCircle2 className="w-4 h-4" />}
                     </button>
                   ))}
@@ -345,7 +345,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
               </div>
             </div>
 
-            <button type="submit" className="w-full bg-slate-900 dark:bg-blue-600 text-white py-4 rounded-2xl font-bold shadow-xl hover:bg-slate-800 dark:hover:bg-blue-700 transition-all flex items-center justify-center gap-2">
+            <button type="submit" className="w-full bg-slate-900 dark:bg-blue-600 text-white py-4 rounded-2xl font-medium shadow-xl hover:bg-slate-800 dark:hover:bg-blue-700 transition-all flex items-center justify-center gap-2">
               <ShieldCheck className="w-5 h-5" />
               {editingUser ? 'Atualizar Permissões e Dados' : 'Criar Acesso Imediato'}
             </button>
@@ -357,7 +357,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[12px] font-bold text-slate-400 uppercase tracking-widest">
+              <tr className="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[12px] font-medium text-slate-400 uppercase tracking-widest">
                 <th className="px-6 py-4">Usuário / Função</th>
                 <th className="px-6 py-4">Acessos</th>
                 <th className="px-6 py-4">E-mail</th>
@@ -370,19 +370,19 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                 <tr key={user.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group text-slate-700 dark:text-slate-300">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold ${user.role === 'admin' ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'}`}>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-medium ${user.role === 'admin' ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'}`}>
                         {user.role === 'admin' ? <ShieldCheck className="w-5 h-5" /> : <User className="w-5 h-5" />}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">{user.name}</p>
-                        <p className="text-[12px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{user.role}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white">{user.name}</p>
+                        <p className="text-[12px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-widest">{user.role}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex flex-wrap gap-1 max-w-[200px]">
                       {normalizePermissions(user.permissions || []).map(p => (
-                        <span key={p} className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded uppercase font-black">
+                        <span key={p} className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded uppercase font-semibold">
                           {MODULES.find(m => m.id === p)?.label || p}
                         </span>
                       ))}
@@ -413,7 +413,7 @@ const UserManager: React.FC<Props> = ({ users, setUsers, currentUser }) => {
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[12px] font-bold text-slate-400 uppercase">Somente Leitura</span>
+                      <span className="text-[12px] font-medium text-slate-400 uppercase">Somente Leitura</span>
                     )}
                   </td>
                 </tr>

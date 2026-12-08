@@ -87,7 +87,7 @@ const PlanningManager: React.FC<Props> = ({
     };
 
     if (embeddedPlanId && !planning.currentPlan) {
-        return <div className="p-10 text-center font-bold text-slate-400 animate-pulse">CARREGANDO PLANEJAMENTO...</div>;
+        return <div className="p-10 text-center font-medium text-slate-400 animate-pulse">CARREGANDO PLANEJAMENTO...</div>;
     }
 
     return (

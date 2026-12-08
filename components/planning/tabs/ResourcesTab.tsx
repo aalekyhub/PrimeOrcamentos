@@ -122,7 +122,7 @@ export const ResourcesTab = React.memo(({
                 {activeResTab === 'material' && (
                     <div className="space-y-4">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Insumos e Materiais</h3>
+                            <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Insumos e Materiais</h3>
                         </div>
                         {materials.length > 0 && (
                             <div className="flex items-center justify-between bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800 mb-4 shadow-sm">
@@ -133,7 +133,7 @@ export const ResourcesTab = React.memo(({
                                         checked={selectedMaterials.length === materials.length && materials.length > 0}
                                         onChange={(e) => setSelectedMaterials(e.target.checked ? materials.map(m => m.id) : [])}
                                     />
-                                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{selectedMaterials.length} SELECIONADO(S)</span>
+                                    <span className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">{selectedMaterials.length} SELECIONADO(S)</span>
                                 </div>
                                 <div className="flex gap-2">
                                     {selectedMaterials.length > 0 && (
@@ -149,7 +149,7 @@ export const ResourcesTab = React.memo(({
                                                     }
                                                 }
                                             }}
-                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-bold hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
+                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-medium hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
                                         >
                                             <Trash2 size={12} /> Excluir Selecionados
                                         </button>
@@ -166,7 +166,7 @@ export const ResourcesTab = React.memo(({
                                                 }
                                             }
                                         }}
-                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-bold hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
+                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-medium hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
                                     >
                                         <Archive size={12} /> Limpar Lista
                                     </button>
@@ -195,14 +195,14 @@ export const ResourcesTab = React.memo(({
                         </div>
                         {materials.length === 0 && (
                             <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                                <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhum material lançado ainda.</p>
+                                <p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhum material lançado ainda.</p>
                             </div>
                         )}
                         {materials.length > 0 && (
                             <div className="flex justify-end p-4 bg-blue-50/50 rounded-xl border border-blue-100 mt-4">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-[12px] font-bold text-blue-600 uppercase tracking-widest">Total Materiais</span>
-                                    <span className="text-xl font-black text-blue-700">R$ {(calculations.totalMaterial || 0).toFixed(2)}</span>
+                                    <span className="text-[12px] font-medium text-blue-600 uppercase tracking-widest">Total Materiais</span>
+                                    <span className="text-xl font-semibold text-blue-700">R$ {(calculations.totalMaterial || 0).toFixed(2)}</span>
                                 </div>
                             </div>
                         )}
@@ -212,7 +212,7 @@ export const ResourcesTab = React.memo(({
                 {activeResTab === 'mo' && (
                     <div className="space-y-4">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Mão de Obra</h3>
+                            <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Mão de Obra</h3>
                         </div>
                         {labor.length > 0 && (
                             <div className="flex items-center justify-between bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800 mt-4 mb-4 shadow-sm">
@@ -223,7 +223,7 @@ export const ResourcesTab = React.memo(({
                                         checked={selectedLabor.length === labor.length && labor.length > 0}
                                         onChange={(e) => setSelectedLabor(e.target.checked ? labor.map(l => l.id) : [])}
                                     />
-                                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{selectedLabor.length} SELECIONADO(S)</span>
+                                    <span className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">{selectedLabor.length} SELECIONADO(S)</span>
                                 </div>
                                 <div className="flex gap-2">
                                     {selectedLabor.length > 0 && (
@@ -239,7 +239,7 @@ export const ResourcesTab = React.memo(({
                                                     }
                                                 }
                                             }}
-                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-bold hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
+                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-medium hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
                                         >
                                             <Trash2 size={12} /> Excluir Selecionados
                                         </button>
@@ -256,7 +256,7 @@ export const ResourcesTab = React.memo(({
                                                 }
                                             }
                                         }}
-                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-bold hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
+                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-medium hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
                                     >
                                         <Archive size={12} /> Limpar Lista
                                     </button>
@@ -284,15 +284,15 @@ export const ResourcesTab = React.memo(({
                             ))}
                             {labor.length === 0 && (
                                 <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                                    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhuma mão de obra lançada.</p>
+                                    <p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhuma mão de obra lançada.</p>
                                 </div>
                             )}
                         </div>
                         {labor.length > 0 && (
                             <div className="flex justify-end p-4 bg-amber-50/50 rounded-xl border border-amber-100 mt-4">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-[12px] font-bold text-amber-600 uppercase tracking-widest">Total Mão de Obra</span>
-                                    <span className="text-xl font-black text-amber-700">R$ {(calculations.totalLabor || 0).toFixed(2)}</span>
+                                    <span className="text-[12px] font-medium text-amber-600 uppercase tracking-widest">Total Mão de Obra</span>
+                                    <span className="text-xl font-semibold text-amber-700">R$ {(calculations.totalLabor || 0).toFixed(2)}</span>
                                 </div>
                             </div>
                         )}
@@ -302,7 +302,7 @@ export const ResourcesTab = React.memo(({
                 {activeResTab === 'indireto' && (
                     <div className="space-y-4">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Custos Indiretos</h3>
+                            <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Custos Indiretos</h3>
                         </div>
                         {indirects.length > 0 && (
                             <div className="flex items-center justify-between bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800 mt-4 mb-4 shadow-sm">
@@ -313,7 +313,7 @@ export const ResourcesTab = React.memo(({
                                         checked={selectedIndirects.length === indirects.length && indirects.length > 0}
                                         onChange={(e) => setSelectedIndirects(e.target.checked ? indirects.map(i => i.id) : [])}
                                     />
-                                    <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{selectedIndirects.length} SELECIONADO(S)</span>
+                                    <span className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">{selectedIndirects.length} SELECIONADO(S)</span>
                                 </div>
                                 <div className="flex gap-2">
                                     {selectedIndirects.length > 0 && (
@@ -329,7 +329,7 @@ export const ResourcesTab = React.memo(({
                                                     }
                                                 }
                                             }}
-                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-bold hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
+                                            className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-medium hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
                                         >
                                             <Trash2 size={12} /> Excluir Selecionados
                                         </button>
@@ -346,7 +346,7 @@ export const ResourcesTab = React.memo(({
                                                 }
                                             }
                                         }}
-                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-bold hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
+                                        className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-medium hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
                                     >
                                         <Archive size={12} /> Limpar Lista
                                     </button>
@@ -374,15 +374,15 @@ export const ResourcesTab = React.memo(({
                             ))}
                             {indirects.length === 0 && (
                                 <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                                    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhum custo indireto lançado.</p>
+                                    <p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhum custo indireto lançado.</p>
                                 </div>
                             )}
                         </div>
                         {indirects.length > 0 && (
                             <div className="flex justify-end p-4 bg-slate-100/50 rounded-xl border border-slate-200 mt-4">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">Total Indiretos</span>
-                                    <span className="text-xl font-black text-slate-700">R$ {(calculations.totalIndirect || 0).toFixed(2)}</span>
+                                    <span className="text-[12px] font-medium text-slate-500 uppercase tracking-widest">Total Indiretos</span>
+                                    <span className="text-xl font-semibold text-slate-700">R$ {(calculations.totalIndirect || 0).toFixed(2)}</span>
                                 </div>
                             </div>
                         )}
@@ -392,10 +392,10 @@ export const ResourcesTab = React.memo(({
                 {activeResTab === 'impostos' && (
                     <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
                         <div className="flex justify-between items-center">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Impostos e BDI</h4>
+                            <h4 className="text-xs font-medium text-slate-400 uppercase tracking-widest">Impostos e BDI</h4>
                             <button
                                 onClick={loadDefaultTaxes}
-                                className="text-[12px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded"
+                                className="text-[12px] font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded"
                             >
                                 Carregar Padrão
                             </button>
@@ -408,12 +408,12 @@ export const ResourcesTab = React.memo(({
 
                                 return (
                                     <div key={name} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-700">
-                                        <label className="block text-[12px] font-bold text-slate-400 uppercase mb-1">{name} (%)</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 uppercase mb-1">{name} (%)</label>
                                         <input
                                             type="number"
                                             min="0"
                                             step="0.01"
-                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded p-1 text-sm font-bold outline-none mb-1"
+                                            className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded p-1 text-sm font-medium outline-none mb-1"
                                             value={taxes.find(t => t.name === name)?.rate || ''}
                                             onChange={(e) => {
                                                 const val = Math.max(0, parseFloat(e.target.value) || 0);
@@ -424,7 +424,7 @@ export const ResourcesTab = React.memo(({
                                                 onUpdateTaxes(newTaxes);
                                             }}
                                         />
-                                        <div className="text-[12px] font-black text-blue-600 dark:text-blue-400 text-right">
+                                        <div className="text-[12px] font-semibold text-blue-600 dark:text-blue-400 text-right">
                                             R$ {taxValue.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </div>
                                     </div>

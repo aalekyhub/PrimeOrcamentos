@@ -848,7 +848,7 @@ const AppContent: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
         <div className="max-w-md text-center bg-white p-8 rounded-3xl border border-slate-200 shadow-xl">
           <AlertCircle className="w-8 h-8 text-rose-500 mx-auto mb-4" />
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Configuração ausente</h2>
+          <h2 className="text-lg font-medium text-slate-900 mb-2">Configuração ausente</h2>
           <p className="text-sm text-slate-500">
             VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY precisam estar configurados para fazer login.
           </p>
@@ -914,8 +914,8 @@ const AppContent: React.FC = () => {
                 }}
                 className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${activeTab === item.id
                     ? darkMode
-                      ? 'bg-blue-900/40 text-blue-400 font-bold'
-                      : 'bg-blue-50 text-blue-600 font-bold'
+                      ? 'bg-blue-900/40 text-blue-400 font-medium'
+                      : 'bg-blue-50 text-blue-600 font-medium'
                     : darkMode
                       ? 'text-slate-400 hover:bg-slate-700 hover:text-white font-medium'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
@@ -950,7 +950,7 @@ const AppContent: React.FC = () => {
             </button>
 
             <div className="px-5 py-2">
-              <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest text-center">
+              <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest text-center">
                 Versão {APP_VERSION}
               </p>
             </div>
@@ -1084,7 +1084,7 @@ const AppContent: React.FC = () => {
                   />
 
                   <span
-                    className={`text-[12px] font-bold truncate ${isActive
+                    className={`text-[12px] font-medium truncate ${isActive
                         ? darkMode
                           ? 'text-blue-400'
                           : 'text-blue-600'

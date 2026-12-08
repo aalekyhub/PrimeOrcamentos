@@ -78,7 +78,7 @@ const BdiCalculator: React.FC<Props> = ({ initialConfig, onSave }) => {
             <div className="bg-indigo-600 p-6 text-white">
                 <div className="flex items-center gap-3 mb-2">
                     <Calculator className="w-6 h-6" />
-                    <h3 className="text-xl font-black uppercase tracking-tighter">Calculadora de BDI</h3>
+                    <h3 className="text-xl font-semibold uppercase tracking-tighter">Calculadora de BDI</h3>
                 </div>
                 <p className="text-indigo-100 text-xs font-medium opacity-80">
                     Baseado na fórmula padrão do TCU e SINAPI para obras civis.
@@ -88,7 +88,7 @@ const BdiCalculator: React.FC<Props> = ({ initialConfig, onSave }) => {
             <div className="p-8 space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-4">
-                        <h4 className="text-[12px] font-black text-slate-400 uppercase tracking-widest border-b pb-2">
+                        <h4 className="text-[12px] font-semibold text-slate-400 uppercase tracking-widest border-b pb-2">
                             Custos Indiretos & Riscos
                         </h4>
 
@@ -103,7 +103,7 @@ const BdiCalculator: React.FC<Props> = ({ initialConfig, onSave }) => {
                     </div>
 
                     <div className="space-y-4">
-                        <h4 className="text-[12px] font-black text-slate-400 uppercase tracking-widest border-b pb-2">
+                        <h4 className="text-[12px] font-semibold text-slate-400 uppercase tracking-widest border-b pb-2">
                             Tributos (I)
                         </h4>
 
@@ -127,11 +127,11 @@ const BdiCalculator: React.FC<Props> = ({ initialConfig, onSave }) => {
 
                 <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="text-center sm:text-left">
-                        <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <p className="text-[12px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
                             Resultado Final
                         </p>
                         <div className="flex items-baseline gap-2">
-                            <span className="text-4xl font-black text-indigo-600 tracking-tighter">
+                            <span className="text-4xl font-semibold text-indigo-600 tracking-tighter">
                                 BDI = {(totalBdi || 0).toFixed(2)}%
                             </span>
                         </div>
@@ -139,7 +139,7 @@ const BdiCalculator: React.FC<Props> = ({ initialConfig, onSave }) => {
 
                     <button
                         onClick={handleSave}
-                        className="w-full sm:w-auto bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-950/40 flex items-center justify-center gap-2"
+                        className="w-full sm:w-auto bg-indigo-600 text-white px-8 py-4 rounded-2xl font-semibold uppercase tracking-widest text-xs hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-950/40 flex items-center justify-center gap-2"
                     >
                         <Save className="w-4 h-4" />
                         Aplicar BDI
@@ -158,17 +158,17 @@ interface InputProps {
 
 const BdiInput: React.FC<InputProps> = ({ label, value, onChange }) => (
     <div className="flex items-center justify-between gap-4">
-        <label className="text-xs font-bold text-slate-600">{label}</label>
+        <label className="text-xs font-medium text-slate-600">{label}</label>
         <div className="relative w-24">
             <input
                 type="number"
                 min="0"
                 step="0.01"
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg py-1.5 pl-3 pr-8 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg py-1.5 pl-3 pr-8 text-xs font-medium text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"
                 value={value}
                 onChange={e => onChange(e.target.value)}
             />
-            <span className="absolute right-3 top-1.5 text-[12px] font-bold text-slate-400">%</span>
+            <span className="absolute right-3 top-1.5 text-[12px] font-medium text-slate-400">%</span>
         </div>
     </div>
 );

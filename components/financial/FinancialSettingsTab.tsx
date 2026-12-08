@@ -30,7 +30,7 @@ const FinancialSettingsTab: React.FC<FinancialSettingsTabProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2">
             <Tag className="w-4 h-4" /> Categorias de Lançamento
           </h4>
           <button
@@ -76,7 +76,7 @@ const FinancialSettingsTab: React.FC<FinancialSettingsTabProps> = ({
             <div key={cat.id} className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900/50 rounded-2xl group">
               <div className="flex items-center gap-3">
                 <div className={`w-2 h-2 rounded-full ${cat.type === 'RECEITA' ? 'bg-emerald-500' : 'bg-rose-500'}`}></div>
-                <span className="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase">{cat.name}</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-200 uppercase">{cat.name}</span>
               </div>
               <button
                 onClick={async () => {
@@ -104,7 +104,7 @@ const FinancialSettingsTab: React.FC<FinancialSettingsTabProps> = ({
 
       <div className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2">
             <Wallet className="w-4 h-4" /> Contas Bancárias / Caixa
           </h4>
           <button
@@ -157,8 +157,8 @@ const FinancialSettingsTab: React.FC<FinancialSettingsTabProps> = ({
                   <DollarSign className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-black text-slate-900 dark:text-white uppercase leading-none">{acc.name}</p>
-                  <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest mt-1">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white uppercase leading-none">{acc.name}</p>
+                  <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest mt-1">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
                 </div>
               </div>
               <button

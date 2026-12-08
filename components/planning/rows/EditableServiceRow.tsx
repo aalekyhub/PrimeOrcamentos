@@ -88,7 +88,7 @@ export const EditableServiceRow: React.FC<EditableServiceRowProps> = ({
                             type="text"
                             value={editDesc}
                             onChange={(e) => setEditDesc(e.target.value)}
-                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-sm font-bold text-slate-900 dark:text-slate-100 uppercase"
+                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-sm font-medium text-slate-900 dark:text-slate-100 uppercase"
                             autoFocus
                         />
                     </div>
@@ -158,7 +158,7 @@ export const EditableServiceRow: React.FC<EditableServiceRowProps> = ({
                             <GripVertical size={18} />
                         </div>
                         <div className="grow">
-                            <p className="font-bold text-slate-800 dark:text-slate-100">{service.description}</p>
+                            <p className="font-medium text-slate-800 dark:text-slate-100">{service.description}</p>
                             <p className="text-xs text-slate-500 dark:text-slate-400">
                                 {service.quantity} {service.unit} x (Mat: {(service.unit_material_cost || 0).toFixed(2)} + MO:{' '}
                                 {(service.unit_labor_cost || 0).toFixed(2)})
@@ -166,7 +166,7 @@ export const EditableServiceRow: React.FC<EditableServiceRowProps> = ({
                         </div>
                     </div>
                     <div className="w-32 text-right mr-4 shrink-0">
-                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                        <p className="text-sm font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap">
                             R$ {(service.total_cost || 0).toFixed(2)}
                         </p>
                     </div>

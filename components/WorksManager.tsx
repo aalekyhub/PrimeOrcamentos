@@ -292,7 +292,7 @@ const SelectionBar: React.FC<SelectionBarProps> = ({
                 checked={count === total && total > 0}
                 onChange={onToggleAll}
             />
-            <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">
+            <span className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">
                 {count} SELECIONADO(S)
             </span>
         </div>
@@ -300,14 +300,14 @@ const SelectionBar: React.FC<SelectionBarProps> = ({
             {count > 0 && (
                 <button
                     onClick={onDeleteSelected}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-bold hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
+                    className="flex items-center gap-1 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-[12px] font-medium hover:bg-red-100 transition-all border border-red-100 dark:border-red-800"
                 >
                     <Trash2 size={12} /> Excluir Selecionados
                 </button>
             )}
             <button
                 onClick={onClearAll}
-                className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-bold hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
+                className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-[12px] font-medium hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
             >
                 <Archive size={12} /> Limpar Lista
             </button>
@@ -870,13 +870,13 @@ const WorksManager: React.FC<Props> = ({
                             className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-green-600 focus:ring-green-500"
                         />
                         <div className="grow">
-                            <p className="font-bold text-slate-800 dark:text-slate-100 uppercase text-sm">{m.material_name}</p>
+                            <p className="font-medium text-slate-800 dark:text-slate-100 uppercase text-sm">{m.material_name}</p>
                             <p className="text-[12px] text-slate-500 uppercase">
                                 {m.quantity} {m.unit} x R$ {(m.unit_cost || 0).toFixed(2)}
                             </p>
                         </div>
                     </div>
-                    <div className="w-24 text-right mr-2 font-black text-slate-700 dark:text-slate-200">
+                    <div className="w-24 text-right mr-2 font-semibold text-slate-700 dark:text-slate-200">
                         R$ {(m.total_cost || 0).toFixed(2)}
                     </div>
                     <button 
@@ -891,7 +891,7 @@ const WorksManager: React.FC<Props> = ({
             renderEdit={(data, update) => (
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-2 w-full">
                     <div className="md:col-span-2">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Material</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Material</label>
                         <input
                             type="text"
                             value={data.material_name || ''}
@@ -900,7 +900,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div className="md:col-span-1">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Qtd</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Qtd</label>
                         <input
                             type="number" min="0"
                             value={data.quantity || 0}
@@ -909,7 +909,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div className="md:col-span-1">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Un</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Un</label>
                         <input
                             type="text"
                             value={data.unit || ''}
@@ -918,7 +918,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div className="md:col-span-1">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Valor Unit.</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Valor Unit.</label>
                         <input
                             type="number" min="0"
                             value={data.unit_cost || 0}
@@ -963,13 +963,13 @@ const WorksManager: React.FC<Props> = ({
                             className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-amber-600 focus:ring-amber-500"
                         />
                         <div className="grow">
-                            <p className="font-bold text-slate-800 dark:text-slate-100 uppercase text-sm">{l.role}</p>
+                            <p className="font-medium text-slate-800 dark:text-slate-100 uppercase text-sm">{l.role}</p>
                             <p className="text-[12px] text-slate-500 uppercase">
                                 {l.quantity} {l.unit || 'un'} x R$ {(l.unit_cost || 0).toFixed(2)}
                             </p>
                         </div>
                     </div>
-                    <div className="w-24 text-right mr-2 font-black text-slate-700 dark:text-slate-200">
+                    <div className="w-24 text-right mr-2 font-semibold text-slate-700 dark:text-slate-200">
                         R$ {(l.total_cost || 0).toFixed(2)}
                     </div>
                     <button 
@@ -984,7 +984,7 @@ const WorksManager: React.FC<Props> = ({
             renderEdit={(data, update) => (
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-2 w-full">
                     <div className="md:col-span-2">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Função</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Função</label>
                         <input
                             type="text"
                             value={data.role || ''}
@@ -993,7 +993,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Qtd</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Qtd</label>
                         <input
                             type="number" min="0"
                             value={data.quantity || 0}
@@ -1002,7 +1002,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Un</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Un</label>
                         <input
                             type="text"
                             value={data.unit || ''}
@@ -1011,7 +1011,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Valor Unit.</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Valor Unit.</label>
                         <input
                             type="number" min="0"
                             value={data.unit_cost || 0}
@@ -1049,11 +1049,11 @@ const WorksManager: React.FC<Props> = ({
                             className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-600 focus:ring-slate-500"
                         />
                         <div className="grow">
-                            <p className="font-bold text-slate-800 dark:text-slate-100 uppercase text-sm">{i.description}</p>
-                            {i.category && <span className="text-[11px] font-black uppercase text-slate-400 bg-slate-100 dark:bg-slate-800 dark:text-slate-400 px-1.5 py-0.5 rounded">{i.category}</span>}
+                            <p className="font-medium text-slate-800 dark:text-slate-100 uppercase text-sm">{i.description}</p>
+                            {i.category && <span className="text-[11px] font-semibold uppercase text-slate-400 bg-slate-100 dark:bg-slate-800 dark:text-slate-400 px-1.5 py-0.5 rounded">{i.category}</span>}
                         </div>
                     </div>
-                    <div className="w-24 text-right mr-4 font-black text-slate-700 dark:text-slate-200">
+                    <div className="w-24 text-right mr-4 font-semibold text-slate-700 dark:text-slate-200">
                         R$ {(i.value || 0).toFixed(2)}
                     </div>
                 </>
@@ -1061,7 +1061,7 @@ const WorksManager: React.FC<Props> = ({
             renderEdit={(data, update) => (
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-2 w-full">
                     <div className="md:col-span-4">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Descrição</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Descrição</label>
                         <input
                             type="text"
                             value={data.description || ''}
@@ -1070,7 +1070,7 @@ const WorksManager: React.FC<Props> = ({
                         />
                     </div>
                     <div className="md:col-span-2">
-                        <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Valor</label>
+                        <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Valor</label>
                         <input
                             type="number" min="0"
                             value={data.value || 0}
@@ -1093,7 +1093,7 @@ const WorksManager: React.FC<Props> = ({
                 <div className="space-y-8">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h1 className="text-3xl font-black text-slate-800 dark:text-slate-100 flex items-center gap-3">
+                            <h1 className="text-3xl font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-3">
                                 <HardHat className="text-green-600" size={36} /> Gestão de Obras
                             </h1>
                             <p className="text-slate-500 font-medium tracking-tight">
@@ -1103,7 +1103,7 @@ const WorksManager: React.FC<Props> = ({
 
                         <button
                             onClick={handleCreateNewWork}
-                            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-green-200/50 flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95"
+                            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-green-200/50 flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95"
                         >
                             <Plus size={20} /> Nova Obra
                         </button>
@@ -1124,7 +1124,7 @@ const WorksManager: React.FC<Props> = ({
 
                                 <div className="flex justify-between items-start mb-2.5 pl-2">
                                     <div className="flex-1 min-w-0 pr-2">
-                                        <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg group-hover:text-green-700 transition-colors truncate uppercase">
+                                        <h3 className="font-medium text-slate-800 dark:text-slate-100 text-lg group-hover:text-green-700 transition-colors truncate uppercase">
                                             {work.name}
                                         </h3>
                                         <p className="text-sm text-slate-500 font-medium truncate">
@@ -1132,7 +1132,7 @@ const WorksManager: React.FC<Props> = ({
                                         </p>
                                     </div>
 
-                                    <span className={`px-2.5 py-1 rounded-full text-[12px] font-black uppercase tracking-wider ${work.status === 'Concluída'
+                                    <span className={`px-2.5 py-1 rounded-full text-[12px] font-semibold uppercase tracking-wider ${work.status === 'Concluída'
                                         ? 'bg-emerald-100 text-emerald-700'
                                         : 'bg-green-100 text-green-700'
                                         }`}>
@@ -1179,7 +1179,7 @@ const WorksManager: React.FC<Props> = ({
                                         </button>
                                     </div>
 
-                                    <div className="flex items-center text-green-600 font-black text-xs group-hover:translate-x-1 transition-transform">
+                                    <div className="flex items-center text-green-600 font-semibold text-xs group-hover:translate-x-1 transition-transform">
                                         EDITAR EXECUÇÃO <ArrowRight size={16} className="ml-1" />
                                     </div>
                                 </div>
@@ -1189,7 +1189,7 @@ const WorksManager: React.FC<Props> = ({
                         {works.length === 0 && (
                             <div className="col-span-full py-20 text-center text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
                                 <Building2 size={48} className="mx-auto mb-4 opacity-10" />
-                                <p className="font-bold uppercase tracking-widest text-xs">Nenhuma obra encontrada</p>
+                                <p className="font-medium uppercase tracking-widest text-xs">Nenhuma obra encontrada</p>
                             </div>
                         )}
                     </div>
@@ -1214,7 +1214,7 @@ const WorksManager: React.FC<Props> = ({
                                 )}
 
                                 <div>
-                                    <h2 className="text-xl font-bold text-green-900 dark:text-green-100 flex items-center gap-2">
+                                    <h2 className="text-xl font-medium text-green-900 dark:text-green-100 flex items-center gap-2">
                                         <HardHat className="text-green-600 dark:text-green-400" />
                                         {String(currentWork?.name || '').toUpperCase()}
                                     </h2>
@@ -1229,7 +1229,7 @@ const WorksManager: React.FC<Props> = ({
                                     <button
                                         type="button"
                                         onClick={() => importPlanItems(currentWork.plan_id!, currentWork.id)}
-                                        className="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg flex items-center gap-2 text-sm font-bold hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
+                                        className="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg flex items-center gap-2 text-sm font-medium hover:bg-slate-200 transition-all border border-slate-200 dark:border-slate-700"
                                     >
                                         <ArrowRight className="rotate-180" size={16} /> Importar Plan.
                                     </button>
@@ -1240,7 +1240,7 @@ const WorksManager: React.FC<Props> = ({
                                         type="button"
                                         onClick={handleManualSave}
                                         disabled={loading}
-                                        className="whitespace-nowrap px-4 py-2 bg-green-600 text-white rounded-lg flex items-center gap-2 text-sm font-bold hover:bg-green-700 shadow-md shadow-green-900/20 disabled:opacity-50"
+                                        className="whitespace-nowrap px-4 py-2 bg-green-600 text-white rounded-lg flex items-center gap-2 text-sm font-medium hover:bg-green-700 shadow-md shadow-green-900/20 disabled:opacity-50"
                                     >
                                         <Save size={16} /> {loading ? 'Salvando...' : 'Salvar'}
                                     </button>
@@ -1259,7 +1259,7 @@ const WorksManager: React.FC<Props> = ({
                                     key={tab.id}
                                     type="button"
                                     onClick={() => setActiveTab(tab.id as any)}
-                                    className={`px-6 py-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${activeTab === tab.id
+                                    className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${activeTab === tab.id
                                         ? 'border-green-600 text-green-600 dark:text-green-400'
                                         : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                                         }`}
@@ -1285,7 +1285,7 @@ const WorksManager: React.FC<Props> = ({
                                                     key={r.id}
                                                     type="button"
                                                     onClick={() => setResourceTab(r.id as any)}
-                                                    className={`px-4 py-1.5 rounded-full text-[12px] font-bold transition-all uppercase tracking-wider ${resourceTab === r.id
+                                                    className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all uppercase tracking-wider ${resourceTab === r.id
                                                         ? 'bg-green-600 text-white shadow-md'
                                                         : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-green-50'
                                                         }`}
@@ -1297,25 +1297,25 @@ const WorksManager: React.FC<Props> = ({
                                         {resourceTab === 'material' && (
                                             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
                                                 <div className="md:col-span-5">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Insumo/Material</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Insumo/Material</label>
                                                     <input type="text" placeholder="Ex: Cimento CP-II" value={newMaterial.name} onChange={e => setNewMaterial(p => ({ ...p, name: e.target.value }))}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Qtd</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Qtd</label>
                                                     <input type="number" min="0" placeholder="0" value={newMaterial.qty} onChange={e => setNewMaterial(p => ({ ...p, qty: e.target.value }))}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-1">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Un</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Un</label>
                                                     <input type="text" value={newMaterial.unit} onChange={e => setNewMaterial(p => ({ ...p, unit: e.target.value }))}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Valor Unit.</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Valor Unit.</label>
                                                     <input type="number" min="0" placeholder="0" value={newMaterial.cost} onChange={e => setNewMaterial(p => ({ ...p, cost: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-material-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
                                                     <button id="add-material-btn" type="button" onClick={() => {
@@ -1325,7 +1325,7 @@ const WorksManager: React.FC<Props> = ({
                                                         materialManager.addItem({ material_name: newMaterial.name.toUpperCase(), unit: newMaterial.unit || 'un', quantity: qty, unit_cost: cost, total_cost: qty * cost });
                                                         setNewMaterial({ name: '', qty: '', unit: 'un', cost: '' });
                                                         notify('Material adicionado', 'success');
-                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
+                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
                                                         <Plus size={14} /> Adicionar
                                                     </button>
                                                 </div>
@@ -1334,28 +1334,28 @@ const WorksManager: React.FC<Props> = ({
                                         {resourceTab === 'mo' && (
                                             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
                                                 <div className="md:col-span-5">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Função/Cargo</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Função/Cargo</label>
                                                     <input type="text" placeholder="Ex: Pedreiro" value={newLabor.role} onChange={e => setNewLabor(p => ({ ...p, role: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-labor-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Qtd</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Qtd</label>
                                                     <input type="number" min="0" placeholder="0" value={newLabor.qty} onChange={e => setNewLabor(p => ({ ...p, qty: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-labor-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-1">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Un</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Un</label>
                                                     <input type="text" value={newLabor.unit} onChange={e => setNewLabor(p => ({ ...p, unit: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-labor-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Valor Unit.</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Valor Unit.</label>
                                                     <input type="number" min="0" placeholder="0" value={newLabor.cost} onChange={e => setNewLabor(p => ({ ...p, cost: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-labor-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
                                                     <button id="add-labor-btn" type="button" onClick={() => {
@@ -1365,7 +1365,7 @@ const WorksManager: React.FC<Props> = ({
                                                         laborManager.addItem({ role: newLabor.role.toUpperCase(), cost_type: newLabor.type as any, unit: newLabor.unit || 'un', quantity: qty, unit_cost: cost, total_cost: qty * cost });
                                                         setNewLabor({ role: '', type: 'Diária', qty: '', unit: 'un', cost: '' });
                                                         notify('Mão de obra adicionada', 'success');
-                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
+                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
                                                         <Plus size={14} /> Adicionar
                                                     </button>
                                                 </div>
@@ -1374,9 +1374,9 @@ const WorksManager: React.FC<Props> = ({
                                         {resourceTab === 'indireto' && (
                                             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
                                                 <div className="md:col-span-3">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Categoria</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Categoria</label>
                                                     <select value={newIndirect.category} onChange={e => setNewIndirect(p => ({ ...p, category: e.target.value }))}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500">
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500">
                                                         <option>Transporte</option>
                                                         <option>Alimentação</option>
                                                         <option>EPI</option>
@@ -1386,16 +1386,16 @@ const WorksManager: React.FC<Props> = ({
                                                     </select>
                                                 </div>
                                                 <div className="md:col-span-4">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Descrição</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Descrição</label>
                                                     <input type="text" placeholder="Ex: Transporte de material" value={newIndirect.description} onChange={e => setNewIndirect(p => ({ ...p, description: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-indirect-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-3">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Valor (R$)</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Valor (R$)</label>
                                                     <input type="number" min="0" placeholder="0" value={newIndirect.value} onChange={e => setNewIndirect(p => ({ ...p, value: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && document.getElementById('add-indirect-btn')?.click()}
-                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-green-500" />
+                                                        className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-green-500" />
                                                 </div>
                                                 <div className="md:col-span-2">
                                                     <button id="add-indirect-btn" type="button" onClick={() => {
@@ -1404,7 +1404,7 @@ const WorksManager: React.FC<Props> = ({
                                                         indirectManager.addItem({ category: newIndirect.category, description: newIndirect.description.toUpperCase(), value });
                                                         setNewIndirect({ category: 'Transporte', description: '', value: '' });
                                                         notify('Custo indireto adicionado', 'success');
-                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
+                                                    }} className="w-full bg-green-600 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 hover:bg-green-700 transition-all shadow-md">
                                                         <Plus size={14} /> Adicionar
                                                     </button>
                                                 </div>
@@ -1412,19 +1412,19 @@ const WorksManager: React.FC<Props> = ({
                                         )}
                                         {resourceTab === 'impostos' && (
                                             <div className="flex justify-center">
-                                                <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Defina as alíquotas abaixo</p>
+                                                <p className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">Defina as alíquotas abaixo</p>
                                             </div>
                                         )}
                                     </>
                                 )}
                                 {activeTab === 'resumo' && (
                                     <div className="flex justify-center">
-                                        <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Resumo Geral Financeiro</p>
+                                        <p className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">Resumo Geral Financeiro</p>
                                     </div>
                                 )}
                                 {activeTab === 'dados' && (
                                     <div className="flex justify-center">
-                                        <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Edite os dados básicos da obra</p>
+                                        <p className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">Edite os dados básicos da obra</p>
                                     </div>
                                 )}
                             </div>
@@ -1436,19 +1436,19 @@ const WorksManager: React.FC<Props> = ({
                             <div className="max-w-2xl mx-auto space-y-8">
                                 <div className="grid grid-cols-2 gap-6">
                                     <div className="space-y-1.5">
-                                        <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">
+                                        <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest ml-1">
                                             Nome da Obra
                                         </label>
                                         <input
                                             type="text"
                                             value={currentWork.name}
                                             onChange={e => setCurrentWork({ ...currentWork, name: e.target.value.toUpperCase() })}
-                                            className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-sm text-slate-800 dark:text-slate-100"
+                                            className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-medium text-sm text-slate-800 dark:text-slate-100"
                                         />
                                     </div>
 
                                     <div className="space-y-1.5">
-                                        <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">
+                                        <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest ml-1">
                                             Status
                                         </label>
                                         <select
@@ -1463,7 +1463,7 @@ const WorksManager: React.FC<Props> = ({
                                                     setCurrentWork({ ...currentWork, status: newStatus });
                                                 }
                                             }}
-                                            className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-sm text-slate-800 dark:text-slate-100"
+                                            className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-medium text-sm text-slate-800 dark:text-slate-100"
                                         >
                                             <option value="Em Andamento">Em Andamento</option>
                                             <option value="Pausada">Pausada</option>
@@ -1473,7 +1473,7 @@ const WorksManager: React.FC<Props> = ({
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">
+                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest ml-1">
                                         Cliente
                                     </label>
                                     <select
@@ -1482,7 +1482,7 @@ const WorksManager: React.FC<Props> = ({
                                             const customer = customers.find(c => c.id === e.target.value);
                                             setCurrentWork({ ...currentWork, client_id: e.target.value, client_name: customer?.name });
                                         }}
-                                        className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-sm text-slate-800 dark:text-slate-100"
+                                        className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-medium text-sm text-slate-800 dark:text-slate-100"
                                     >
                                         <option value="">Selecione...</option>
                                         {customers.map(c => (
@@ -1492,14 +1492,14 @@ const WorksManager: React.FC<Props> = ({
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">
+                                    <label className="block text-[11px] font-medium text-slate-400 uppercase tracking-widest ml-1">
                                         Endereço da Obra
                                     </label>
                                     <input
                                         type="text"
                                         value={currentWork.address}
                                         onChange={e => setCurrentWork({ ...currentWork, address: e.target.value })}
-                                        className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-sm text-slate-800 dark:text-slate-100"
+                                        className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl font-medium text-sm text-slate-800 dark:text-slate-100"
                                     />
                                 </div>
                             </div>
@@ -1534,12 +1534,12 @@ const WorksManager: React.FC<Props> = ({
                                         renderView={(s) => (
                                             <>
                                                 <div className="grow">
-                                                    <p className="font-bold text-slate-800 dark:text-slate-100 uppercase text-sm">{s.description}</p>
+                                                    <p className="font-medium text-slate-800 dark:text-slate-100 uppercase text-sm">{s.description}</p>
                                                     <p className="text-[12px] text-slate-500 uppercase">
                                                         {s.quantity} {s.unit} - Mat: R$ {(s.unit_material_cost || 0).toFixed(2)} | MO: R$ {(s.unit_labor_cost || 0).toFixed(2)} | Ind: R$ {(s.unit_indirect_cost || 0).toFixed(2)}
                                                     </p>
                                                 </div>
-                                                <div className="w-24 text-right mr-4 font-black text-slate-700 dark:text-slate-200">
+                                                <div className="w-24 text-right mr-4 font-semibold text-slate-700 dark:text-slate-200">
                                                     R$ {(s.total_cost || 0).toFixed(2)}
                                                 </div>
                                             </>
@@ -1547,7 +1547,7 @@ const WorksManager: React.FC<Props> = ({
                                         renderEdit={(data, update) => (
                                             <div className="grid grid-cols-1 md:grid-cols-7 gap-2 w-full">
                                                 <div className="md:col-span-2">
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Descrição</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Descrição</label>
                                                     <input
                                                         type="text"
                                                         value={data.description || ''}
@@ -1556,7 +1556,7 @@ const WorksManager: React.FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Un</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Un</label>
                                                     <input
                                                         type="text"
                                                         value={data.unit || ''}
@@ -1565,7 +1565,7 @@ const WorksManager: React.FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Qtd</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Qtd</label>
                                                     <input
                                                         type="number" min="0"
                                                         value={data.quantity ?? 0}
@@ -1574,7 +1574,7 @@ const WorksManager: React.FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Mat</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Mat</label>
                                                     <input
                                                         type="number" min="0"
                                                         value={data.unit_material_cost ?? 0}
@@ -1583,7 +1583,7 @@ const WorksManager: React.FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">MO</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">MO</label>
                                                     <input
                                                         type="number" min="0"
                                                         value={data.unit_labor_cost ?? 0}
@@ -1592,7 +1592,7 @@ const WorksManager: React.FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ind</label>
+                                                    <label className="block text-[11px] font-medium text-slate-400 uppercase mb-1">Ind</label>
                                                     <input
                                                         type="number" min="0"
                                                         value={data.unit_indirect_cost ?? 0}
@@ -1613,10 +1613,10 @@ const WorksManager: React.FC<Props> = ({
                                 {resourceTab === 'material' && (
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
-                                            <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Insumos e Materiais</h3>
+                                            <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Insumos e Materiais</h3>
                                             {materials.length > 0 && (
                                                 <button onClick={() => { const html = generateMaterialsReportHtml(); setPreviewContent({ title: `${currentWork?.id} - MATERIAIS - ${currentWork?.name}`, html, filename: `${currentWork?.id} - MATERIAIS - ${currentWork?.name}` }); setShowPreview(true); }}
-                                                    className="flex items-center gap-2 text-green-600 text-sm font-bold hover:text-green-700">
+                                                    className="flex items-center gap-2 text-green-600 text-sm font-medium hover:text-green-700">
                                                     <Eye size={18} /> Visualizar Lista
                                                 </button>
                                             )}
@@ -1628,12 +1628,12 @@ const WorksManager: React.FC<Props> = ({
                                                 onClearAll={() => materialManager.clearAll('Excluir TODOS os materiais?')} itemName="material" />
                                         )}
                                         <div className="space-y-2">{materials.map(renderMaterialRow)}</div>
-                                        {materials.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhum material lançado ainda.</p></div>}
+                                        {materials.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhum material lançado ainda.</p></div>}
                                         {materials.length > 0 && (
                                             <div className="flex justify-end p-4 bg-green-50/50 rounded-xl border border-green-100 mt-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-[12px] font-bold text-green-600 uppercase tracking-widest">Total Materiais</span>
-                                                    <span className="text-xl font-black text-green-700">R$ {(calculations.totalMaterial || 0).toFixed(2)}</span>
+                                                    <span className="text-[12px] font-medium text-green-600 uppercase tracking-widest">Total Materiais</span>
+                                                    <span className="text-xl font-semibold text-green-700">R$ {(calculations.totalMaterial || 0).toFixed(2)}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -1642,19 +1642,19 @@ const WorksManager: React.FC<Props> = ({
 
                                 {resourceTab === 'mo' && (
                                     <div className="space-y-4">
-                                        <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Mão de Obra</h3>
+                                        <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Mão de Obra</h3>
                                         {labor.length > 0 && (
                                             <SelectionBar count={laborSelect.selectedIds.length} total={labor.length} onToggleAll={() => laborSelect.toggleAll(labor)}
                                                 onDeleteSelected={async () => { await laborManager.deleteMultiple(laborSelect.selectedIds, 'mão de obra'); laborSelect.clearSelection(); }}
                                                 onClearAll={() => laborManager.clearAll('Excluir TODA a mão de obra?')} itemName="mão de obra" />
                                         )}
                                         <div className="space-y-2">{labor.map(renderLaborRow)}</div>
-                                        {labor.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhuma mão de obra lançada.</p></div>}
+                                        {labor.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhuma mão de obra lançada.</p></div>}
                                         {labor.length > 0 && (
                                             <div className="flex justify-end p-4 bg-amber-50/50 rounded-xl border border-amber-100 mt-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-[12px] font-bold text-amber-600 uppercase tracking-widest">Total Mão de Obra</span>
-                                                    <span className="text-xl font-black text-amber-700">R$ {(calculations.totalLabor || 0).toFixed(2)}</span>
+                                                    <span className="text-[12px] font-medium text-amber-600 uppercase tracking-widest">Total Mão de Obra</span>
+                                                    <span className="text-xl font-semibold text-amber-700">R$ {(calculations.totalLabor || 0).toFixed(2)}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -1663,19 +1663,19 @@ const WorksManager: React.FC<Props> = ({
 
                                 {resourceTab === 'indireto' && (
                                     <div className="space-y-4">
-                                        <h3 className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Custos Indiretos</h3>
+                                        <h3 className="font-medium text-slate-800 dark:text-slate-100 uppercase tracking-tighter text-lg">Custos Indiretos</h3>
                                         {indirects.length > 0 && (
                                             <SelectionBar count={indirectSelect.selectedIds.length} total={indirects.length} onToggleAll={() => indirectSelect.toggleAll(indirects)}
                                                 onDeleteSelected={async () => { await indirectManager.deleteMultiple(indirectSelect.selectedIds, 'custo indireto'); indirectSelect.clearSelection(); }}
                                                 onClearAll={() => indirectManager.clearAll('Excluir TODOS os custos indiretos?')} itemName="custo indireto" />
                                         )}
                                         <div className="space-y-2">{indirects.map(renderIndirectRow)}</div>
-                                        {indirects.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Nenhum custo indireto lançado.</p></div>}
+                                        {indirects.length === 0 && <div className="text-center py-10 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800"><p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Nenhum custo indireto lançado.</p></div>}
                                         {indirects.length > 0 && (
                                             <div className="flex justify-end p-4 bg-slate-100/50 rounded-xl border border-slate-200 mt-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">Total Indiretos</span>
-                                                    <span className="text-xl font-black text-slate-700">R$ {(calculations.totalIndirect || 0).toFixed(2)}</span>
+                                                    <span className="text-[12px] font-medium text-slate-500 uppercase tracking-widest">Total Indiretos</span>
+                                                    <span className="text-xl font-semibold text-slate-700">R$ {(calculations.totalIndirect || 0).toFixed(2)}</span>
                                                 </div>
                                             </div>
                                         )}
@@ -1692,7 +1692,7 @@ const WorksManager: React.FC<Props> = ({
 
                                                 return (
                                                     <div key={name} className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                                                        <label className="block text-[12px] font-bold text-slate-400 uppercase tracking-widest mb-2">
+                                                        <label className="block text-[12px] font-medium text-slate-400 uppercase tracking-widest mb-2">
                                                             {name} (%)
                                                         </label>
 
@@ -1700,7 +1700,7 @@ const WorksManager: React.FC<Props> = ({
                                                             <input
                                                                 type="number" min="0"
                                                                 step="0.01"
-                                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 pr-8"
+                                                                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 pr-8"
                                                                 value={taxes.find(t => t.name === name)?.rate || ''}
                                                                 onChange={(e) => {
                                                                     const val = Math.max(0, parseFloat(e.target.value) || 0);
@@ -1722,10 +1722,10 @@ const WorksManager: React.FC<Props> = ({
                                                                     setTaxes(newTaxes);
                                                                 }}
                                                             />
-                                                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">%</span>
+                                                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">%</span>
                                                         </div>
 
-                                                        <div className="text-[12px] font-black text-green-600 dark:text-green-400 text-right">
+                                                        <div className="text-[12px] font-semibold text-green-600 dark:text-green-400 text-right">
                                                             R$ {taxValue.toLocaleString('pt-BR', {
                                                                 minimumFractionDigits: 2,
                                                                 maximumFractionDigits: 2
@@ -1752,15 +1752,15 @@ const WorksManager: React.FC<Props> = ({
                                     ].map((item) => (
                                         <div key={item.label} className={`bg-${item.color}-50 dark:bg-${item.color}-900/20 p-4 rounded-2xl border border-${item.color}-200 dark:border-${item.color}-800 shadow-sm transition-all hover:shadow-md`}>
                                             <div className="flex justify-between items-start mb-1.5">
-                                                <span className={`text-[12px] font-bold text-${item.color}-600 dark:text-${item.color}-400 uppercase tracking-widest`}>{item.label}</span>
+                                                <span className={`text-[12px] font-medium text-${item.color}-600 dark:text-${item.color}-400 uppercase tracking-widest`}>{item.label}</span>
                                                 <div className={`bg-${item.color}-100 dark:bg-${item.color}-900/40 p-1 rounded-lg`}>
                                                     <item.icon size={16} className={`text-${item.color}-600 dark:text-${item.color}-400`} />
                                                 </div>
                                             </div>
-                                            <span className="text-xl font-black text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                                            <span className="text-xl font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">
                                                 R$ {item.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
-                                            <p className={`text-[11px] text-${item.color}-600/60 dark:text-${item.color}-400/60 mt-1 font-bold uppercase`}>{item.desc}</p>
+                                            <p className={`text-[11px] text-${item.color}-600/60 dark:text-${item.color}-400/60 mt-1 font-medium uppercase`}>{item.desc}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -1782,10 +1782,10 @@ const WorksManager: React.FC<Props> = ({
                                             <Eye size={28} className="text-green-600 dark:text-green-400" />
                                         </div>
                                         <div className="text-left">
-                                            <span className="block text-slate-800 dark:text-slate-100 font-black text-lg tracking-tight">
+                                            <span className="block text-slate-800 dark:text-slate-100 font-semibold text-lg tracking-tight">
                                                 Relatório Executivo
                                             </span>
-                                            <span className="text-[12px] text-slate-400 uppercase tracking-widest font-bold">
+                                            <span className="text-[12px] text-slate-400 uppercase tracking-widest font-medium">
                                                 Gerar PDF de Execução
                                             </span>
                                         </div>
@@ -1794,10 +1794,10 @@ const WorksManager: React.FC<Props> = ({
 
                                 <div className="bg-slate-900 dark:bg-slate-950 p-8 rounded-3xl border border-white/10 flex flex-col md:flex-row justify-between items-center shadow-2xl">
                                     <div className="relative z-10 text-center md:text-left mb-6 md:mb-0">
-                                        <p className="text-green-400 text-xs font-bold uppercase tracking-[0.3em] mb-2 flex items-center justify-center md:justify-start gap-2">
+                                        <p className="text-green-400 text-xs font-medium uppercase tracking-[0.3em] mb-2 flex items-center justify-center md:justify-start gap-2">
                                             <Calculator size={14} /> Custo Executado Total
                                         </p>
-                                        <span className="text-4xl md:text-5xl font-black text-white tracking-tighter">
+                                        <span className="text-4xl md:text-5xl font-semibold text-white tracking-tighter">
                                             R$ {(calculations.totalGeneral || 0).toFixed(2)}
                                         </span>
                                     </div>
