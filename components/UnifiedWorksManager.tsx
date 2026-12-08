@@ -381,14 +381,14 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                         onClick={() => handleSelectPlan(plan.id)}
                                         className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
                                     >
-                                        <td className="px-6 py-5 whitespace-nowrap">
-                                            <span className="text-sm font-black text-blue-600 tracking-tight">
+                                        <td className="px-6 py-1.5 whitespace-nowrap">
+                                            <span className="text-[11px] font-black text-blue-600 tracking-tight">
                                                 {plan.id}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-5">
-                                            <div className="max-w-[320px]">
-                                                <p className="font-black text-slate-800 text-sm truncate uppercase tracking-tight">
+                                        <td className="px-6 py-1.5">
+                                            <div className="max-w-[480px]">
+                                                <p className="font-black text-slate-800 text-[11px] truncate uppercase tracking-tight">
                                                     {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
                                                 </p>
                                                 <div className="flex items-center gap-2 mt-0.5">
@@ -398,28 +398,28 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
-                                            <div className="max-w-[450px]">
-                                                <p className="text-slate-500 text-xs font-bold uppercase leading-relaxed tracking-tight line-clamp-2 italic">
+                                        <td className="px-6 py-1.5">
+                                            <div className="max-w-[640px]">
+                                                <p className="text-slate-500 text-[11px] font-bold uppercase tracking-tight truncate">
                                                     {plan.name}
                                                 </p>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5 text-right whitespace-nowrap">
-                                            <span className="font-black text-slate-800 text-sm">
+                                        <td className="px-6 py-1.5 text-right whitespace-nowrap">
+                                            <span className="font-black text-slate-800 text-[11px]">
                                                 R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-5 text-right whitespace-nowrap">
+                                        <td className="px-6 py-1.5 text-right whitespace-nowrap">
                                             {getRealizedTotal(plan) > 0 ? (
-                                                <span className="font-black text-emerald-600 text-sm">
+                                                <span className="font-black text-emerald-600 text-[11px]">
                                                     R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-300 text-xs font-bold uppercase">—</span>
+                                                <span className="text-slate-300 text-[11px] font-bold uppercase">—</span>
                                             )}
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-1.5">
                                             <div className="flex items-center justify-end gap-1">
                                                 <button
                                                     type="button"
