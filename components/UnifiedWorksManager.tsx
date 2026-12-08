@@ -391,11 +391,7 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                                 <p className="font-black text-slate-800 text-[11px] truncate uppercase tracking-tight">
                                                     {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
                                                 </p>
-                                                <div className="flex items-center gap-2 mt-0.5">
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${plan.status === 'Concluído' ? 'bg-emerald-500' : 'bg-blue-500'}`}></div>
-                                                    <span className="text-[11px] font-black text-slate-400 uppercase tracking-tighter">{plan.status}</span>
-                                                    {!isAdmin && <span className="text-[11px] font-black text-rose-500 uppercase tracking-tighter ml-2 bg-rose-50 px-1 rounded">BLOQUEADO</span>}
-                                                </div>
+                                                {!isAdmin && <span className="text-[11px] font-black text-rose-500 uppercase tracking-tighter bg-rose-50 px-1 rounded">BLOQUEADO</span>}
                                             </div>
                                         </td>
                                         <td className="px-6 py-1.5">
