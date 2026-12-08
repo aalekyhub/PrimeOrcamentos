@@ -734,7 +734,7 @@ const BudgetManager: React.FC<Props> = ({
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-[1fr_80px_80px_110px_56px] gap-2 items-start">
+                    <div className="grid grid-cols-1 md:grid-cols-[1fr_64px_64px_96px_56px] gap-2 items-start">
                       <div className="min-w-0">
                         <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center ml-1">Descrição</label>
                         <textarea
@@ -783,7 +783,7 @@ const BudgetManager: React.FC<Props> = ({
                             setDraggedItemIndex(null);
                             setDragOverItemIndex(null);
                           }}
-                          className={`grid grid-cols-[44px_1fr_80px_80px_110px_110px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
+                          className={`grid grid-cols-[44px_1fr_64px_64px_96px_100px_32px] items-center p-2 rounded-lg border group gap-2 transition-all ${dragOverItemIndex === index ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' : 'bg-white dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:border-blue-200 cursor-default'}`}
                         >
                           <div className="flex items-center justify-center gap-0.5 shrink-0">
                             <div
