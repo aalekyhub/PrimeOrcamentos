@@ -285,7 +285,7 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                         )}
 
                         <div>
-                            <h2 className="text-xl font-medium text-blue-900 dark:text-blue-100 flex items-center gap-2">
+                            <h2 className="text-xl font-bold text-blue-900 dark:text-blue-100 flex items-center gap-2">
                                 <HardHat className="text-blue-600 dark:text-blue-400" />
                                 {String(currentPlan.name || '').toUpperCase()}
                             </h2>
@@ -301,13 +301,13 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                                 <button
                                     type="button"
                                     onClick={onSave}
-                                    className="px-4 py-2 bg-blue-600 text-white rounded-lg flex items-center gap-2 text-sm font-medium hover:bg-blue-700 shadow-md shadow-blue-900/20"
+                                    className="px-4 py-2 bg-blue-600 text-white rounded-lg flex items-center gap-2 text-sm font-bold hover:bg-blue-700 shadow-md shadow-blue-900/20"
                                 >
                                     <Save size={16} />
                                     Salvar
                                 </button>
                             ) : (
-                                <div className="px-4 py-2 bg-rose-50 text-rose-500 rounded-lg flex items-center gap-2 text-xs font-semibold uppercase border border-rose-200">
+                                <div className="px-4 py-2 bg-rose-50 text-rose-500 rounded-lg flex items-center gap-2 text-xs font-black uppercase border border-rose-200">
                                     <AlertCircle size={14} />
                                     Somente Leitura
                                 </div>
@@ -327,7 +327,7 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                             key={tab.id}
                             type="button"
                             onClick={() => setActiveTab(tab.id as MainTab)}
-                            className={`px-6 py-4 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${activeTab === tab.id
+                            className={`px-6 py-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${activeTab === tab.id
                                 ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                                 : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                                 }`}
@@ -357,7 +357,7 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                                             key={r.id}
                                             type="button"
                                             onClick={() => setResourceTab(r.id as ResourceTab)}
-                                            className={`px-4 py-1.5 rounded-full text-[0.75rem] font-medium transition-all uppercase tracking-wider ${resourceTab === r.id
+                                            className={`px-4 py-1.5 rounded-full text-[12px] font-bold transition-all uppercase tracking-wider ${resourceTab === r.id
                                                 ? 'bg-blue-600 text-white shadow-md'
                                                 : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-blue-50'
                                                 }`}
@@ -377,19 +377,19 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                                 )}
                                 {resourceTab === 'impostos' && (
                                     <div className="flex justify-center">
-                                        <p className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest">Defina as alíquotas abaixo</p>
+                                        <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Defina as alíquotas abaixo</p>
                                     </div>
                                 )}
                             </>
                         )}
                         {activeTab === 'resumo' && (
                             <div className="flex justify-center">
-                                <p className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest text-center">Resumo Geral Financeiro</p>
+                                <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest text-center">Resumo Geral Financeiro</p>
                             </div>
                         )}
                         {activeTab === 'dados' && (
                             <div className="flex justify-center">
-                                <p className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest text-center">Edite os dados básicos da obra</p>
+                                <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest text-center">Edite os dados básicos da obra</p>
                             </div>
                         )}
                     </div>

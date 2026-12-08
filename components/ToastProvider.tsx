@@ -52,7 +52,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             {toast.type === 'error' && <AlertCircle className="w-5 h-5" />}
             {toast.type === 'info' && <Info className="w-5 h-5" />}
             {toast.type === 'warning' && <AlertCircle className="w-5 h-5" />}
-            <span className="text-sm font-medium">{toast.message}</span>
+            <span className="text-sm font-bold">{toast.message}</span>
             <button onClick={() => setToasts(prev => prev.filter(t => t.id !== toast.id))} className="ml-2 opacity-50 hover:opacity-100">
               <X className="w-4 h-4" />
             </button>

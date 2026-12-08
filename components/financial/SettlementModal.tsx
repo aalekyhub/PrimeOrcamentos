@@ -39,22 +39,22 @@ const SettlementModal: React.FC<SettlementModalProps> = ({
       <div className="bg-white dark:bg-slate-800 w-full max-w-md rounded-[2.5rem] shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden animate-in zoom-in-95 duration-300">
         <div className="p-8">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-xl font-semibold text-slate-900 dark:text-white uppercase tracking-widest">Confirmar Baixa</h3>
+            <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-widest">Confirmar Baixa</h3>
             <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors">
               <X className="w-5 h-5 text-slate-400" />
             </button>
           </div>
 
           <div className="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-3xl mb-8">
-            <p className="text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest mb-2">Resumo do Lançamento</p>
-            <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">{entry.description}</h4>
-            <p className={`text-2xl font-semibold ${entry.type === 'RECEBER' || entry.type === 'INVESTIMENTO' ? 'text-emerald-500' : 'text-rose-500'}`}>
+            <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest mb-2">Resumo do Lançamento</p>
+            <h4 className="text-lg font-black text-slate-900 dark:text-white mb-1">{entry.description}</h4>
+            <p className={`text-2xl font-black ${entry.type === 'RECEBER' || entry.type === 'INVESTIMENTO' ? 'text-emerald-500' : 'text-rose-500'}`}>
               R$ {entry.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
           </div>
 
           <div className="space-y-4 mb-8">
-            <label className="text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest block px-1">Selecione a Conta Origem/Destino</label>
+            <label className="text-[12px] font-black text-slate-400 uppercase tracking-widest block px-1">Selecione a Conta Origem/Destino</label>
             <div className="grid grid-cols-1 gap-3">
               {displayAccounts.map(acc => (
                 <div 
@@ -71,8 +71,8 @@ const SettlementModal: React.FC<SettlementModalProps> = ({
                       <Wallet className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-slate-900 dark:text-white uppercase">{acc.name}</p>
-                      <p className="text-[0.75rem] font-medium text-slate-400">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
+                      <p className="text-xs font-black text-slate-900 dark:text-white uppercase">{acc.name}</p>
+                      <p className="text-[12px] font-bold text-slate-400">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
                     </div>
                   </div>
                   {selectedAccountId === acc.id && (
@@ -88,7 +88,7 @@ const SettlementModal: React.FC<SettlementModalProps> = ({
           <button
             onClick={handleConfirmClick}
             disabled={!selectedAccountId || isConfirming}
-            className="w-full py-4 bg-slate-900 text-white rounded-2xl font-semibold uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-slate-800 transition-all disabled:opacity-50"
+            className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-slate-800 transition-all disabled:opacity-50"
           >
             <DollarSign className="w-5 h-5" />
             {isConfirming ? 'Confirmando...' : 'Confirmar Pagamento'}

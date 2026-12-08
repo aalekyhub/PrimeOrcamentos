@@ -178,16 +178,16 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
       <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
-          <h2 className="text-2xl font-medium text-slate-900 dark:text-white">Configurações da Empresa</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Configurações da Empresa</h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm">Personalize os dados e garanta a segurança das suas informações.</p>
         </div>
 
         {isAdmin ? (
-          <button onClick={() => handleSave(company).then(() => notify("Configurações salvas com sucesso!"))} className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-2xl font-medium flex items-center gap-2 shadow-lg shadow-blue-900/20 transition-all active:scale-95">
+          <button onClick={() => handleSave(company).then(() => notify("Configurações salvas com sucesso!"))} className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-blue-900/20 transition-all active:scale-95">
             <Save className="w-5 h-5" /> Salvar Configurações
           </button>
         ) : (
-          <div className="bg-rose-50 text-rose-500 px-6 py-3 rounded-2xl font-semibold text-xs border border-rose-200 flex items-center gap-2 uppercase">
+          <div className="bg-rose-50 text-rose-500 px-6 py-3 rounded-2xl font-black text-xs border border-rose-200 flex items-center gap-2 uppercase">
             <ShieldCheck className="w-5 h-5" /> Somente Consulta
           </div>
         )}
@@ -196,7 +196,7 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-6">
-            <h4 className="text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Identidade Visual</h4>
+            <h4 className="text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Identidade Visual</h4>
             <div className="relative group mx-auto w-full h-40 flex items-center justify-center bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700">
               {company.logo ? (
                 <div className="relative flex items-center justify-center p-4 w-full h-full">
@@ -208,43 +208,43 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
               ) : (
                 <button onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center gap-2 text-slate-400 hover:text-blue-500 transition-colors">
                   <Upload className="w-8 h-8" />
-                  <span className="text-[0.75rem] font-medium uppercase">{isAdmin ? 'Carregar Logo' : 'Logo da Empresa'}</span>
+                  <span className="text-[12px] font-bold uppercase">{isAdmin ? 'Carregar Logo' : 'Logo da Empresa'}</span>
                 </button>
               )}
             </div>
             <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleLogoUpload} disabled={!isAdmin} />
             <div className="pt-4 border-t border-slate-50 dark:border-slate-800 text-left space-y-4">
               <div className="space-y-2">
-                <div className="flex justify-between text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Logo</span><span>{company.logoSize}px</span></div>
+                <div className="flex justify-between text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Logo</span><span>{company.logoSize}px</span></div>
                 <input type="range" min="40" max="200" step="5" className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600 disabled:opacity-50" value={company.logoSize} onChange={e => setCompany({ ...company, logoSize: Number(e.target.value) })} disabled={!isAdmin} />
               </div>
               <div className="space-y-2">
-                <div className="flex justify-between text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte</span><span>{company.nameFontSize}px</span></div>
+                <div className="flex justify-between text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte</span><span>{company.nameFontSize}px</span></div>
                 <input type="range" min="16" max="48" step="1" className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600 disabled:opacity-50" value={company.nameFontSize} onChange={e => setCompany({ ...company, nameFontSize: Number(e.target.value) })} disabled={!isAdmin} />
               </div>
               <div className="space-y-2">
-                <div className="flex justify-between text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte (Descrição)</span><span>{company.descriptionFontSize || 10}px</span></div>
+                <div className="flex justify-between text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte (Descrição)</span><span>{company.descriptionFontSize || 10}px</span></div>
                 <input type="range" min="8" max="16" step="1" className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600" value={company.descriptionFontSize || 10} onChange={e => setCompany({ ...company, descriptionFontSize: Number(e.target.value) })} />
               </div>
               <div className="space-y-2">
-                <div className="flex justify-between text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte (Itens)</span><span>{company.itemsFontSize || 10}px</span></div>
+                <div className="flex justify-between text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase"><span>Tamanho Fonte (Itens)</span><span>{company.itemsFontSize || 10}px</span></div>
                 <input type="range" min="8" max="14" step="1" className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600" value={company.itemsFontSize || 10} onChange={e => setCompany({ ...company, itemsFontSize: Number(e.target.value) })} />
               </div>
             </div>
           </div>
 
           <div className="bg-indigo-900 text-white p-6 rounded-3xl shadow-xl space-y-6">
-            <h4 className="text-[0.75rem] font-semibold text-indigo-300 uppercase tracking-widest flex items-center gap-2 border-b border-white/10 pb-2">
+            <h4 className="text-[12px] font-black text-indigo-300 uppercase tracking-widest flex items-center gap-2 border-b border-white/10 pb-2">
               <Database className="w-4 h-4" /> Segurança de Dados
             </h4>
             <div className="space-y-3">
-              <p className="text-[0.75rem] text-indigo-200 leading-relaxed font-medium">Seus dados estão salvos localmente. Recomendamos exportar um backup semanalmente.</p>
-              <button onClick={handleExportData} className="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white py-3 rounded-xl font-medium text-xs flex items-center justify-center gap-2 transition-all">
+              <p className="text-[12px] text-indigo-200 leading-relaxed font-medium">Seus dados estão salvos localmente. Recomendamos exportar um backup semanalmente.</p>
+              <button onClick={handleExportData} className="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all">
                 <Download className="w-4 h-4" /> Exportar Backup (JSON)
               </button>
               {isAdmin && (
                 <>
-                  <button onClick={() => importInputRef.current?.click()} className="w-full bg-emerald-500 hover:bg-emerald-400 text-white py-3 rounded-xl font-medium text-xs flex items-center justify-center gap-2 transition-all">
+                  <button onClick={() => importInputRef.current?.click()} className="w-full bg-emerald-500 hover:bg-emerald-400 text-white py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all">
                     <RefreshCw className="w-4 h-4" /> Importar Backup
                   </button>
                   <input type="file" ref={importInputRef} className="hidden" accept=".json" onChange={handleImportData} />
@@ -258,11 +258,11 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
           <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="md:col-span-2">
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Nome da Empresa</label>
-                <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-medium text-slate-900 dark:text-white disabled:opacity-70" value={company.name} onChange={e => setCompany({ ...company, name: e.target.value })} disabled={!isAdmin} />
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Nome da Empresa</label>
+                <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-900 dark:text-white disabled:opacity-70" value={company.name} onChange={e => setCompany({ ...company, name: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">CNPJ</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">CNPJ</label>
                 <div className="relative">
                   <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.cnpj} onChange={e => {
                     let val = e.target.value;
@@ -285,44 +285,44 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Inscrição Municipal</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Inscrição Municipal</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.municipalRegistration || ''} onChange={e => setCompany({ ...company, municipalRegistration: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Slogan</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Slogan</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.tagline} onChange={e => setCompany({ ...company, tagline: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">E-mail</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">E-mail</label>
                 <input type="email" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.email} onChange={e => setCompany({ ...company, email: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">WhatsApp</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">WhatsApp</label>
                 <div className="relative">
                   <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 pr-10 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.phone} onChange={e => setCompany({ ...company, phone: formatPhone(e.target.value) })} disabled={!isAdmin} />
                   <button onClick={openWhatsApp} className="absolute right-3 top-3 text-emerald-500"><MessageCircle className="w-5 h-5" /></button>
                 </div>
               </div>
               <div className="md:col-span-1">
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Validade da Proposta (Dias)</label>
-                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-medium text-slate-900 dark:text-white disabled:opacity-70" value={company.defaultProposalValidity || 15} onChange={e => setCompany({ ...company, defaultProposalValidity: Number(e.target.value) })} disabled={!isAdmin} />
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Validade da Proposta (Dias)</label>
+                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-900 dark:text-white disabled:opacity-70" value={company.defaultProposalValidity || 15} onChange={e => setCompany({ ...company, defaultProposalValidity: Number(e.target.value) })} disabled={!isAdmin} />
               </div>
               <div className="md:col-span-1">
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Margem Superior PDF (mm)</label>
-                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-medium text-slate-900 dark:text-white disabled:opacity-70" value={company.printMarginTop || 15} onChange={e => setCompany({ ...company, printMarginTop: Number(e.target.value) })} disabled={!isAdmin} />
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Margem Superior PDF (mm)</label>
+                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-900 dark:text-white disabled:opacity-70" value={company.printMarginTop || 15} onChange={e => setCompany({ ...company, printMarginTop: Number(e.target.value) })} disabled={!isAdmin} />
               </div>
               <div className="md:col-span-1">
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Margem Inferior PDF (mm)</label>
-                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-medium text-slate-900 dark:text-white disabled:opacity-70" value={company.printMarginBottom || 15} onChange={e => setCompany({ ...company, printMarginBottom: Number(e.target.value) })} disabled={!isAdmin} />
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Margem Inferior PDF (mm)</label>
+                <input type="number" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-900 dark:text-white disabled:opacity-70" value={company.printMarginBottom || 15} onChange={e => setCompany({ ...company, printMarginBottom: Number(e.target.value) })} disabled={!isAdmin} />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Endereço</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Endereço</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.address} onChange={e => setCompany({ ...company, address: e.target.value })} disabled={!isAdmin} />
               </div>
             </div>
 
             <div className="flex justify-end pt-4">
-              <p className="text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest">
+              <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest">
                 Lembre-se de salvar suas alterações
               </p>
             </div>

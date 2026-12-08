@@ -57,7 +57,7 @@ const Dashboard: React.FC<DashboardProps> = ({ stats, orders, transactions, curr
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div>
-        <h2 className="text-3xl font-medium text-slate-900 dark:text-white tracking-tighter">Painel de Controle</h2>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tighter">Painel de Controle</h2>
         <p className="text-slate-400 dark:text-slate-500 font-normal text-lg mt-2 font-mono">{greeting}, {company.name}! Aqui está o resumo do seu negócio hoje.</p>
       </div>
 
@@ -76,8 +76,8 @@ const Dashboard: React.FC<DashboardProps> = ({ stats, orders, transactions, curr
               <item.icon className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-[0.75rem] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">{item.label}</p>
-              <h3 className="text-xl font-medium text-slate-900 dark:text-white tracking-tight">{item.title}</h3>
+              <p className="text-[12px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">{item.label}</p>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">{item.title}</h3>
             </div>
           </div>
         ))}
@@ -108,12 +108,12 @@ const Dashboard: React.FC<DashboardProps> = ({ stats, orders, transactions, curr
                   <div className={`p-4 bg-${stat.color}-50 dark:bg-${stat.color}-900/20 text-${stat.color}-600 dark:text-${stat.color}-400 rounded-2xl group-hover:scale-110 transition-transform`}>
                     <stat.icon className="w-8 h-8" />
                   </div>
-                  <span className="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-widest">{stat.label}</span>
+                  <span className="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{stat.label}</span>
                 </div>
-                <h3 className="text-2xl font-medium text-slate-900 dark:text-white tracking-tighter whitespace-nowrap">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tighter whitespace-nowrap">
                   {stat.isCurrency && typeof stat.value === 'number' ? `R$ ${stat.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : stat.value}
                 </h3>
-                <p className="text-sm mt-3 text-slate-400 dark:text-slate-500 font-medium uppercase tracking-wider">{stat.sub}</p>
+                <p className="text-sm mt-3 text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">{stat.sub}</p>
               </>
             )}
           </div>

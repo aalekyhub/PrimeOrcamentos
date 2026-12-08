@@ -30,7 +30,7 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
   return (
     <div className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border-2 border-blue-100 dark:border-blue-900 shadow-xl space-y-6 animate-in slide-in-from-top-4 duration-300 max-w-4xl mx-auto">
       <div className="flex items-center justify-between border-b dark:border-slate-700 pb-4">
-        <h4 className="font-medium text-slate-800 dark:text-white text-sm uppercase tracking-widest">Novo Lançamento Provisionado</h4>
+        <h4 className="font-bold text-slate-800 dark:text-white text-sm uppercase tracking-widest">Novo Lançamento Provisionado</h4>
         <button onClick={() => setShowEntryForm(false)} className="text-slate-400 hover:text-rose-500 transition-colors">
           <Plus className="w-6 h-6 rotate-45" />
         </button>
@@ -39,19 +39,19 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
       <form onSubmit={handleAddEntry} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Tipo de Lançamento</label>
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Tipo de Lançamento</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setFormData({ ...formData, type: 'RECEBER' as any })}
-                className={`py-3 px-2 rounded-xl text-[0.75rem] font-semibold border-2 transition-all uppercase tracking-tighter ${formData.type === 'RECEBER' ? 'bg-emerald-50 border-emerald-500 text-emerald-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
+                className={`py-3 px-2 rounded-xl text-[12px] font-black border-2 transition-all uppercase tracking-tighter ${formData.type === 'RECEBER' ? 'bg-emerald-50 border-emerald-500 text-emerald-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
               >
                 A RECEBER
               </button>
               <button
                 type="button"
                 onClick={() => setFormData({ ...formData, type: 'PAGAR' as any })}
-                className={`py-3 px-2 rounded-xl text-[0.75rem] font-semibold border-2 transition-all uppercase tracking-tighter ${formData.type === 'PAGAR' ? 'bg-rose-50 border-rose-500 text-rose-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
+                className={`py-3 px-2 rounded-xl text-[12px] font-black border-2 transition-all uppercase tracking-tighter ${formData.type === 'PAGAR' ? 'bg-rose-50 border-rose-500 text-rose-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
               >
                 A PAGAR
               </button>
@@ -62,7 +62,7 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
                   setFormData({ ...formData, type: 'INVESTIMENTO' as any, category: aporteCat });
                   notify("Tipo Investimento: Categoria ajustada automaticamente.");
                 }}
-                className={`py-3 px-2 rounded-xl text-[0.75rem] font-semibold border-2 transition-all uppercase tracking-tighter ${formData.type === 'INVESTIMENTO' ? 'bg-indigo-50 border-indigo-500 text-indigo-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
+                className={`py-3 px-2 rounded-xl text-[12px] font-black border-2 transition-all uppercase tracking-tighter ${formData.type === 'INVESTIMENTO' ? 'bg-indigo-50 border-indigo-500 text-indigo-600' : 'bg-slate-50 border-transparent text-slate-400 opacity-60'}`}
               >
                 EMPRÉSTIMO
               </button>
@@ -70,15 +70,15 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Valor (R$)</label>
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Valor (R$)</label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">R$</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">R$</span>
               <input
                 type="number"
                 min="0"
                 step="0.01"
                 required
-                className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 pl-12 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-900 dark:text-white"
+                className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 pl-12 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900 dark:text-white"
                 value={formData.amount || ''}
                 onChange={e => setFormData({ ...formData, amount: Math.max(0, Number(e.target.value)) })}
               />
@@ -86,32 +86,32 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Vencimento</label>
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Vencimento</label>
             <input
               type="date"
               required
-              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-900 dark:text-white"
+              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900 dark:text-white"
               value={formData.dueDate}
               onChange={e => setFormData({ ...formData, dueDate: e.target.value })}
             />
           </div>
 
           <div className="lg:col-span-2">
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Descrição / Histórico</label>
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Descrição / Histórico</label>
             <input
               type="text"
               placeholder="Ex: Compra de materiais, Aluguel Abril..."
               required
-              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-900 dark:text-white"
+              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900 dark:text-white"
               value={formData.description || ''}
               onChange={e => setFormData({ ...formData, description: e.target.value })}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Categoria</label>
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Categoria</label>
             <select
-              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-900 dark:text-white"
+              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900 dark:text-white"
               value={formData.category}
               onChange={e => {
                 const newCatName = e.target.value;
@@ -143,10 +143,10 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
 
           {formData.type === 'INVESTIMENTO' && (
             <div>
-              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">Conta de Destino</label>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">Conta de Destino</label>
               <select
                 required
-                className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-900 dark:text-white"
+                className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900 dark:text-white"
                 value={formData.accountId || ''}
                 onChange={e => setFormData({ ...formData, accountId: e.target.value })}
               >
@@ -159,7 +159,7 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
           )}
 
           <div className="lg:col-span-3">
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase">
+            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase">
               {formData.type === 'INVESTIMENTO' ? 'Sócio / Origem (Opcional)' : formData.type === 'RECEBER' ? 'Cliente (Opcional)' : 'Fornecedor (Opcional)'}
             </label>
             <div className="flex gap-4">
@@ -167,7 +167,7 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
                 type="text"
                 list="customers-list"
                 placeholder={formData.type === 'INVESTIMENTO' ? 'Nome do Sócio ou Origem...' : formData.type === 'RECEBER' ? 'Nome do Cliente...' : 'Nome do Fornecedor...'}
-                className="flex-1 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+                className="flex-1 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 font-bold"
                 value={formData.type === 'RECEBER' ? (formData.customerName || '') : (formData.supplierName || '')}
                 onChange={e => formData.type === 'RECEBER' ? setFormData({ ...formData, customerName: e.target.value }) : setFormData({ ...formData, supplierName: e.target.value })}
               />
@@ -189,7 +189,7 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
                   className={`h-full px-4 rounded-xl flex items-center gap-2 cursor-pointer transition-all border-2 border-dashed ${formData.attachment ? 'bg-blue-50 border-blue-400 text-blue-600' : 'bg-slate-50 border-slate-200 text-slate-400 hover:border-blue-300'}`}
                 >
                   <FileUp className="w-5 h-5" />
-                  <span className="text-[0.75rem] font-semibold uppercase">
+                  <span className="text-[12px] font-black uppercase">
                     {formData.attachment ? 'Arquivo Pronto' : 'Anexo'}
                   </span>
                 </label>
@@ -202,13 +202,13 @@ const FinancialEntryForm: React.FC<FinancialEntryFormProps> = ({
           <button
             type="button"
             onClick={() => setShowEntryForm(false)}
-            className="px-8 py-3.5 rounded-xl text-xs font-semibold uppercase text-slate-400 hover:bg-slate-50 transition-all tracking-widest"
+            className="px-8 py-3.5 rounded-xl text-xs font-black uppercase text-slate-400 hover:bg-slate-50 transition-all tracking-widest"
           >
             Descartar
           </button>
           <button
             type="submit"
-            className="bg-blue-600 text-white px-10 py-3.5 rounded-xl text-xs font-semibold shadow-lg hover:bg-blue-700 transition-all uppercase tracking-widest"
+            className="bg-blue-600 text-white px-10 py-3.5 rounded-xl text-xs font-black shadow-lg hover:bg-blue-700 transition-all uppercase tracking-widest"
           >
             {formData.type === 'INVESTIMENTO' ? 'Registrar Empréstimo' : 'Provisionar Lançamento'}
           </button>

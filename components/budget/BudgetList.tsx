@@ -107,13 +107,13 @@ const BudgetList: React.FC<BudgetListProps> = ({
         <>
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div>
-                    <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tighter flex items-center gap-2">
+                    <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tighter flex items-center gap-2">
                         Orçamentos <span className="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs px-2 py-1 rounded-full">{counts.ALL}</span>
                     </h2>
-                    <p className="text-slate-400 dark:text-slate-500 text-xs font-medium uppercase tracking-widest">Gerencie suas propostas comerciais</p>
+                    <p className="text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest">Gerencie suas propostas comerciais</p>
                 </div>
                 <div className="flex gap-4 w-full md:w-auto">
-                    <button onClick={onNewBudget} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium text-xs uppercase tracking-widest shadow-md shadow-blue-900/20 hover:shadow-blue-900/40 transition-all flex items-center gap-2 active:scale-95">
+                    <button onClick={onNewBudget} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-md shadow-blue-900/20 hover:shadow-blue-900/40 transition-all flex items-center gap-2 active:scale-95">
                         <Plus className="w-4 h-4" /> Novo Orçamento
                     </button>
                 </div>
@@ -125,7 +125,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     <input
                         type="text"
                         placeholder="Buscar por cliente ou Orçamento..."
-                        className="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 transition-all font-medium text-slate-700 dark:text-slate-300 outline-none"
+                        className="w-full pl-12 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 transition-all font-bold text-slate-700 dark:text-slate-300 outline-none"
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                     />
@@ -135,12 +135,12 @@ const BudgetList: React.FC<BudgetListProps> = ({
                         <button
                             key={tab.id}
                             onClick={() => changeStatusFilter(tab.id)}
-                            className={`px-4 py-2 rounded-xl text-xs font-medium transition-all flex items-center gap-2 ${statusFilter === tab.id
+                            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${statusFilter === tab.id
                                 ? 'bg-slate-900 dark:bg-blue-600 text-white shadow-sm'
                                 : 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700'}`}
                         >
                             {tab.label}
-                            <span className={`text-[0.75rem] px-1.5 py-0.5 rounded-md ${statusFilter === tab.id ? 'bg-white/20' : 'bg-slate-200/70 dark:bg-slate-700'}`}>
+                            <span className={`text-[12px] px-1.5 py-0.5 rounded-md ${statusFilter === tab.id ? 'bg-white/20' : 'bg-slate-200/70 dark:bg-slate-700'}`}>
                                 {counts[tab.id]}
                             </span>
                         </button>
@@ -149,7 +149,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                 {!isAdmin && (
                     <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl flex items-center gap-3">
                         <ScrollText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                        <p className="text-[0.75rem] font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-widest leading-relaxed">
+                        <p className="text-[12px] font-black text-amber-700 dark:text-amber-300 uppercase tracking-widest leading-relaxed">
                             Apenas Administradores podem alterar ou excluir orçamentos salvos. Você está em modo de visualização restringida.
                         </p>
                     </div>
@@ -160,23 +160,23 @@ const BudgetList: React.FC<BudgetListProps> = ({
                 {budgets.map(budget => (
                     <div key={budget.id} onClick={() => onEdit(budget)} className="bg-white dark:bg-slate-900/50 rounded-2xl border dark:border-slate-800 shadow-sm p-4 space-y-3 cursor-pointer active:bg-blue-50/60 dark:active:bg-slate-800/50">
                         <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-mono font-normal text-blue-600">{budget.id}</span>
+                            <span className="text-xs font-mono font-black text-blue-600">{budget.id}</span>
                             {budget.status === OrderStatus.APPROVED ? (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.75rem] font-medium bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
                                     <CheckCircle className="w-3.5 h-3.5" /> Aprovado
                                 </span>
                             ) : (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.75rem] font-medium bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500" /> Pendente
                                 </span>
                             )}
                         </div>
                         <div>
-                            <p className="text-sm font-normal uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</p>
-                            <p className="text-xs font-normal text-slate-400 dark:text-slate-500 uppercase line-clamp-2 mt-1">{budget.description}</p>
+                            <p className="text-sm font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</p>
+                            <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase line-clamp-2 mt-1">{budget.description}</p>
                         </div>
                         <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                            <span className="text-sm font-normal text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                             <div className="flex gap-0.5 flex-wrap justify-end">
                                 {renderActions(budget)}
                             </div>
@@ -184,7 +184,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     </div>
                 ))}
                 {budgets.length === 0 && (
-                    <div className="bg-white dark:bg-slate-900/50 rounded-2xl border dark:border-slate-800 p-8 text-center text-slate-400 font-medium uppercase tracking-widest text-xs">
+                    <div className="bg-white dark:bg-slate-900/50 rounded-2xl border dark:border-slate-800 p-8 text-center text-slate-400 font-bold uppercase tracking-widest text-xs">
                         Nenhum orçamento encontrado
                     </div>
                 )}
@@ -192,7 +192,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
 
             <div className="hidden md:block bg-white dark:bg-slate-900/50 rounded-[2rem] border dark:border-slate-800 overflow-hidden shadow-sm overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[0.75rem] font-semibold uppercase text-slate-400 dark:text-slate-500 border-b dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[12px] font-black uppercase text-slate-400 dark:text-slate-500 border-b dark:border-slate-800">
                         <tr>
                             <th className="px-5 py-4">ORC</th>
                             <th className="px-5 py-4">STATUS</th>
@@ -205,21 +205,21 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {budgets.map(budget => (
                             <tr key={budget.id} onClick={() => onEdit(budget)} className="hover:bg-blue-50/60 dark:hover:bg-slate-800/50 group transition-all cursor-pointer">
-                                <td className="px-5 py-4 text-xs font-mono font-normal text-blue-600 whitespace-nowrap">{budget.id}</td>
+                                <td className="px-5 py-4 text-xs font-mono font-black text-blue-600 whitespace-nowrap">{budget.id}</td>
                                 <td className="px-5 py-4 whitespace-nowrap">
                                     {budget.status === OrderStatus.APPROVED ? (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.75rem] font-medium bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
+                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
                                             <CheckCircle className="w-3.5 h-3.5" /> Aprovado
                                         </span>
                                     ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.75rem] font-medium bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
                                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" /> Pendente
                                         </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4 text-sm font-normal uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
-                                <td className="px-5 py-4 text-xs font-normal text-slate-400 dark:text-slate-500 uppercase max-w-[260px] truncate" title={budget.description}>{budget.description}</td>
-                                <td className="px-5 py-4 text-sm font-normal text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                <td className="px-5 py-4 text-sm font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
+                                <td className="px-5 py-4 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[260px] truncate" title={budget.description}>{budget.description}</td>
+                                <td className="px-5 py-4 text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                                 <td className="px-5 py-4">
                                     <div className="flex justify-end gap-1">
                                         {renderActions(budget)}
@@ -229,7 +229,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                         ))}
                         {budgets.length === 0 && (
                             <tr>
-                                <td colSpan={6} className="px-8 py-10 text-center text-slate-400 font-medium uppercase tracking-widest text-xs">
+                                <td colSpan={6} className="px-8 py-10 text-center text-slate-400 font-bold uppercase tracking-widest text-xs">
                                     Nenhum orçamento encontrado
                                 </td>
                             </tr>

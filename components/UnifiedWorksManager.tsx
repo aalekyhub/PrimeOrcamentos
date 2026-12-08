@@ -232,18 +232,18 @@ const UnifiedWorksManager: React.FC<Props> = ({
                 {/* Unified Header with Module Toggles */}
                 <div className="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-10 shadow-sm">
                     <div className="flex items-center gap-4">
-                        <button onClick={handleBack} className="text-slate-400 hover:text-slate-600 font-medium text-sm">
+                        <button onClick={handleBack} className="text-slate-400 hover:text-slate-600 font-bold text-sm">
                             ← Voltar
                         </button>
                         <div className="h-6 w-px bg-slate-200"></div>
-                        <h2 className="text-xl font-medium text-slate-800">Gerenciar Obra</h2>
+                        <h2 className="text-xl font-bold text-slate-800">Gerenciar Obra</h2>
                     </div>
 
                     {/* Module Switcher - The Core Unification Feature */}
                     <div className="bg-slate-100 p-1 rounded-lg flex shadow-inner">
                         <button
                             onClick={() => setActiveModule('planning')}
-                            className={`px-6 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2 ${activeModule === 'planning'
+                            className={`px-6 py-2 rounded-md text-sm font-bold transition-all flex items-center gap-2 ${activeModule === 'planning'
                                 ? 'bg-white text-blue-600 shadow-sm ring-1 ring-black/5'
                                 : 'text-slate-500 hover:text-slate-700'
                                 }`}
@@ -252,7 +252,7 @@ const UnifiedWorksManager: React.FC<Props> = ({
                         </button>
                         <button
                             onClick={() => setActiveModule('execution')}
-                            className={`px-6 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2 ${activeModule === 'execution'
+                            className={`px-6 py-2 rounded-md text-sm font-bold transition-all flex items-center gap-2 ${activeModule === 'execution'
                                 ? 'bg-white text-emerald-600 shadow-sm ring-1 ring-black/5'
                                 : 'text-slate-500 hover:text-slate-700'
                                 }`}
@@ -302,7 +302,7 @@ const UnifiedWorksManager: React.FC<Props> = ({
         <div className="p-8 max-w-7xl mx-auto space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-medium text-slate-800 flex items-center gap-3">
+                    <h1 className="text-3xl font-bold text-slate-800 flex items-center gap-3">
                         <Building2 className="text-emerald-600" size={32} /> Gestão de Obras
                     </h1>
                     <p className="text-slate-500 mt-1">Gerencie o planejamento e a execução dos seus projetos em um só lugar.</p>
@@ -317,7 +317,7 @@ const UnifiedWorksManager: React.FC<Props> = ({
                         setActiveModule('planning');
                         setView('detail');
                     }}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg flex items-center gap-2 transition-all transform hover:scale-105"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg flex items-center gap-2 transition-all transform hover:scale-105"
                 >
                     <Plus size={20} /> Nova Obra
                 </button>
@@ -363,12 +363,12 @@ const UnifiedWorksManager: React.FC<Props> = ({
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-100">
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest">Código</th>
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest">Cliente / Razão Social</th>
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest">Descrição do Projeto</th>
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest text-right">Total Orçado</th>
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest text-right">Realizado</th>
-                                    <th className="px-6 py-4 text-[0.75rem] font-semibold text-slate-400 uppercase tracking-widest text-right">Ações</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Código</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Cliente / Razão Social</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Descrição do Projeto</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Total Orçado</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Realizado</th>
+                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -381,45 +381,45 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                         onClick={() => handleSelectPlan(plan.id)}
                                         className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
                                     >
-                                        <td className="px-6 py-3 whitespace-nowrap">
-                                            <span className="text-sm font-semibold text-blue-600 tracking-tight">
+                                        <td className="px-6 py-5 whitespace-nowrap">
+                                            <span className="text-sm font-black text-blue-600 tracking-tight">
                                                 {plan.id}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-3">
+                                        <td className="px-6 py-5">
                                             <div className="max-w-[320px]">
-                                                <p className="font-semibold text-slate-800 text-sm truncate uppercase tracking-tight">
+                                                <p className="font-black text-slate-800 text-sm truncate uppercase tracking-tight">
                                                     {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
                                                 </p>
                                                 <div className="flex items-center gap-2 mt-0.5">
                                                     <div className={`w-1.5 h-1.5 rounded-full ${plan.status === 'Concluído' ? 'bg-emerald-500' : 'bg-blue-500'}`}></div>
-                                                    <span className="text-[0.6875rem] font-semibold text-slate-400 uppercase tracking-tighter">{plan.status}</span>
-                                                    {!isAdmin && <span className="text-[0.6875rem] font-semibold text-rose-500 uppercase tracking-tighter ml-2 bg-rose-50 px-1 rounded">BLOQUEADO</span>}
+                                                    <span className="text-[11px] font-black text-slate-400 uppercase tracking-tighter">{plan.status}</span>
+                                                    {!isAdmin && <span className="text-[11px] font-black text-rose-500 uppercase tracking-tighter ml-2 bg-rose-50 px-1 rounded">BLOQUEADO</span>}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-3">
+                                        <td className="px-6 py-5">
                                             <div className="max-w-[450px]">
-                                                <p className="text-slate-500 text-xs font-medium uppercase leading-relaxed tracking-tight line-clamp-2 italic">
+                                                <p className="text-slate-500 text-xs font-bold uppercase leading-relaxed tracking-tight line-clamp-2 italic">
                                                     {plan.name}
                                                 </p>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-3 text-right whitespace-nowrap">
-                                            <span className="font-semibold text-slate-800 text-sm">
+                                        <td className="px-6 py-5 text-right whitespace-nowrap">
+                                            <span className="font-black text-slate-800 text-sm">
                                                 R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-3 text-right whitespace-nowrap">
+                                        <td className="px-6 py-5 text-right whitespace-nowrap">
                                             {getRealizedTotal(plan) > 0 ? (
-                                                <span className="font-semibold text-emerald-600 text-sm">
+                                                <span className="font-black text-emerald-600 text-sm">
                                                     R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-300 text-xs font-medium uppercase">—</span>
+                                                <span className="text-slate-300 text-xs font-bold uppercase">—</span>
                                             )}
                                         </td>
-                                        <td className="px-6 py-3">
+                                        <td className="px-6 py-5">
                                             <div className="flex items-center justify-end gap-1">
                                                 <button
                                                     type="button"
@@ -463,13 +463,13 @@ const UnifiedWorksManager: React.FC<Props> = ({
 
                             <div className="flex justify-between items-start mb-4 pl-3">
                                 <div className="flex-1 min-w-0 pr-2">
-                                    <h3 className="font-medium text-slate-800 text-lg group-hover:text-emerald-700 transition-colors truncate">{plan.name}</h3>
+                                    <h3 className="font-bold text-slate-800 text-lg group-hover:text-emerald-700 transition-colors truncate">{plan.name}</h3>
                                     <p className="text-sm text-slate-500 font-medium truncate">
                                         {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
                                     </p>
                                 </div>
                                 <div className="flex flex-col items-end gap-2 shrink-0">
-                                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${plan.status === 'Concluído' ? 'bg-green-100 text-green-700' :
+                                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${plan.status === 'Concluído' ? 'bg-green-100 text-green-700' :
                                         plan.status === 'Cancelado' ? 'bg-red-100 text-red-700' :
                                             'bg-blue-100 text-blue-700'
                                         }`}>
@@ -509,16 +509,16 @@ const UnifiedWorksManager: React.FC<Props> = ({
 
                             <div className="pl-3 border-t border-slate-100 pt-4 flex justify-between items-center text-sm">
                                 <div className="flex flex-col">
-                                    <span className="text-xs font-medium text-slate-400 uppercase">Orçado</span>
-                                    <span className="font-medium text-slate-700">R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                    <span className="text-xs font-bold text-slate-400 uppercase">Orçado</span>
+                                    <span className="font-bold text-slate-700">R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                 </div>
                                 {getRealizedTotal(plan) > 0 && (
                                     <div className="flex flex-col">
-                                        <span className="text-xs font-medium text-slate-400 uppercase">Realizado</span>
-                                        <span className="font-medium text-emerald-600">R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                        <span className="text-xs font-bold text-slate-400 uppercase">Realizado</span>
+                                        <span className="font-bold text-emerald-600">R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                     </div>
                                 )}
-                                <div className="flex items-center text-emerald-600 font-medium group-hover:translate-x-1 transition-transform">
+                                <div className="flex items-center text-emerald-600 font-bold group-hover:translate-x-1 transition-transform">
                                     Abrir <ArrowRight size={16} className="ml-1" />
                                 </div>
                             </div>

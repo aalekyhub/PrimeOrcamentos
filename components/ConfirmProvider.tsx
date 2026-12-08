@@ -77,7 +77,7 @@ const ConfirmDialog: React.FC<{
             {danger ? <AlertTriangle className="w-5 h-5" /> : <HelpCircle className="w-5 h-5" />}
           </div>
           <div className="min-w-0">
-            <h3 className="text-lg font-medium text-slate-900 dark:text-white">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               {options.title || (danger ? 'Confirmar ação' : 'Confirmação')}
             </h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
@@ -90,7 +90,7 @@ const ConfirmDialog: React.FC<{
           <button
             type="button"
             onClick={() => onResult(false)}
-            className="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
           >
             {options.cancelLabel || 'Cancelar'}
           </button>
@@ -98,7 +98,7 @@ const ConfirmDialog: React.FC<{
             type="button"
             autoFocus
             onClick={() => onResult(true)}
-            className={`px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-colors ${danger
+            className={`px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-colors ${danger
               ? 'bg-rose-600 hover:bg-rose-700'
               : 'bg-blue-600 hover:bg-blue-700'}`}
           >
@@ -139,13 +139,13 @@ const PromptDialog: React.FC<{
           onResult(value);
         }}
       >
-        <h3 className="text-lg font-medium text-slate-900 dark:text-white">{options.title}</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white">{options.title}</h3>
         {options.message && (
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{options.message}</p>
         )}
         <div className="mt-5 space-y-2">
           {options.label && (
-            <label className="text-[0.6875rem] font-medium text-slate-400 uppercase tracking-widest ml-1">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">
               {options.label}
             </label>
           )}
@@ -163,13 +163,13 @@ const PromptDialog: React.FC<{
           <button
             type="button"
             onClick={() => onResult(null)}
-            className="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
           >
             Cancelar
           </button>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
             {options.confirmLabel || 'Salvar'}
           </button>

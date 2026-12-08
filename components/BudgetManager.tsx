@@ -648,23 +648,23 @@ const BudgetManager: React.FC<Props> = ({
               <div className="flex items-center gap-3">
                 <div className="bg-blue-600 p-2 rounded-xl text-white shadow-md shadow-blue-950/20"><FileText className="w-5 h-5" /></div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white uppercase tracking-tighter mb-0.5">Elaboração de Orçamento Prime</h3>
-                  <p className="text-[0.6875rem] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-[0.2em]">Configuração de Documento Comercial</p>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-0.5">Elaboração de Orçamento Prime</h3>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500 font-black uppercase tracking-[0.2em]">Configuração de Documento Comercial</p>
                 </div>
               </div>
               <div className="flex items-center gap-6">
                 {editingBudgetId && (
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 text-[0.75rem] font-semibold uppercase tracking-widest text-slate-400">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 text-[12px] font-black uppercase tracking-widest text-slate-400">
                     ID: {editingBudgetId}
                   </div>
                 )}
                 {(!editingBudgetId || isAdmin) && (
-                  <button onClick={() => setShowPdfImport(true)} className="bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-xl text-[0.75rem] font-semibold uppercase flex items-center gap-2 transition-all">
+                  <button onClick={() => setShowPdfImport(true)} className="bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all">
                     <FileUp className="w-4 h-4" /> Importar PDF
                   </button>
                 )}
                 {!editingBudgetId && (
-                  <button onClick={() => setShowImportModal(true)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 px-4 py-2 rounded-xl text-[0.75rem] font-semibold uppercase flex items-center gap-2 transition-all">
+                  <button onClick={() => setShowImportModal(true)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all">
                     <Database className="w-4 h-4" /> Importar de Existente
                   </button>
                 )}
@@ -678,21 +678,21 @@ const BudgetManager: React.FC<Props> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase ml-1">Cliente</label>
+                        <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase ml-1">Cliente</label>
                         {(!editingBudgetId || isAdmin) && (
-                          <button onClick={() => setShowFullClientForm(true)} className="text-blue-600 dark:text-blue-400 text-[0.75rem] font-semibold uppercase flex items-center gap-1 hover:underline">
+                          <button onClick={() => setShowFullClientForm(true)} className="text-blue-600 dark:text-blue-400 text-[12px] font-black uppercase flex items-center gap-1 hover:underline">
                             <UserPlus className="w-3 h-3" /> Cadastrar Cliente
                           </button>
                         )}
                       </div>
-                      <select className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none" value={selectedCustomerId} onChange={e => setSelectedCustomerId(e.target.value)} disabled={editingBudgetId !== null && !isAdmin}>
+                      <select className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none" value={selectedCustomerId} onChange={e => setSelectedCustomerId(e.target.value)} disabled={editingBudgetId !== null && !isAdmin}>
                         <option value="">Selecione o cliente...</option>
                         {customers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase mb-2 block ml-1">Título da Proposta</label>
-                      <input type="text" placeholder="Ex: Reforma Geral de Ar-Condicionado" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-500" value={proposalTitle} onChange={e => setProposalTitle(e.target.value)} disabled={editingBudgetId !== null && !isAdmin} />
+                      <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-2 block ml-1">Título da Proposta</label>
+                      <input type="text" placeholder="Ex: Reforma Geral de Ar-Condicionado" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-500" value={proposalTitle} onChange={e => setProposalTitle(e.target.value)} disabled={editingBudgetId !== null && !isAdmin} />
                     </div>
                   </div>
                 </div>
@@ -701,17 +701,17 @@ const BudgetManager: React.FC<Props> = ({
 
                 <div className="bg-white dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
                   <div className="flex justify-between items-center">
-                    <h4 className="text-[0.6875rem] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b dark:border-slate-800 pb-2 grow mr-6">ITENS DO ORÇAMENTO</h4>
+                    <h4 className="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b dark:border-slate-800 pb-2 grow mr-6">ITENS DO ORÇAMENTO</h4>
                     {(!editingBudgetId || isAdmin) && (
-                      <button onClick={() => setShowFullServiceForm(true)} className="text-blue-600 dark:text-blue-400 text-[0.6875rem] font-semibold uppercase flex items-center gap-1 hover:underline tracking-widest"><Package className="w-3 h-3" /> CATÁLOGO</button>
+                      <button onClick={() => setShowFullServiceForm(true)} className="text-blue-600 dark:text-blue-400 text-[11px] font-black uppercase flex items-center gap-1 hover:underline tracking-widest"><Package className="w-3 h-3" /> CATÁLOGO</button>
                     )}
                   </div>
 
                   <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700 space-y-4">
                     <div>
-                      <label className="text-[0.6875rem] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-1.5">Puxar do Catálogo</label>
+                      <label className="text-[11px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-1.5">Puxar do Catálogo</label>
                       <select
-                        className="w-full bg-white dark:bg-slate-800 border-none rounded-xl p-2.5 text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 outline-none"
+                        className="w-full bg-white dark:bg-slate-800 border-none rounded-xl p-2.5 text-[12px] font-bold text-slate-500 dark:text-slate-400 outline-none"
                         value={selectedCatalogId}
                         onChange={e => {
                           const id = e.target.value;
@@ -736,26 +736,26 @@ const BudgetManager: React.FC<Props> = ({
 
                     <div className="grid grid-cols-1 md:grid-cols-[1fr_80px_80px_110px_56px] gap-2 items-start">
                       <div className="min-w-0">
-                        <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center ml-1">Descrição</label>
+                        <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center ml-1">Descrição</label>
                         <textarea
                           placeholder="Ex: Reforma Geral de Ar-Condicionado"
-                          className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 px-4 text-xs font-medium text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-500 resize-none h-[44px] ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`}
+                          className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 px-4 text-xs font-bold text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-500 resize-none h-[44px] ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`}
                           value={currentDesc}
                           onChange={e => setCurrentDesc(e.target.value)}
                           disabled={editingBudgetId !== null && !isAdmin}
                         />
                       </div>
                       <div className="text-center">
-                        <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Unit</label>
-                        <input type="text" className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-semibold text-center outline-none uppercase text-slate-900 dark:text-slate-100 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentUnit} onChange={e => setCurrentUnit(e.target.value)} disabled={editingBudgetId !== null && !isAdmin} />
+                        <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Unit</label>
+                        <input type="text" className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-black text-center outline-none uppercase text-slate-900 dark:text-slate-100 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentUnit} onChange={e => setCurrentUnit(e.target.value)} disabled={editingBudgetId !== null && !isAdmin} />
                       </div>
                       <div className="text-center">
-                        <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Qtd</label>
-                        <input type="number" min={1} className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-semibold text-center outline-none text-slate-900 dark:text-slate-100 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentQty} onChange={e => setCurrentQty(Math.max(0, toNumber(e.target.value)))} disabled={editingBudgetId !== null && !isAdmin} />
+                        <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Qtd</label>
+                        <input type="number" min={1} className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-black text-center outline-none text-slate-900 dark:text-slate-100 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentQty} onChange={e => setCurrentQty(Math.max(0, toNumber(e.target.value)))} disabled={editingBudgetId !== null && !isAdmin} />
                       </div>
                       <div className="text-center">
-                        <label className="text-[0.75rem] font-semibold text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Preço</label>
-                        <input type="number" min={0} step="0.01" className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-semibold text-center outline-none text-slate-900 dark:text-slate-100 placeholder:text-slate-500 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentPrice} onChange={e => { setCurrentPrice(Math.max(0, toNumber(e.target.value))); }} disabled={editingBudgetId !== null && !isAdmin} />
+                        <label className="text-[12px] font-black text-blue-700 dark:text-blue-400 uppercase mb-1.5 h-4 flex items-center justify-center">Preço</label>
+                        <input type="number" min={0} step="0.01" className={`w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl h-[44px] text-xs font-black text-center outline-none text-slate-900 dark:text-slate-100 placeholder:text-slate-500 ${editingBudgetId !== null && !isAdmin ? 'opacity-70' : ''}`} value={currentPrice} onChange={e => { setCurrentPrice(Math.max(0, toNumber(e.target.value))); }} disabled={editingBudgetId !== null && !isAdmin} />
                       </div>
                       <div>
                         <label className="mb-1.5 h-4 block"></label>
@@ -821,29 +821,28 @@ const BudgetManager: React.FC<Props> = ({
 
                           <div className="min-w-0">
                             <textarea
-                              className="w-full bg-transparent text-[0.75rem] font-semibold text-slate-900 dark:text-slate-100 uppercase outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none overflow-hidden break-words leading-tight min-h-[32px] py-1.5"
+                              className="w-full bg-transparent text-[12px] font-black text-slate-900 dark:text-slate-100 uppercase outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none break-words leading-tight h-[32px] py-1.5"
                               value={item.description}
                               onChange={e => updateItem(item.id, 'description', e.target.value)}
                               disabled={editingBudgetId !== null && !isAdmin}
                               rows={1}
-                              ref={el => { if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; } }}
                             />
                           </div>
 
                           <div className="text-center">
-                            <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[0.75rem] font-medium text-center outline-none uppercase text-slate-900 dark:text-slate-100" value={item.unit} onChange={e => updateItem(item.id, 'unit', e.target.value)} />
+                            <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[12px] font-bold text-center outline-none uppercase text-slate-900 dark:text-slate-100" value={item.unit} onChange={e => updateItem(item.id, 'unit', e.target.value)} />
                           </div>
 
                           <div className="text-center">
-                            <input type="number" min={1} className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[0.75rem] font-medium text-center outline-none text-slate-900 dark:text-slate-100" value={item.quantity} onChange={e => updateItem(item.id, 'quantity', Math.max(1, Number(e.target.value)))} />
+                            <input type="number" min={1} className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[12px] font-bold text-center outline-none text-slate-900 dark:text-slate-100" value={item.quantity} onChange={e => updateItem(item.id, 'quantity', Math.max(1, Number(e.target.value)))} />
                           </div>
 
                           <div className="text-center">
-                            <input type="number" min={0} step="0.01" className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[0.75rem] font-medium text-center outline-none text-slate-900 dark:text-slate-100" value={item.unitPrice} onChange={e => updateItem(item.id, 'unitPrice', Math.max(0, toNumber(e.target.value)))} />
+                            <input type="number" min={0} step="0.01" className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[12px] font-bold text-center outline-none text-slate-900 dark:text-slate-100" value={item.unitPrice} onChange={e => updateItem(item.id, 'unitPrice', Math.max(0, toNumber(e.target.value)))} />
                           </div>
 
                           <div className="text-right">
-                            <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-900/20 rounded h-[32px] flex items-center justify-end px-2 text-[0.75rem] font-semibold text-blue-600 dark:text-blue-400">
+                            <div className="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-900/20 rounded h-[32px] flex items-center justify-end px-2 text-[12px] font-black text-blue-600 dark:text-blue-400">
                               {Number((safeNumber(item.unitPrice) * safeNumber(item.quantity)).toFixed(2)).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                             </div>
                           </div>
@@ -860,8 +859,8 @@ const BudgetManager: React.FC<Props> = ({
                     {items.length > 0 && (
                       <div className="flex justify-end pt-2">
                         <div className="bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-3 flex items-center gap-4 shadow-sm">
-                          <span className="text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Subtotal dos Itens</span>
-                          <span className="text-lg font-semibold text-slate-900 dark:text-white whitespace-nowrap">R$ {subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                          <span className="text-[12px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Subtotal dos Itens</span>
+                          <span className="text-lg font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                       </div>
                     )}
@@ -942,8 +941,8 @@ const BudgetManager: React.FC<Props> = ({
           <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col max-h-[80vh] border dark:border-slate-800">
             <div className="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
               <div>
-                <h3 className="font-semibold text-slate-800 dark:text-white uppercase tracking-tight">Importar Dados de Orçamento</h3>
-                <p className="text-[0.75rem] text-slate-400 dark:text-slate-500 font-medium uppercase tracking-widest">Selecione um orçamento para copiar itens e descrição</p>
+                <h3 className="font-black text-slate-800 dark:text-white uppercase tracking-tight">Importar Dados de Orçamento</h3>
+                <p className="text-[12px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-widest">Selecione um orçamento para copiar itens e descrição</p>
               </div>
               <button onClick={() => setShowImportModal(false)}><X className="w-5 h-5 text-slate-400 hover:text-rose-500" /></button>
             </div>
@@ -954,7 +953,7 @@ const BudgetManager: React.FC<Props> = ({
                 <input
                   type="text"
                   placeholder="Pesquisar por cliente ou título..."
-                  className="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-2xl py-3 pl-12 pr-4 text-sm font-medium text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-2xl py-3 pl-12 pr-4 text-sm font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500"
                   value={importSearch}
                   onChange={e => setImportSearch(e.target.value)}
                 />
@@ -983,8 +982,8 @@ const BudgetManager: React.FC<Props> = ({
                     className="w-full text-left p-4 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all group flex justify-between items-center"
                   >
                     <div>
-                      <p className="text-[0.75rem] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">{budget.id}</p>
-                      <p className="font-medium text-slate-900 dark:text-slate-100">{budget.description}</p>
+                      <p className="text-[12px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">{budget.id}</p>
+                      <p className="font-bold text-slate-900 dark:text-slate-100">{budget.description}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{budget.customerName}</p>
                     </div>
                     <Plus className="w-5 h-5 text-slate-300 group-hover:text-blue-600 transition-colors" />
@@ -994,7 +993,7 @@ const BudgetManager: React.FC<Props> = ({
               {orders.filter(o => o.status === OrderStatus.PENDING || o.status === OrderStatus.APPROVED).length === 0 && (
                 <div className="text-center py-12">
                   <Database className="w-12 h-12 text-slate-200 mx-auto mb-4" />
-                  <p className="text-slate-400 font-medium uppercase text-[0.75rem] tracking-widest">Nenhum orçamento disponível para importação</p>
+                  <p className="text-slate-400 font-bold uppercase text-[12px] tracking-widest">Nenhum orçamento disponível para importação</p>
                 </div>
               )}
             </div>
@@ -1047,17 +1046,17 @@ const PaymentTypeModal: React.FC<{
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
       <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 border dark:border-slate-800">
         <div className="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
-          <h3 className="font-semibold text-slate-800 dark:text-white uppercase tracking-tight">Condição de Pagamento</h3>
+          <h3 className="font-black text-slate-800 dark:text-white uppercase tracking-tight">Condição de Pagamento</h3>
           <button onClick={onClose}><X className="w-5 h-5 text-slate-400 hover:text-rose-500" /></button>
         </div>
 
         <div className="p-6 space-y-6">
           <div>
-            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Tipo de Negociação</label>
+            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Tipo de Negociação</label>
             <div className="grid grid-cols-3 gap-2">
-              <button onClick={() => setType('vista')} className={`p-3 rounded-xl border text-xs font-medium uppercase transition-all ${type === 'vista' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>À Vista</button>
-              <button onClick={() => setType('parcelado')} className={`p-3 rounded-xl border text-xs font-medium uppercase transition-all ${type === 'parcelado' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Parcelado</button>
-              <button onClick={() => setType('conclusao')} className={`p-3 rounded-xl border text-xs font-medium uppercase transition-all ${type === 'conclusao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Entrega</button>
+              <button onClick={() => setType('vista')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'vista' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>À Vista</button>
+              <button onClick={() => setType('parcelado')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'parcelado' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Parcelado</button>
+              <button onClick={() => setType('conclusao')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'conclusao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Entrega</button>
             </div>
           </div>
 
@@ -1065,8 +1064,8 @@ const PaymentTypeModal: React.FC<{
             <div className="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700">
               <div className="col-span-2">
                 <div className="flex justify-between mb-1">
-                  <span className="text-[0.75rem] font-medium text-slate-400 uppercase">Valor Total</span>
-                  <span className="text-[0.75rem] font-semibold text-slate-900 dark:text-white whitespace-nowrap">{totalValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                  <span className="text-[12px] font-bold text-slate-400 uppercase">Valor Total</span>
+                  <span className="text-[12px] font-black text-slate-900 dark:text-white whitespace-nowrap">{totalValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
                 </div>
                 <div className="h-1 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div className="h-full bg-blue-500" style={{ width: `${totalValue > 0 ? Math.min(100, (entryValue / totalValue) * 100) : 0}%` }}></div>
@@ -1075,12 +1074,12 @@ const PaymentTypeModal: React.FC<{
 
               <div className="grid grid-cols-2 gap-2 col-span-2">
                 <div>
-                  <label className="text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase block mb-1">Entrada (%)</label>
+                  <label className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Entrada (%)</label>
                   <input
                     type="number"
                     min={0}
                     max={100}
-                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
                     value={percentValue}
                     onChange={e => {
                       const val = Math.max(0, Math.min(100, toNumber(e.target.value)));
@@ -1090,13 +1089,13 @@ const PaymentTypeModal: React.FC<{
                   />
                 </div>
                 <div>
-                  <label className="text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase block mb-1">Entrada (R$)</label>
+                  <label className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Entrada (R$)</label>
                   <input
                     type="number"
                     min={0}
                     max={totalValue}
                     step="0.01"
-                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
                     value={entryValue}
                     onChange={e => {
                       const val = Math.max(0, Math.min(totalValue, toNumber(e.target.value)));
@@ -1108,18 +1107,18 @@ const PaymentTypeModal: React.FC<{
               </div>
 
               <div className="col-span-2">
-                <label className="text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase block mb-1">Parcelas</label>
+                <label className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Parcelas</label>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => setInstallments(Math.max(1, installments - 1))} className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-slate-600 dark:text-slate-400">-</button>
-                  <span className="flex-1 text-center font-semibold text-slate-900 dark:text-white text-lg">{installments}x</span>
-                  <button onClick={() => setInstallments(installments + 1)} className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-slate-600 dark:text-slate-400">+</button>
+                  <button onClick={() => setInstallments(Math.max(1, installments - 1))} className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-slate-600 dark:text-slate-400">-</button>
+                  <span className="flex-1 text-center font-black text-slate-900 dark:text-white text-lg">{installments}x</span>
+                  <button onClick={() => setInstallments(installments + 1)} className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-slate-600 dark:text-slate-400">+</button>
                 </div>
               </div>
             </div>
           )}
 
           <div>
-            <label className="text-xs font-medium text-slate-500 uppercase tracking-wider block mb-2">Prévia do Texto</label>
+            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Prévia do Texto</label>
             <div className="bg-slate-800 text-slate-200 p-4 rounded-xl text-sm font-medium leading-relaxed border border-slate-700 min-h-[80px] whitespace-pre-line">
               {preview}
             </div>
@@ -1127,8 +1126,8 @@ const PaymentTypeModal: React.FC<{
         </div>
 
         <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800 flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 text-xs font-medium uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancelar</button>
-          <button onClick={() => onConfirm(preview, percentValue)} className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
+          <button onClick={onClose} className="flex-1 py-3 text-xs font-bold uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancelar</button>
+          <button onClick={() => onConfirm(preview, percentValue)} className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
         </div>
       </div>
     </div>

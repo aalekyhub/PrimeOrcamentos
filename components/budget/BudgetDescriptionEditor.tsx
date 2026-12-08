@@ -45,20 +45,20 @@ const BudgetDescriptionEditor: React.FC<BudgetDescriptionEditorProps> = ({ block
     return (
         <div className="bg-white dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex justify-between items-center">
-                <h4 className="text-[0.6875rem] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b dark:border-slate-800 pb-2 grow mr-6">DESCRIÇÃO TÉCNICA</h4>
+                <h4 className="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b dark:border-slate-800 pb-2 grow mr-6">DESCRIÇÃO TÉCNICA</h4>
             </div>
             <div className="space-y-3 budget-description-container">
                 {(!blocks || blocks.length === 0) && (
                     <div className="bg-slate-50 dark:bg-slate-800 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center gap-4 group hover:border-blue-400 transition-colors cursor-pointer" onClick={addTextBlock}>
                         <div className="flex gap-4">
-                            <button onClick={(e) => { e.stopPropagation(); addTextBlock(); }} className="bg-blue-600 text-white px-6 py-3 rounded-xl text-xs font-semibold uppercase flex items-center gap-2 shadow-md shadow-blue-950/20 hover:scale-105 transition-all">
+                            <button onClick={(e) => { e.stopPropagation(); addTextBlock(); }} className="bg-blue-600 text-white px-6 py-3 rounded-xl text-xs font-black uppercase flex items-center gap-2 shadow-md shadow-blue-950/20 hover:scale-105 transition-all">
                                 <Type className="w-4 h-4" /> + Iniciar com Texto
                             </button>
-                            <button onClick={(e) => { e.stopPropagation(); addImageBlock(); }} className="bg-emerald-600 text-white px-6 py-3 rounded-xl text-xs font-semibold uppercase flex items-center gap-2 shadow-md shadow-emerald-950/20 hover:scale-105 transition-all">
+                            <button onClick={(e) => { e.stopPropagation(); addImageBlock(); }} className="bg-emerald-600 text-white px-6 py-3 rounded-xl text-xs font-black uppercase flex items-center gap-2 shadow-md shadow-emerald-950/20 hover:scale-105 transition-all">
                                 <ImageIcon className="w-4 h-4" /> + Iniciar com Imagem
                             </button>
                         </div>
-                        <p className="text-[0.75rem] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-2 animate-pulse">Comece a montar o escopo tecnico acima</p>
+                        <p className="text-[12px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-2 animate-pulse">Comece a montar o escopo tecnico acima</p>
                     </div>
                 )}
 
@@ -81,7 +81,7 @@ const BudgetDescriptionEditor: React.FC<BudgetDescriptionEditorProps> = ({ block
                                 <input 
                                     type="text" 
                                     placeholder="Título acima da foto (ex: Situação Atual)"
-                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500 uppercase tracking-tight"
+                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-xs font-black text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500 uppercase tracking-tight"
                                     value={block.title || ''}
                                     onChange={(e) => updateBlockTitle(block.id, e.target.value)}
                                 />
@@ -99,8 +99,8 @@ const BudgetDescriptionEditor: React.FC<BudgetDescriptionEditorProps> = ({ block
                                                 <Upload className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                                             </div>
                                             <div className="text-center">
-                                                <span className="text-[0.75rem] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-widest block mb-1">Upload da Evidência Fotográfica</span>
-                                                <span className="text-[0.6875rem] text-slate-400 dark:text-slate-500 uppercase tracking-tighter">Clique para selecionar uma imagem (JPG, PNG)</span>
+                                                <span className="text-[12px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest block mb-1">Upload da Evidência Fotográfica</span>
+                                                <span className="text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-tighter">Clique para selecionar uma imagem (JPG, PNG)</span>
                                             </div>
                                             <input type="file" className="hidden" accept="image/*" onChange={e => handleImageUpload(block.id, e)} />
                                         </label>
@@ -108,7 +108,7 @@ const BudgetDescriptionEditor: React.FC<BudgetDescriptionEditorProps> = ({ block
                                 </div>
                                 <textarea
                                     placeholder="Legenda descritiva abaixo da foto (ex: Detalhe das fissuras na manta aluminizada)"
-                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 outline-none focus:ring-2 focus:ring-blue-500 resize-none h-16 leading-relaxed"
+                                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-[12px] font-bold text-slate-500 dark:text-slate-400 outline-none focus:ring-2 focus:ring-blue-500 resize-none h-16 leading-relaxed"
                                     value={block.caption || ''}
                                     onChange={(e) => updateBlockCaption(block.id, e.target.value)}
                                 />

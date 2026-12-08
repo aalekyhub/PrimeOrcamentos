@@ -79,7 +79,7 @@ export const EditableLaborRow: React.FC<EditableLaborRowProps> = ({
                             type="text"
                             value={editRole}
                             onChange={(e) => setEditRole(e.target.value)}
-                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 rounded text-xs font-medium uppercase"
+                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 rounded text-xs font-bold uppercase"
                         />
                     </div>
                     <div className="md:col-span-2">
@@ -132,13 +132,13 @@ export const EditableLaborRow: React.FC<EditableLaborRowProps> = ({
                             <GripVertical size={16} />
                         </div>
                         <div className="grow">
-                            <p className="font-medium text-slate-800 dark:text-slate-100">{labor.role}</p>
-                            <p className="text-[0.75rem] text-amber-600 dark:text-amber-400 font-medium uppercase tracking-wider mb-1">
+                            <p className="font-bold text-slate-800 dark:text-slate-100">{labor.role}</p>
+                            <p className="text-[12px] text-amber-600 dark:text-amber-400 font-medium uppercase tracking-wider mb-1">
                                 {labor.quantity} {labor.unit} x R$ {(labor.unit_cost || 0).toFixed(2)}
                             </p>
                         </div>
                     </div>
-                    <div className="w-24 text-right mr-4 font-medium text-slate-800 dark:text-slate-100">
+                    <div className="w-24 text-right mr-4 font-bold text-slate-800 dark:text-slate-100">
                         R$ {(labor.total_cost || 0).toFixed(2)}
                     </div>
                     <div className="flex gap-1">

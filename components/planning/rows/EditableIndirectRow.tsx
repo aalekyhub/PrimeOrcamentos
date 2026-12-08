@@ -90,7 +90,7 @@ export const EditableIndirectRow: React.FC<EditableIndirectRowProps> = ({
                             type="text"
                             value={editDesc}
                             onChange={(e) => setEditDesc(e.target.value)}
-                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 rounded text-xs font-medium uppercase"
+                            className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 rounded text-xs font-bold uppercase"
                         />
                     </div>
                     <div className="md:col-span-2">
@@ -127,11 +127,11 @@ export const EditableIndirectRow: React.FC<EditableIndirectRowProps> = ({
                             <GripVertical size={16} />
                         </div>
                         <div className="grow">
-                            <span className="text-slate-400 font-medium mr-2">[{indirect.category}]</span>
-                            <span className="font-medium text-slate-800 dark:text-slate-100">{indirect.description}</span>
+                            <span className="text-slate-400 font-bold mr-2">[{indirect.category}]</span>
+                            <span className="font-bold text-slate-800 dark:text-slate-100">{indirect.description}</span>
                         </div>
                     </div>
-                    <div className="w-24 text-right mr-4 font-medium text-slate-800 dark:text-slate-100">
+                    <div className="w-24 text-right mr-4 font-bold text-slate-800 dark:text-slate-100">
                         R$ {(indirect.value || 0).toFixed(2)}
                     </div>
                     <div className="flex gap-1">

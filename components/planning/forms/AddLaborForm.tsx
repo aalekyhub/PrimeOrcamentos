@@ -48,12 +48,12 @@ export const AddLaborForm: React.FC<AddLaborFormProps> = ({ onAdd, planId }) => 
 
     return (
         <div className="p-6 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
-            <h3 className="font-medium text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2 text-sm uppercase tracking-wider">
+            <h3 className="font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2 text-sm uppercase tracking-wider">
                 Adicionar Mão de Obra
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                 <div className="md:col-span-4">
-                    <label className="block text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">Função</label>
+                    <label className="block text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Função</label>
                     <input
                         type="text"
                         value={role}
@@ -64,7 +64,7 @@ export const AddLaborForm: React.FC<AddLaborFormProps> = ({ onAdd, planId }) => 
                     />
                 </div>
                 <div className="md:col-span-1">
-                    <label className="block text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">Qtd</label>
+                    <label className="block text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Qtd</label>
                     <input
                         type="number" min="0"
                         value={qty}
@@ -75,7 +75,7 @@ export const AddLaborForm: React.FC<AddLaborFormProps> = ({ onAdd, planId }) => 
                     />
                 </div>
                 <div className="md:col-span-1">
-                    <label className="block text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">Un</label>
+                    <label className="block text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Un</label>
                     <input
                         type="text"
                         value={unit}
@@ -86,7 +86,7 @@ export const AddLaborForm: React.FC<AddLaborFormProps> = ({ onAdd, planId }) => 
                     />
                 </div>
                 <div className="md:col-span-2">
-                    <label className="block text-[0.75rem] font-medium text-slate-500 dark:text-slate-400 uppercase mb-1">Valor Unit.</label>
+                    <label className="block text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Valor Unit.</label>
                     <input
                         type="number" min="0"
                         value={cost}
@@ -100,7 +100,7 @@ export const AddLaborForm: React.FC<AddLaborFormProps> = ({ onAdd, planId }) => 
                     <button
                         type="button"
                         onClick={handleSubmit}
-                        className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 font-medium text-xs h-9 flex items-center justify-center gap-1 shadow-md shadow-blue-950/20"
+                        className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 font-bold text-xs h-9 flex items-center justify-center gap-1 shadow-md shadow-blue-950/20"
                     >
                         <Plus size={14} /> ADICIONAR M.O.
                     </button>

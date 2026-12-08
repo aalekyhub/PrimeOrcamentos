@@ -68,7 +68,7 @@ const ChangePasswordModal: React.FC<Props> = ({ email, onClose }) => {
       >
         <div className="flex items-start justify-between mb-6">
           <div>
-            <h3 className="text-xl font-medium text-slate-900 dark:text-white">Alterar minha senha</h3>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">Alterar minha senha</h3>
             <p className="text-xs text-slate-400 mt-1">{email}</p>
           </div>
           <button onClick={onClose} className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400" aria-label="Fechar">
@@ -78,7 +78,7 @@ const ChangePasswordModal: React.FC<Props> = ({ email, onClose }) => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <label className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest ml-1">Nova senha</label>
+            <label className="text-[12px] font-bold text-slate-400 uppercase tracking-widest ml-1">Nova senha</label>
             <div className="relative">
               <Lock className="absolute left-4 top-3.5 w-5 h-5 text-slate-300" />
               <input
@@ -102,7 +102,7 @@ const ChangePasswordModal: React.FC<Props> = ({ email, onClose }) => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest ml-1">Repita a nova senha</label>
+            <label className="text-[12px] font-bold text-slate-400 uppercase tracking-widest ml-1">Repita a nova senha</label>
             <div className="relative">
               <Lock className="absolute left-4 top-3.5 w-5 h-5 text-slate-300" />
               <input
@@ -125,7 +125,7 @@ const ChangePasswordModal: React.FC<Props> = ({ email, onClose }) => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3.5 bg-slate-900 dark:bg-blue-600 text-white rounded-2xl font-medium hover:opacity-90 transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-slate-900 dark:bg-blue-600 text-white rounded-2xl font-bold hover:opacity-90 transition-all disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             {saving ? 'Salvando...' : 'Salvar nova senha'}

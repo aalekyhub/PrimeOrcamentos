@@ -31,10 +31,10 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
       <div className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2 mb-1">
+            <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 mb-1">
               <Tag className="w-4 h-4" /> Categorias de Lançamento
             </h4>
-            <p className="text-[0.75rem] text-slate-400 font-medium uppercase italic">Defina as naturezas do seu negócio</p>
+            <p className="text-[12px] text-slate-400 font-bold uppercase italic">Defina as naturezas do seu negócio</p>
           </div>
           <button 
             onClick={onAddCategory}
@@ -50,13 +50,13 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
               <div className="flex items-center gap-3">
                 <div className={`w-2 h-2 rounded-full ${cat.type === 'RECEITA' ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]'}`}></div>
                 <div>
-                  <span className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-tight">{cat.name}</span>
+                  <span className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight">{cat.name}</span>
                   <div className="flex gap-2 mt-0.5">
-                    <span className="text-[0.6875rem] font-semibold text-slate-400 uppercase tracking-tighter bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-100">
+                    <span className="text-[11px] font-black text-slate-400 uppercase tracking-tighter bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-100">
                       {cat.type}
                     </span>
                     {cat.nature && (
-                      <span className="text-[0.6875rem] font-semibold text-blue-500 uppercase tracking-tighter bg-blue-50 dark:bg-blue-900/20 px-1.5 py-0.5 rounded border border-blue-100/50">
+                      <span className="text-[11px] font-black text-blue-500 uppercase tracking-tighter bg-blue-50 dark:bg-blue-900/20 px-1.5 py-0.5 rounded border border-blue-100/50">
                         {cat.nature}
                       </span>
                     )}
@@ -83,10 +83,10 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
         <div className="relative z-10">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-1">
+              <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-1">
                 <Wallet className="w-4 h-4" /> Contas Bancárias / Caixa
               </h4>
-              <p className="text-[0.75rem] text-slate-500 font-medium uppercase italic">Saldo consolidado e gestão de ativos</p>
+              <p className="text-[12px] text-slate-500 font-bold uppercase italic">Saldo consolidado e gestão de ativos</p>
             </div>
             <button 
               onClick={onAddAccount}
@@ -104,13 +104,13 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
                     <Coins className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold uppercase tracking-widest">{acc.name}</p>
-                    <p className="text-[0.75rem] text-slate-500 font-medium uppercase">Saldo em conta</p>
+                    <p className="text-sm font-black uppercase tracking-widest">{acc.name}</p>
+                    <p className="text-[12px] text-slate-500 font-bold uppercase">Saldo em conta</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
                   <div className="text-right">
-                    <p className="text-lg font-semibold">R$ {acc.currentBalance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                    <p className="text-lg font-black">R$ {acc.currentBalance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                   </div>
                   <button 
                     onClick={() => onDeleteAccount(acc.id)}

@@ -63,17 +63,17 @@ const SinapiImporterInsumos: React.FC = () => {
             <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="flex items-center gap-3">
                     <Database className="w-5 h-5 text-indigo-600" />
-                    <h4 className="font-semibold text-slate-900 uppercase tracking-tighter">Importar Insumos (Preços)</h4>
+                    <h4 className="font-black text-slate-900 uppercase tracking-tighter">Importar Insumos (Preços)</h4>
                 </div>
                 {count !== null && count > 0 && (
                     <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-600 px-2 py-1 rounded-lg border border-emerald-100 animate-in fade-in zoom-in duration-300">
                         <CheckCircle className="w-3 h-3" />
-                        <span className="text-[0.75rem] font-semibold">{count.toLocaleString()} DISPONÍVEIS</span>
+                        <span className="text-[12px] font-black">{count.toLocaleString()} DISPONÍVEIS</span>
                     </div>
                 )}
                 {count === 0 && (
                     <div className="flex items-center gap-1.5 bg-slate-50 text-slate-400 px-2 py-1 rounded-lg border border-slate-100">
-                        <span className="text-[0.75rem] font-semibold uppercase tracking-widest">Vazio</span>
+                        <span className="text-[12px] font-black uppercase tracking-widest">Vazio</span>
                     </div>
                 )}
                 <button
@@ -88,7 +88,7 @@ const SinapiImporterInsumos: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-3">
                 <select
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
                     value={config.uf} onChange={e => setConfig({ ...config, uf: e.target.value })}
                 >
                     {['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'].map(uf => (
@@ -97,11 +97,11 @@ const SinapiImporterInsumos: React.FC = () => {
                 </select>
                 <input
                     type="text" placeholder="MM/AAAA"
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
                     value={config.mes_ref} onChange={e => setConfig({ ...config, mes_ref: e.target.value })}
                 />
                 <select
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none"
                     value={config.modo} onChange={e => setConfig({ ...config, modo: e.target.value })}
                 >
                     <option value="SE">SEM ENCARGOS (SE)</option>
@@ -114,12 +114,12 @@ const SinapiImporterInsumos: React.FC = () => {
                 {isProcessing ? (
                     <div className="flex flex-col items-center">
                         <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mb-2" />
-                        <span className="text-[0.75rem] font-medium text-slate-500 uppercase">Processando...</span>
+                        <span className="text-[12px] font-bold text-slate-500 uppercase">Processando...</span>
                     </div>
                 ) : (
                     <div className="flex flex-col items-center">
                         <Upload className="w-6 h-6 text-slate-300 mb-2" />
-                        <span className="text-[0.75rem] font-medium text-slate-500 uppercase">Clique para subir XLSX ou CSV de Insumos</span>
+                        <span className="text-[12px] font-bold text-slate-500 uppercase">Clique para subir XLSX ou CSV de Insumos</span>
                     </div>
                 )}
                 <input type="file" accept=".xlsx,.csv" className="hidden" onChange={handleFile} disabled={isProcessing} />
