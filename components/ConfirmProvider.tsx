@@ -145,7 +145,7 @@ const PromptDialog: React.FC<{
         )}
         <div className="mt-5 space-y-2">
           {options.label && (
-            <label className="text-[11px] font-medium text-slate-400 uppercase tracking-widest ml-1">
+            <label className="text-[0.6875rem] font-medium text-slate-400 uppercase tracking-widest ml-1">
               {options.label}
             </label>
           )}

@@ -158,7 +158,7 @@ const FinancialSettingsTab: React.FC<FinancialSettingsTabProps> = ({
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white uppercase leading-none">{acc.name}</p>
-                  <p className="text-[12px] text-slate-400 font-medium uppercase tracking-widest mt-1">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
+                  <p className="text-[0.75rem] text-slate-400 font-medium uppercase tracking-widest mt-1">Saldo: R$ {acc.currentBalance.toLocaleString('pt-BR')}</p>
                 </div>
               </div>
               <button

@@ -23,7 +23,7 @@ interface ImportPdfModalProps {
 type ReviewItem = ScopeItem & { selected: boolean };
 
 const fieldClass = 'w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500';
-const labelClass = 'text-[11px] font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-widest block mb-1.5';
+const labelClass = 'text-[0.6875rem] font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-widest block mb-1.5';
 
 const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) => {
     const [isReading, setIsReading] = useState(false);
@@ -91,7 +91,7 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) =>
                 <div className="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 shrink-0">
                     <div>
                         <h3 className="font-semibold text-slate-800 dark:text-white uppercase tracking-tight">Importar Escopo em PDF</h3>
-                        <p className="text-[11px] text-slate-400 font-medium uppercase tracking-widest">
+                        <p className="text-[0.6875rem] text-slate-400 font-medium uppercase tracking-widest">
                             {document_ ? 'Confira o que foi lido antes de importar' : 'O arquivo é lido no seu computador'}
                         </p>
                     </div>
@@ -117,7 +117,7 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) =>
                     ) : (
                         <>
                             {(document_.address || document_.inspectionDate || document_.responsible) && (
-                                <div className="flex flex-wrap gap-x-6 gap-y-1 text-[12px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3">
+                                <div className="flex flex-wrap gap-x-6 gap-y-1 text-[0.75rem] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3">
                                     {document_.address && <span><b>Endereço:</b> {document_.address}</span>}
                                     {document_.inspectionDate && <span><b>Vistoria:</b> {document_.inspectionDate}</span>}
                                     {document_.responsible && <span><b>Responsável:</b> {document_.responsible}</span>}
@@ -132,7 +132,7 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) =>
                             <div>
                                 <label className="flex items-center gap-2 mb-1.5 cursor-pointer">
                                     <input type="checkbox" checked={includeDescription} onChange={e => setIncludeDescription(e.target.checked)} />
-                                    <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-widest">
+                                    <span className="text-[0.6875rem] font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-widest">
                                         Criar a descrição técnica (apresentação + escopo por etapa)
                                     </span>
                                 </label>
@@ -152,11 +152,11 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) =>
                                     {items.map((item, index) => (
                                         <React.Fragment key={`${item.code}-${index}`}>
                                             {item.section && item.section !== items[index - 1]?.section && (
-                                                <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest pt-2">{item.section}</p>
+                                                <p className="text-[0.6875rem] font-semibold text-slate-400 uppercase tracking-widest pt-2">{item.section}</p>
                                             )}
                                             <div className={`grid grid-cols-[20px_36px_1fr_70px_80px] items-center gap-2 ${item.selected ? '' : 'opacity-40'}`}>
                                                 <input type="checkbox" checked={item.selected} onChange={e => updateItem(index, { selected: e.target.checked })} aria-label={`Importar item ${item.code}`} />
-                                                <span className="text-[12px] font-medium text-slate-400">{item.code}</span>
+                                                <span className="text-[0.75rem] font-medium text-slate-400">{item.code}</span>
                                                 <input className={fieldClass} value={item.description} onChange={e => updateItem(index, { description: e.target.value })} aria-label={`Descrição do item ${item.code}`} />
                                                 <input className={`${fieldClass} text-center`} value={item.unit} onChange={e => updateItem(index, { unit: e.target.value })} aria-label={`Unidade do item ${item.code}`} />
                                                 <input
@@ -174,9 +174,9 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport }) =>
                                     ))}
                                 </div>
                                 {items.some(item => item.quantityMissing) && (
-                                    <p className="mt-2 text-[12px] font-medium text-amber-600">Quantidades com borda amarela não estavam no PDF e foram preenchidas com 1.</p>
+                                    <p className="mt-2 text-[0.75rem] font-medium text-amber-600">Quantidades com borda amarela não estavam no PDF e foram preenchidas com 1.</p>
                                 )}
-                                <p className="mt-2 text-[12px] text-slate-400">Os preços entram zerados: preencha na lista de itens do orçamento.</p>
+                                <p className="mt-2 text-[0.75rem] text-slate-400">Os preços entram zerados: preencha na lista de itens do orçamento.</p>
                             </div>
                         </>
                     )}

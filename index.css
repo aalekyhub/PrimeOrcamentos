@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Telas de computador: texto cerca de 20% maior (tudo em rem acompanha). */
+@media (min-width: 768px) {
+  html {
+    font-size: 120%;
+  }
+}

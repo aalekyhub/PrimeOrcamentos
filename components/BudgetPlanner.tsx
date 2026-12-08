@@ -139,7 +139,7 @@ const BudgetPlanner: React.FC<Props> = ({ setOrders, customers }) => {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{item.description}</p>
-                      <p className="text-[12px] font-medium text-slate-400 uppercase tracking-widest">{item.type}</p>
+                      <p className="text-[0.75rem] font-medium text-slate-400 uppercase tracking-widest">{item.type}</p>
                     </div>
                   </div>
                   <div className="text-right">
