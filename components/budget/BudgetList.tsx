@@ -205,8 +205,8 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {budgets.map(budget => (
                             <tr key={budget.id} onClick={() => onEdit(budget)} className="hover:bg-blue-50/60 dark:hover:bg-slate-800/50 group transition-all cursor-pointer">
-                                <td className="px-5 py-2.5 text-[11px] font-mono font-black text-blue-600 whitespace-nowrap">{budget.id}</td>
-                                <td className="px-5 py-2.5 whitespace-nowrap">
+                                <td className="px-5 py-1.5 text-[11px] font-mono font-black text-blue-600 whitespace-nowrap">{budget.id}</td>
+                                <td className="px-5 py-1.5 whitespace-nowrap">
                                     {budget.status === OrderStatus.APPROVED ? (
                                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full uppercase text-[11px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
                                             <CheckCircle className="w-3.5 h-3.5" /> Aprovado
@@ -217,10 +217,10 @@ const BudgetList: React.FC<BudgetListProps> = ({
                                         </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-2.5 text-[11px] font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
-                                <td className="px-5 py-2.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[260px] truncate" title={budget.description}>{budget.description}</td>
-                                <td className="px-5 py-2.5 text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                                <td className="px-5 py-2.5">
+                                <td className="px-5 py-1.5 text-[11px] font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[260px] truncate" title={budget.description}>{budget.description}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                <td className="px-5 py-1.5">
                                     <div className="flex justify-end gap-1">
                                         {renderActions(budget)}
                                     </div>
