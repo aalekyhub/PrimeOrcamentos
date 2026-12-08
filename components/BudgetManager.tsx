@@ -821,11 +821,12 @@ const BudgetManager: React.FC<Props> = ({
 
                           <div className="min-w-0">
                             <textarea
-                              className="w-full bg-transparent text-[0.75rem] font-semibold text-slate-900 dark:text-slate-100 uppercase outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none break-words leading-tight h-[32px] py-1.5"
+                              className="w-full bg-transparent text-[0.75rem] font-semibold text-slate-900 dark:text-slate-100 uppercase outline-none focus:bg-slate-50 dark:focus:bg-slate-800/50 rounded px-1 transition-all resize-none overflow-hidden break-words leading-tight min-h-[32px] py-1.5"
                               value={item.description}
                               onChange={e => updateItem(item.id, 'description', e.target.value)}
                               disabled={editingBudgetId !== null && !isAdmin}
                               rows={1}
+                              ref={el => { if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; } }}
                             />
                           </div>
 
