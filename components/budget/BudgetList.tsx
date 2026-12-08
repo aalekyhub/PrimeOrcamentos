@@ -218,7 +218,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                                     )}
                                 </td>
                                 <td className="px-5 py-1.5 text-[11px] font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
-                                <td className="px-5 py-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[260px] truncate" title={budget.description}>{budget.description}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[420px] truncate" title={budget.description}>{budget.description}</td>
                                 <td className="px-5 py-1.5 text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                                 <td className="px-5 py-1.5">
                                     <div className="flex justify-end gap-1">
