@@ -381,12 +381,12 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                         onClick={() => handleSelectPlan(plan.id)}
                                         className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
                                     >
-                                        <td className="px-6 py-5 whitespace-nowrap">
+                                        <td className="px-6 py-3 whitespace-nowrap">
                                             <span className="text-sm font-semibold text-blue-600 tracking-tight">
                                                 {plan.id}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-3">
                                             <div className="max-w-[320px]">
                                                 <p className="font-semibold text-slate-800 text-sm truncate uppercase tracking-tight">
                                                     {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
@@ -398,19 +398,19 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-3">
                                             <div className="max-w-[450px]">
                                                 <p className="text-slate-500 text-xs font-medium uppercase leading-relaxed tracking-tight line-clamp-2 italic">
                                                     {plan.name}
                                                 </p>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5 text-right whitespace-nowrap">
+                                        <td className="px-6 py-3 text-right whitespace-nowrap">
                                             <span className="font-semibold text-slate-800 text-sm">
                                                 R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-5 text-right whitespace-nowrap">
+                                        <td className="px-6 py-3 text-right whitespace-nowrap">
                                             {getRealizedTotal(plan) > 0 ? (
                                                 <span className="font-semibold text-emerald-600 text-sm">
                                                     R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -419,7 +419,7 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                                 <span className="text-slate-300 text-xs font-medium uppercase">—</span>
                                             )}
                                         </td>
-                                        <td className="px-6 py-5">
+                                        <td className="px-6 py-3">
                                             <div className="flex items-center justify-end gap-1">
                                                 <button
                                                     type="button"

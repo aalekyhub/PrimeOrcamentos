@@ -407,17 +407,17 @@ const CustomerManager: React.FC<Props> = ({ customers, setCustomers, orders, cur
                   setPersonType(c.type);
                   setShowForm(true);
                 }} className={`group transition-colors cursor-pointer ${isAdmin ? 'hover:bg-blue-50/60 dark:hover:bg-slate-800/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/30'}`}>
-                  <td className="px-8 py-6 pl-10">
+                  <td className="px-8 py-3 pl-10">
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-semibold text-slate-900 dark:text-white uppercase mb-1">{c.name}</p>
                       {!isAdmin && <span className="text-[0.6875rem] font-semibold text-slate-400 border border-slate-200 px-1 rounded">BLOQUEADO</span>}
                     </div>
                     <p className="text-[0.75rem] text-slate-400 dark:text-slate-500 font-medium tracking-wide">{c.document}</p>
                   </td>
-                  <td className="px-8 py-6 text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">
+                  <td className="px-8 py-3 text-xs text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide">
                     {c.city && c.state ? `${c.city} - ${c.state}` : <span className="text-slate-300 dark:text-slate-600 italic">Localização n/d</span>}
                   </td>
-                  <td className="px-8 py-6 pr-10 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                  <td className="px-8 py-3 pr-10 text-right opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="flex justify-end gap-2">
                     {isAdmin && (
                       <button onClick={async (e) => {

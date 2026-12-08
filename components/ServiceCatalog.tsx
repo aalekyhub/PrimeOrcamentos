@@ -178,21 +178,21 @@ const ServiceCatalog: React.FC<Props> = ({ services, setServices, company, curre
               <tbody className="divide-y divide-slate-50 dark:divide-slate-800">
                 {filtered.map(service => (
                   <tr key={service.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors group">
-                    <td className="px-8 py-5 pl-10">
+                    <td className="px-8 py-3 pl-10">
                       <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-tight">{service.name}</p>
                       <p className="text-[0.75rem] text-slate-400 dark:text-slate-500 font-medium line-clamp-1">{service.description || 'Sem descrição.'}</p>
                     </td>
-                    <td className="px-8 py-5 text-center text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase">{service.unit}</td>
-                    <td className="px-8 py-5">
+                    <td className="px-8 py-3 text-center text-[0.75rem] font-semibold text-slate-400 dark:text-slate-500 uppercase">{service.unit}</td>
+                    <td className="px-8 py-3">
                       <span className={`px-2 py-0.5 rounded text-[0.6875rem] font-semibold tracking-widest uppercase ${service.category.includes('SINAPI') ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                         }`}>
                         {service.category}
                       </span>
                     </td>
-                    <td className="px-8 py-5 text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td className="px-8 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       R$ {service.basePrice.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
-                    <td className="px-8 py-5 pr-10 text-right">
+                    <td className="px-8 py-3 pr-10 text-right">
                       {isAdmin ? (
                         <div className="flex justify-end gap-2">
                           <button onClick={() => { setEditingService(service); setFormData(service); setShowForm(true); }} className="p-2 text-slate-400 hover:text-indigo-600 transition-colors"><Pencil className="w-4 h-4" /></button>
