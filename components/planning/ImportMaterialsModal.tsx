@@ -129,7 +129,7 @@ export const ImportMaterialsModal: React.FC<ImportMaterialsModalProps> = ({ onCl
 
                 {sheet && (
                     <div className="px-6 py-2 border-t dark:border-slate-800 text-right text-sm font-bold text-slate-700 dark:text-slate-200 shrink-0">
-                        Total dos marcados: {formatMoney(total)}
+                        Total dos marcados: R$ {formatMoney(total)}
                     </div>
                 )}
 
