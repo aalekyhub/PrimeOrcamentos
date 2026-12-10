@@ -136,12 +136,24 @@ export const parseQuantity = (raw: string): number | null => {
 
 /** Valor escrito à direita de um rótulo como "Endereço:" na mesma linha. */
 const labelValue = (lines: Line[], label: RegExp) => {
-  for (const line of lines) {
+  for (let row = 0; row < lines.length; row++) {
+    const line = lines[row];
     const index = line.tokens.findIndex((t) => label.test(plain(t.str)));
-    if (index >= 0) {
-      const inline = line.tokens[index].str.split(':').slice(1).join(':').trim();
-      return inline || joinTokens(line.tokens.slice(index + 1));
-    }
+    if (index < 0) continue;
+
+    const labelToken = line.tokens[index];
+    const inline = labelToken.str.split(':').slice(1).join(':').trim();
+    const sameLine = inline || joinTokens(line.tokens.slice(index + 1));
+
+    // Valor que quebrou em mais de uma linha dentro da célula (ex.: endereço longo):
+    // linhas coladas na do rótulo, escritas só na coluna do valor.
+    const valueX = labelToken.x + labelToken.width;
+    const wrapped = (neighbor: Line | undefined) =>
+      neighbor && Math.abs(neighbor.y - line.y) <= 12 && neighbor.tokens.every((t) => t.x >= valueX)
+        ? neighbor.text
+        : '';
+
+    return [wrapped(lines[row - 1]), sameLine, wrapped(lines[row + 1])].filter(Boolean).join(' ');
   }
   return '';
 };
