@@ -9,7 +9,8 @@ import {
     PieChart,
     RefreshCw,
     Check,
-    AlertCircle
+    AlertCircle,
+    FileUp
 } from 'lucide-react';
 import { useNotify } from '../ToastProvider';
 import { db } from '../../services/db';
@@ -33,6 +34,7 @@ import { AddServiceForm } from './forms/AddServiceForm';
 import { AddMaterialForm } from './forms/AddMaterialForm';
 import { AddLaborForm } from './forms/AddLaborForm';
 import { AddIndirectForm } from './forms/AddIndirectForm';
+import { ImportMaterialsModal, ImportedMaterial } from './ImportMaterialsModal';
 
 interface PlanningCalculations {
     totalMaterial: number;
@@ -199,6 +201,7 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
 }) => {
     const [activeTab, setActiveTab] = useState<MainTab>('dados');
     const [resourceTab, setResourceTab] = useState<ResourceTab>('material');
+    const [showMaterialImport, setShowMaterialImport] = useState(false);
     const { notify } = useNotify();
 
     const isAdmin = currentUser?.role === 'admin';
@@ -230,6 +233,25 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
         const nextMaterials = [...materials, item];
         onUpdateMaterials(nextMaterials);
         db.saveLocal('serviflow_plan_materials', nextMaterials);
+    };
+
+    const handleImportMaterials = (imported: ImportedMaterial[]) => {
+        // generateId sorteia só 4 dígitos: em lote os códigos poderiam se repetir.
+        const stamp = Date.now();
+        const added = imported.map((material, index) => ({
+            ...material,
+            id: `MAT-${stamp}-${index}`,
+            plan_id: currentPlan.id,
+            total_cost: material.quantity * material.unit_cost
+        })) as PlannedMaterial[];
+
+        const nextMaterials = [...materials, ...added];
+        onUpdateMaterials(nextMaterials);
+        const others = (db.load('serviflow_plan_materials', []) as PlannedMaterial[])
+            .filter(material => material.plan_id !== currentPlan.id);
+        db.saveLocal('serviflow_plan_materials', [...others, ...nextMaterials]);
+        setShowMaterialImport(false);
+        notify(`${added.length} ${added.length === 1 ? 'material importado' : 'materiais importados'}. Clique em Salvar para gravar.`, 'success');
     };
 
     const handleAddService = (newServ: Omit<PlannedService, 'id' | 'plan_id' | 'total_cost'>) => {
@@ -367,7 +389,18 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                                     ))}
                                 </div>
                                 {resourceTab === 'material' && (isAdmin || isNew) && (
-                                    <AddMaterialForm planId={currentPlan.id} onAdd={handleAddMaterial} />
+                                    <>
+                                        <div className="flex justify-end mb-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowMaterialImport(true)}
+                                                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 text-xs font-bold uppercase"
+                                            >
+                                                <FileUp size={14} /> Importar Excel
+                                            </button>
+                                        </div>
+                                        <AddMaterialForm planId={currentPlan.id} onAdd={handleAddMaterial} />
+                                    </>
                                 )}
                                 {resourceTab === 'mo' && (isAdmin || isNew) && (
                                     <AddLaborForm planId={currentPlan.id} onAdd={handleAddLabor} />
@@ -465,6 +498,10 @@ export const PlanningEditor: React.FC<PlanningEditorProps> = ({
                     />
                 )}
             </div>
+
+            {showMaterialImport && (
+                <ImportMaterialsModal onClose={() => setShowMaterialImport(false)} onImport={handleImportMaterials} />
+            )}
         </div>
     );
 };
