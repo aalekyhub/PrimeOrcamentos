@@ -390,6 +390,11 @@ const ReportPreview: React.FC<Props> = ({
                         size: A4;
                         margin: 15mm 15mm 15mm 15mm;
 
+                        /* Ocupa o topo para o navegador não imprimir data e título ali */
+                        @top-center {
+                            content: " ";
+                        }
+
                         @bottom-center {
                             content: "Página " counter(page) " de " counter(pages);
                             font-size: 10px;
