@@ -93,7 +93,7 @@ export const buildBudgetDescriptionBlocksHtml = (budget: ServiceOrder, company: 
         <div style="display: block;">
           ${budget.descriptionBlocks.map((block: DescriptionBlock) => {
       if (block.type === 'text') {
-        return `<div class="ql-editor-print" style="font-size: ${company.descriptionFontSize || 14}px; color: #334155; line-height: 1.6; text-align: justify; margin-bottom: 24px;">${block.content || ''}</div>`;
+        return `<div class="ql-editor-print budget-text" style="font-size: ${company.descriptionFontSize || 14}px; color: #334155; line-height: 1.6; text-align: justify; margin-bottom: 24px;">${block.content || ''}</div>`;
       } else if (block.type === 'image') {
         const titleHtml = block.title ? `<div style="text-align: center; margin-bottom: 8px; font-size: 11px; font-weight: 900; color: #1e293b; text-transform: uppercase; letter-spacing: 0.05em;">${escapeHtml(block.title)}</div>` : '';
         const captionHtml = block.caption ? `<div style="text-align: center; margin-top: 8px; font-size: 10px; font-weight: 700; color: #64748b; font-style: italic;">${escapeHtml(block.caption)}</div>` : '';
@@ -271,7 +271,7 @@ export const runOptimizePageBreaks = (container: HTMLElement) => {
       isTitle = true;
     } else if (el.tagName === 'P' || el.tagName === 'DIV' || el.tagName === 'STRONG') {
       const text = el.innerText.trim();
-      const isNumbered = /^\\d+(\\.\\d+)*[\\.\\s\\)]/.test(text);
+      const isNumbered = /^\d+(\.\d+)*[.\s)]/.test(text);
       const isBold =
         el.querySelector('strong, b') ||
         (el.style && (parseInt(el.style.fontWeight) >= 600 || el.style.fontWeight === 'bold')) ||
@@ -296,7 +296,7 @@ export const runOptimizePageBreaks = (container: HTMLElement) => {
         const nextText = next.innerText.trim();
         const nextIsTitle =
           next.matches('h1, h2, h3, h4, h5, h6') ||
-          (/^\\d+(\\.\\d+)*[\\.\\s\\)]/.test(nextText) &&
+          (/^\d+(\.\d+)*[.\s)]/.test(nextText) &&
             (next.querySelector('strong, b') ||
               nextText === nextText.toUpperCase() ||
               (next.style && next.style.fontWeight === 'bold')));

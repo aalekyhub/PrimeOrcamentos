@@ -349,6 +349,11 @@
     font-size: 14px !important;
 }
 
+/* Orçamento: Título 4 em negrito, como sai no PDF */
+.rich-text-editor--titles .ql-editor h4 {
+    font-weight: 700;
+}
+
 /* Checklist Icon Fix */
 .ql-snow .ql-toolbar button.ql-list[value="check"]::before {
     content: '☐';

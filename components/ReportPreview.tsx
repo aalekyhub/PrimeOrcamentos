@@ -144,6 +144,12 @@ const ReportPreview: React.FC<Props> = ({
                     border: 2px solid #cbd5e1;
                 }
 
+                /* Orçamento: Título 4 em negrito */
+                .pdf-page-content .budget-text h4 {
+                    font-weight: 700;
+                    color: #0f172a;
+                }
+
                 /* Tipografia do preview para ficar próxima do editor */
                 .pdf-page-content p,
                 .pdf-page-content .ql-editor-print p {

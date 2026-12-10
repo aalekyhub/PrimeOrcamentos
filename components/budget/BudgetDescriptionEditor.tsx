@@ -72,6 +72,7 @@ const BudgetDescriptionEditor: React.FC<BudgetDescriptionEditorProps> = ({ block
                                     onChange={(content) => updateBlockContent(block.id, content)}
                                     onAddText={addTextBlock}
                                     onAddImage={addImageBlock}
+                                    titleButton
                                     placeholder="Descreva aqui os detalhes técnicos do serviço..."
                                 />
                             </div>
