@@ -50,12 +50,18 @@ const buildContractHeaderHtml = (
 // Orçamento aprovado vira O.S. mantendo o número; originBudgetId cobre a O.S. criada à parte.
 const proposalNumber = (order: ServiceOrder) => order.originBudgetId || order.id;
 
-/** Escopo dos serviços: os itens do orçamento, com marcadores e em maiúsculas. */
+/** Letras normais, com a inicial maiúscula. Item digitado todo em maiúsculas também é convertido. */
+const sentenceCase = (text: string) => {
+  const base = text === text.toLocaleUpperCase('pt-BR') ? text.toLocaleLowerCase('pt-BR') : text;
+  return base.charAt(0).toLocaleUpperCase('pt-BR') + base.slice(1);
+};
+
+/** Escopo dos serviços: os itens do orçamento, com marcadores. */
 const buildServiceListHtml = (order: ServiceOrder) => {
   const rows = (order.items || [])
     .map(item => (item.description || '').trim())
     .filter(Boolean)
-    .map(text => `<li style="margin:0 0 1mm 0; break-inside: avoid;">${escapeHtml(text.toLocaleUpperCase('pt-BR')).replace(/\n/g, '<br/>')}</li>`)
+    .map(text => `<li style="margin:0 0 1mm 0; break-inside: avoid;">${escapeHtml(sentenceCase(text)).replace(/\n/g, '<br/>')}</li>`)
     .join('');
 
   return rows ? `<ul style="font-size:14px; color:#475569; line-height:1.6; margin:0 0 2mm 6mm;">${rows}</ul>` : '';
