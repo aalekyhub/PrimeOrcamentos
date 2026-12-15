@@ -103,31 +103,31 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
       </div>
 
       {/* Resultado do Período Summary Card */}
-      <div className="bg-slate-900 p-8 rounded-[2.5rem] text-white">
-        <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest mb-4">Resultado do Período (Entradas vs Despesas)</h4>
+      <div className="bg-white dark:bg-slate-800 px-5 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white">
+        <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Resultado do Período (Entradas vs Despesas)</h4>
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
           <div>
-            <p className="text-4xl font-black">
+            <p className="text-2xl font-semibold tabular-nums">
               R$ {(
                 allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) -
                 allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)
               ).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
             <div className="flex items-center gap-4 mt-2">
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded">
                 VENDAS: R$ {allRealized.filter(t => t.type === 'RECEITA' && !isAporte(t.category) && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
-              <span className="text-xs font-bold text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-rose-600 bg-rose-50 dark:bg-rose-900/20 px-2 py-0.5 rounded">
                 DESPESAS: R$ {allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
-              <span className="text-xs font-bold text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded">
+              <span className="text-xs font-medium text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 px-2 py-0.5 rounded">
                 APORTES: R$ {allRealized.filter(t => isAporte(t.category) && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0).toLocaleString('pt-BR')}
               </span>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Índice de Sobra</p>
-            <p className="text-2xl font-black">
+            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Índice de Sobra</p>
+            <p className="text-lg font-semibold tabular-nums">
               {allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) > 0
                 ? (((allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0) - allRealized.filter(t => t.type === 'DESPESA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)) / allRealized.filter(t => t.type === 'RECEITA' && t.date.startsWith(selectedYear.toString())).reduce((a, c) => a + c.amount, 0)) * 100).toFixed(1)
                 : '0'
@@ -138,11 +138,11 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
       </div>
 
       {/* Partner Contributions Summary */}
-      <div className="bg-indigo-50/30 dark:bg-indigo-900/10 p-8 rounded-[2.5rem] border border-indigo-100 dark:border-indigo-900/30">
-        <h4 className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-6 flex items-center gap-2">
+      <div className="bg-white dark:bg-slate-800 px-5 py-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <h4 className="text-xs font-semibold text-indigo-500 uppercase tracking-wider mb-3 flex items-center gap-2">
           <Info className="w-4 h-4" /> Resumo de Aportes/Empréstimos por Sócio ({selectedYear})
         </h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {(() => {
             const partnerMap: Record<string, number> = {};
             allRealized
@@ -154,17 +154,17 @@ const FinancialReportsTab: React.FC<FinancialReportsTabProps> = ({
             const partners = Object.entries(partnerMap).sort((a, b) => b[1] - a[1]);
 
             if (partners.length === 0) {
-              return <p className="text-xs font-bold text-slate-400 uppercase italic col-span-full">Nenhum aporte registrado para este ano.</p>;
+              return <p className="text-xs font-medium text-slate-400 uppercase italic col-span-full">Nenhum aporte registrado para este ano.</p>;
             }
 
             return partners.map(([name, total]) => (
-              <div key={name} className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-900 shadow-sm flex items-center justify-between">
+              <div key={name} className="bg-white dark:bg-slate-800 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
-                  <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest mb-1">{name}</p>
-                  <p className="text-lg font-black text-indigo-600">R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{name}</p>
+                  <p className="text-base font-semibold tabular-nums text-indigo-600">R$ {total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                 </div>
-                <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center text-indigo-600">
-                  <Coins className="w-5 h-5" />
+                <div className="w-8 h-8 bg-indigo-50 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center text-indigo-600">
+                  <Coins className="w-4 h-4" />
                 </div>
               </div>
             ));

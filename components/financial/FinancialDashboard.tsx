@@ -67,58 +67,58 @@ const FinancialDashboard: React.FC<FinancialDashboardProps> = ({
           </div>
 
           {/* Summary Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* 1. Faturamento Card */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group">
+            <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5">1. Faturamento (Prest. Serviços)</p>
-                  <h4 className="text-xl font-black text-emerald-600">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">1. Faturamento (Prest. Serviços)</p>
+                  <h4 className="text-lg font-semibold tabular-nums text-emerald-600">
                     R$ {totals.faturamento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h4>
                 </div>
-                <div className="p-3 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-2xl group-hover:scale-110 transition-transform">
-                  <ArrowUpRight className="w-6 h-6" />
+                <div className="p-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-xl">
+                  <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-50 dark:border-slate-700/50">
-                <p className="text-[11px] font-bold text-slate-400 uppercase">Recebimento Operacional</p>
+              <div className="mt-3 pt-2 border-t border-slate-50 dark:border-slate-700/50">
+                <p className="text-[11px] font-medium text-slate-400 uppercase">Recebimento Operacional</p>
               </div>
             </div>
 
             {/* 2. Despesas Card */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group">
+            <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5">2. Despesas (Operacional)</p>
-                  <h4 className="text-xl font-black text-rose-600">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">2. Despesas (Operacional)</p>
+                  <h4 className="text-lg font-semibold tabular-nums text-rose-600">
                     R$ {totals.despesas.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h4>
                 </div>
-                <div className="p-3 bg-rose-50 dark:bg-rose-900/30 text-rose-600 rounded-2xl group-hover:scale-110 transition-transform">
-                  <ArrowDownLeft className="w-6 h-6" />
+                <div className="p-2 bg-rose-50 dark:bg-rose-900/30 text-rose-600 rounded-xl">
+                  <ArrowDownLeft className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-50 dark:border-slate-700/50">
-                <p className="text-[11px] font-bold text-slate-400 uppercase">Saídas da Operação</p>
+              <div className="mt-3 pt-2 border-t border-slate-50 dark:border-slate-700/50">
+                <p className="text-[11px] font-medium text-slate-400 uppercase">Saídas da Operação</p>
               </div>
             </div>
 
             {/* 3. Resultado Operacional Card */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-[2.5rem] border-2 border-slate-100 dark:border-slate-700 shadow-sm relative overflow-hidden flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5">3. Resultado Operacional</p>
-                  <h4 className={`text-xl font-black ${totals.resultadoOperacional >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">3. Resultado Operacional</p>
+                  <h4 className={`text-lg font-semibold tabular-nums ${totals.resultadoOperacional >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     R$ {totals.resultadoOperacional.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h4>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-700 text-slate-600 rounded-2xl">
-                  <TrendingUp className="w-6 h-6" />
+                <div className="p-2 bg-slate-50 dark:bg-slate-700 text-slate-500 rounded-xl">
+                  <TrendingUp className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-50 dark:border-slate-700/50">
-                <p className="text-[11px] font-bold text-slate-400 uppercase mb-1">Sobrevivência da Operação</p>
+              <div className="mt-3 pt-2 border-t border-slate-50 dark:border-slate-700/50">
+                <p className="text-[11px] font-medium text-slate-400 uppercase mb-1">Sobrevivência da Operação</p>
                 <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div 
                     className={`h-full transition-all duration-1000 ${totals.margemSeguranca >= 100 ? 'bg-emerald-500' : 'bg-rose-500'}`} 
@@ -129,40 +129,40 @@ const FinancialDashboard: React.FC<FinancialDashboardProps> = ({
             </div>
 
             {/* 4. Aportes Card */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group">
+            <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <p className="text-[11px] font-black text-indigo-500 uppercase tracking-widest mb-0.5">4. Aportes (Sócios)</p>
-                  <h4 className="text-xl font-black text-indigo-600">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">4. Aportes (Sócios)</p>
+                  <h4 className="text-lg font-semibold tabular-nums text-indigo-600">
                     R$ {totals.aportes.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h4>
                 </div>
-                <div className="p-3 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 rounded-2xl group-hover:scale-110 transition-transform">
-                  <Coins className="w-6 h-6" />
+                <div className="p-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 rounded-xl">
+                  <Coins className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-50 dark:border-slate-700/50">
-                <div className="flex items-center gap-2 text-[12px] font-black text-indigo-500 uppercase">
+              <div className="mt-3 pt-2 border-t border-slate-50 dark:border-slate-700/50">
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-indigo-500 uppercase">
                   <CheckCircle2 className="w-3 h-3" /> Capital dos Sócios
                 </div>
               </div>
             </div>
 
             {/* 5. Saldo Final Card */}
-            <div className="bg-slate-900 dark:bg-slate-700 p-6 rounded-[2.5rem] shadow-xl relative overflow-hidden flex flex-col justify-between">
+            <div className="bg-slate-50 dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-600 flex flex-col justify-between">
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 text-white/50">5. Saldo Final de Caixa</p>
-                  <h4 className={`text-xl font-black ${totals.saldoFinal >= 0 ? 'text-white' : 'text-rose-400'}`}>
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">5. Saldo Final de Caixa</p>
+                  <h4 className={`text-lg font-semibold tabular-nums ${totals.saldoFinal >= 0 ? 'text-slate-800 dark:text-white' : 'text-rose-600'}`}>
                     R$ {totals.saldoFinal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </h4>
                 </div>
-                <div className="p-3 bg-white/10 text-white rounded-2xl">
-                  <Wallet className="w-6 h-6" />
+                <div className="p-2 bg-white dark:bg-slate-700 text-slate-500 rounded-xl">
+                  <Wallet className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <p className="text-[11px] font-bold text-white/40 uppercase">Acompanhamento Profissional</p>
+              <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-600">
+                <p className="text-[11px] font-medium text-slate-400 uppercase">Acompanhamento Profissional</p>
               </div>
             </div>
           </div>
@@ -206,32 +206,32 @@ const FinancialDashboard: React.FC<FinancialDashboardProps> = ({
         {/* Side Panel: Banks & Top Expenses */}
         <div className="lg:w-72 space-y-5">
           {/* Saldo em Bancos Sidebar */}
-          <div className="bg-slate-900 p-5 rounded-3xl text-white shadow-2xl">
+          <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Saldo em Bancos</h4>
-              <div className="w-6 h-6 bg-white/10 rounded-lg flex items-center justify-center">
+              <h4 className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saldo em Bancos</h4>
+              <div className="w-6 h-6 bg-slate-50 dark:bg-slate-700 text-slate-500 rounded-lg flex items-center justify-center">
                 <DollarSign className="w-3 h-3" />
               </div>
             </div>
             <div className="mb-5">
-              <p className="text-2xl font-black">R$ {totalInBank.toLocaleString('pt-BR')}</p>
-              <p className="text-[11px] text-emerald-400 font-bold mt-0.5 uppercase">Saldo Consolidado</p>
+              <p className="text-lg font-semibold tabular-nums text-slate-800 dark:text-white">R$ {totalInBank.toLocaleString('pt-BR')}</p>
+              <p className="text-[11px] text-emerald-600 font-medium mt-0.5 uppercase">Saldo Consolidado</p>
             </div>
             <div className="space-y-2">
               {accounts.map(acc => (
-                <div key={acc.id} className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-all cursor-pointer">
+                <div key={acc.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl hover:bg-slate-100 transition-all cursor-pointer">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center font-black text-[11px]">
+                    <div className="w-6 h-6 bg-blue-50 text-blue-500 rounded-lg flex items-center justify-center font-semibold text-[11px]">
                       {acc.name.substring(0, 2).toUpperCase()}
                     </div>
-                    <span className="text-[12px] font-bold uppercase">{acc.name}</span>
+                    <span className="text-[11px] font-medium uppercase text-slate-600 dark:text-slate-300">{acc.name}</span>
                   </div>
-                  <span className="text-[12px] font-black">R$ {acc.currentBalance.toLocaleString('pt-BR')}</span>
+                  <span className="text-[11px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">R$ {acc.currentBalance.toLocaleString('pt-BR')}</span>
                 </div>
               ))}
               <button
                 onClick={() => setActiveTab('config')}
-                className="w-full py-2 border border-white/10 rounded-xl text-[11px] font-black text-slate-400 hover:text-white hover:bg-white/5 transition-all uppercase"
+                className="w-full py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all uppercase"
               >
                 Gerenciar Contas
               </button>

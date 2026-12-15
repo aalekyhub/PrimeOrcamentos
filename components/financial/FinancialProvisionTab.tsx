@@ -83,21 +83,21 @@ const FinancialProvisionTab: React.FC<FinancialProvisionTabProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           onClick={() => {
             setFormData({ ...initialFormData, type: 'PAGAR' as any });
             setShowEntryForm(true);
           }}
-          className="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all group"
+          className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-300 transition-colors"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-rose-50 rounded-xl flex items-center justify-center text-rose-500 group-hover:rotate-12 transition-transform">
-              <ArrowDownLeft className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-rose-50 rounded-xl flex items-center justify-center text-rose-500">
+              <ArrowDownLeft className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest">A Pagar</p>
-              <p className="text-xl font-black text-slate-900 dark:text-white">R$ {pendingPayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">A Pagar</p>
+              <p className="text-lg font-semibold tabular-nums text-slate-800 dark:text-white">R$ {pendingPayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
             </div>
           </div>
         </div>
@@ -106,15 +106,15 @@ const FinancialProvisionTab: React.FC<FinancialProvisionTabProps> = ({
             setFormData({ ...initialFormData, type: 'RECEBER' as any });
             setShowEntryForm(true);
           }}
-          className="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all group"
+          className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-300 transition-colors"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500 group-hover:rotate-12 transition-transform">
-              <ArrowUpRight className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500">
+              <ArrowUpRight className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest">A Receber</p>
-              <p className="text-xl font-black text-slate-900 dark:text-white">R$ {pendingReceivables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">A Receber</p>
+              <p className="text-lg font-semibold tabular-nums text-slate-800 dark:text-white">R$ {pendingReceivables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
             </div>
           </div>
         </div>
@@ -124,26 +124,26 @@ const FinancialProvisionTab: React.FC<FinancialProvisionTabProps> = ({
             setFormData({ ...initialFormData, type: 'INVESTIMENTO' as any, category: aporteCat });
             setShowEntryForm(true);
           }}
-          className="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-indigo-100 shadow-sm cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all group"
+          className="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-300 transition-colors"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-500 group-hover:rotate-12 transition-transform">
-              <Coins className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-500">
+              <Coins className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[12px] font-black text-indigo-400 uppercase tracking-widest">Empréstimos de Sócios</p>
-              <p className="text-xl font-black text-indigo-600">R$ {pendingInvestments.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Empréstimos de Sócios</p>
+              <p className="text-lg font-semibold tabular-nums text-indigo-600">R$ {pendingInvestments.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
             </div>
           </div>
         </div>
-        <div className="p-6 bg-slate-900 rounded-3xl border border-slate-800 shadow-xl shadow-slate-200 dark:shadow-none">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-white">
-              <PieChart className="w-5 h-5" />
+        <div className="bg-slate-50 dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-600">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-slate-500">
+              <PieChart className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest">Projeção Final</p>
-              <p className="text-xl font-black text-white">R$ {finalProjection.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Projeção Final</p>
+              <p className="text-lg font-semibold tabular-nums text-slate-800 dark:text-white">R$ {finalProjection.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
             </div>
           </div>
         </div>
