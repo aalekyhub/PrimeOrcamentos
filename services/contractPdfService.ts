@@ -50,36 +50,15 @@ const buildContractHeaderHtml = (
 // Orçamento aprovado vira O.S. mantendo o número; originBudgetId cobre a O.S. criada à parte.
 const proposalNumber = (order: ServiceOrder) => order.originBudgetId || order.id;
 
-// Trechos de carta que não fazem sentido dentro de uma cláusula.
-const LETTER_INTRO = /^(senhor|prezad|a\/c\b|conforme (solicitad|sua solicita|combinad)|em atenção|vimos|apresentamos|segue)/i;
-const LETTER_SIGN_OFF = /^(atenciosamente|cordialmente|respeitosamente|att\b)/i;
-
-/** Atividades a executar: o texto da descrição do orçamento, sem a saudação, a introdução e a despedida. */
-const buildActivitiesHtml = (order: ServiceOrder) => {
-  const blocks = (order.descriptionBlocks || [])
-    .filter(block => block.type === 'text')
-    .map(block => block.content || '')
+/** Escopo dos serviços: os itens do orçamento, com marcadores e em maiúsculas. */
+const buildServiceListHtml = (order: ServiceOrder) => {
+  const rows = (order.items || [])
+    .map(item => (item.description || '').trim())
+    .filter(Boolean)
+    .map(text => `<li style="margin:0 0 1mm 0; break-inside: avoid;">${escapeHtml(text.toLocaleUpperCase('pt-BR')).replace(/\n/g, '<br/>')}</li>`)
     .join('');
-  const source = blocks || (order.serviceDescription ? `<p>${escapeHtml(order.serviceDescription)}</p>` : '');
-  const body = new DOMParser().parseFromString(source, 'text/html').body;
-  const textOf = (el: Element) => (el.textContent || '').trim();
 
-  while (body.firstElementChild && body.firstElementChild.tagName === 'P') {
-    const text = textOf(body.firstElementChild);
-    if (text && !LETTER_INTRO.test(text)) break;
-    body.firstElementChild.remove();
-  }
-
-  const signOff = Array.from(body.children).findIndex(el => LETTER_SIGN_OFF.test(textOf(el)));
-  if (signOff >= 0) {
-    Array.from(body.children).slice(signOff).forEach(el => el.remove());
-  }
-
-  while (body.lastElementChild && !textOf(body.lastElementChild)) {
-    body.lastElementChild.remove();
-  }
-
-  return textOf(body) ? body.innerHTML : '';
+  return rows ? `<ul style="font-size:14px; color:#475569; line-height:1.6; margin:0 0 2mm 6mm;">${rows}</ul>` : '';
 };
 
 const clauseParagraph = (text: string) =>
@@ -87,11 +66,11 @@ const clauseParagraph = (text: string) =>
 
 /**
  * Cláusula 2ª dos dois contratos. `followingItems` são os itens que continuam a
- * numeração (2.3, 2.4...) depois da proposta e das atividades.
+ * numeração (2.3, 2.4...) depois da proposta e do escopo.
  */
 const buildScopeClauseHtml = (order: ServiceOrder, title: string, followingItems: string[] = [], tail = '') => {
-  const activities = buildActivitiesHtml(order);
-  const firstNumber = activities ? 3 : 2;
+  const services = buildServiceListHtml(order);
+  const firstNumber = services ? 3 : 2;
 
   return `
         <div style="margin-bottom: 3.5mm;">
@@ -99,9 +78,11 @@ const buildScopeClauseHtml = (order: ServiceOrder, title: string, followingItems
               <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">${title}</h4>
               ${clauseParagraph(`2.1. A Proposta Comercial nº ${escapeHtml(proposalNumber(order))}, de ${formatDate(order.createdAt)}, aprovada pelo CONTRATANTE e anexada a este contrato como Anexo I, integra este instrumento para todos os fins, independentemente de transcrição.`)}
             </div>
-            ${activities ? `
-              ${clauseParagraph('2.2. As atividades que deverão ser executadas são as seguintes:')}
-              <div class="ql-editor-print budget-text" style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 6mm; counter-reset: budget-global-counter;">${activities}</div>
+            ${services ? `
+              <div style="break-inside: avoid; page-break-inside: avoid;">
+                ${clauseParagraph('2.2. <b style="color:#0f172a;">Escopo dos Serviços</b>')}
+              </div>
+              ${services}
             ` : ''}
             ${followingItems.map((text, index) => clauseParagraph(`2.${firstNumber + index}. ${text}`)).join('')}
             ${tail}
