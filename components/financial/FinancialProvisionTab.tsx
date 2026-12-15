@@ -15,7 +15,7 @@ import {
   Pencil
 } from 'lucide-react';
 import { AccountEntry, Transaction, FinancialCategory, CompanyProfile, FinancialAccount } from '../../types';
-import { isAporte, getStatusColor, getDisplayStatus } from '../../services/financialHelpers';
+import { isAporte, getDisplayStatus } from '../../services/financialHelpers';
 import { buildFinancialReportHtml } from '../../services/financialPdfService';
 import { getTodayIsoDate } from '../../services/dateService';
 import { db } from '../../services/db';
@@ -194,59 +194,53 @@ const FinancialProvisionTab: React.FC<FinancialProvisionTabProps> = ({
           {filteredEntries.map(entry => {
             const isContribution = isAporte(entry.category);
             return (
-              <div key={entry.id} className="p-6 hover:bg-slate-50/50 dark:hover:bg-slate-700/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${isContribution ? 'bg-indigo-50 text-indigo-500' :
-                      entry.type === 'RECEBER' ? 'bg-emerald-50 text-emerald-500' : 'bg-rose-50 text-rose-500'
+              <div key={entry.id} className="px-5 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isContribution ? 'bg-indigo-50 text-indigo-400' :
+                      entry.type === 'RECEBER' ? 'bg-emerald-50 text-emerald-400' : 'bg-rose-50 text-rose-400'
                     }`}>
-                    {isContribution ? <Coins className="w-6 h-6" /> :
-                      entry.type === 'RECEBER' ? <ArrowUpRight className="w-6 h-6" /> : <ArrowDownLeft className="w-6 h-6" />}
+                    {isContribution ? <Coins className="w-3.5 h-3.5" /> :
+                      entry.type === 'RECEBER' ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownLeft className="w-3.5 h-3.5" />}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-black text-slate-900 dark:text-white uppercase leading-none">{entry.description}</span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 uppercase truncate" title={entry.description}>{entry.description}</span>
                       {entry.attachment && (
                         <button
                           onClick={() => setViewingAttachment({ content: entry.attachment!, name: entry.attachmentName || 'Anexo' })}
-                          className="text-blue-400 hover:text-blue-600"
+                          className="text-slate-400 hover:text-blue-600 shrink-0"
                         >
                           <Paperclip className="w-3.5 h-3.5" />
                         </button>
                       )}
-                      <span className={`px-2 py-0.5 rounded-md text-[11px] font-black uppercase border ${isContribution ? 'hidden' : getStatusColor(getDisplayStatus(entry, getTodayIsoDate()))}`}>
-                        {getDisplayStatus(entry, getTodayIsoDate())}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 text-[12px] text-slate-400 font-bold uppercase tracking-widest">
-                      <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {isContribution ? 'Entrada' : 'Venc.'} {entry.dueDate.split('-').reverse().join('/')}</span>
-                      {!isContribution && <span className="flex items-center gap-1"><Tag className="w-3 h-3" /> {entry.category}</span>}
-                      {(entry.customerName || entry.supplierName) && (
-                        <span className="text-blue-500 px-2 bg-blue-50 rounded">
-                          {entry.customerName || entry.supplierName}
+                      {!isContribution && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] uppercase text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                          <span className={`w-1.5 h-1.5 rounded-full ${getDisplayStatus(entry, getTodayIsoDate()) === 'ATRASADO' ? 'bg-rose-500' : 'bg-amber-400'}`} />
+                          {getDisplayStatus(entry, getTodayIsoDate())}
                         </span>
                       )}
                     </div>
+                    <p className="text-[11px] text-slate-400 uppercase truncate">
+                      {[`${isContribution ? 'Entrada' : 'Venc.'} ${entry.dueDate.split('-').reverse().join('/')}`, isContribution ? '' : entry.category, entry.customerName || entry.supplierName, entry.id].filter(Boolean).join('  ·  ')}
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between md:justify-end gap-8">
-                  <div className="text-right">
-                    <p className={`text-xl font-black ${isContribution ? 'text-indigo-600' : entry.type === 'RECEBER' ? 'text-emerald-600' : 'text-rose-600'} leading-none`}>
-                      R$ {entry.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                    </p>
-                    <p className="text-[11px] text-slate-300 font-bold uppercase mt-1 tracking-tighter">{entry.id}</p>
-                  </div>
+                <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                  <p className={`text-[11px] font-semibold tabular-nums whitespace-nowrap ${isContribution ? 'text-indigo-600' : entry.type === 'RECEBER' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    R$ {entry.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  </p>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     {entry.status === 'PENDENTE' && (
                       <button
                         onClick={() => handleToggleStatus(entry)}
-                        className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl hover:bg-emerald-600 hover:text-white transition-all flex items-center gap-2 text-[12px] font-black uppercase tracking-widest shadow-sm"
+                        className="px-2 py-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors flex items-center gap-1.5 text-[11px] font-semibold uppercase whitespace-nowrap"
                       >
                         <CheckCircle2 className="w-4 h-4" /> Baixar Título
                       </button>
                     )}
-                    <button onClick={() => setEditingItem(entry)} className="p-3 bg-slate-50 text-slate-400 rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                    <button onClick={() => setEditingItem(entry)} className="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors" title="Editar">
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
@@ -261,7 +255,8 @@ const FinancialProvisionTab: React.FC<FinancialProvisionTabProps> = ({
                           notify("Removido localmente, mas houve erro ao sincronizar com a nuvem.", "warning");
                         }
                       }}
-                      className="p-3 bg-slate-50 text-slate-400 rounded-2xl hover:bg-rose-600 hover:text-white transition-all shadow-sm"
+                      className="p-2 rounded-lg text-slate-300 dark:text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors"
+                      title="Excluir"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

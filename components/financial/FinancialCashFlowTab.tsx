@@ -133,7 +133,7 @@ const FinancialCashFlowTab: React.FC<FinancialCashFlowTabProps> = ({
         </button>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-[2.5rem] border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
         <div className="divide-y divide-slate-100 dark:divide-slate-700">
           {filteredRealized.length === 0 ? (
             <div className="py-20 text-center opacity-40">
@@ -144,49 +144,44 @@ const FinancialCashFlowTab: React.FC<FinancialCashFlowTabProps> = ({
             filteredRealized.map(t => {
               const isContribution = isAporte(t.category);
               return (
-                <div key={t.id} className="p-6 hover:bg-slate-50 transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isContribution ? 'bg-indigo-50 text-indigo-500' :
-                      t.type === 'DESPESA' ? 'bg-rose-50 text-rose-500' : 'bg-emerald-50 text-emerald-500'}`}>
-                      {isContribution ? <Coins className="w-5 h-5" /> :
-                        t.type === 'DESPESA' ? <ArrowDownLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
+                <div key={t.id} className="px-5 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isContribution ? 'bg-indigo-50 text-indigo-400' :
+                      t.type === 'DESPESA' ? 'bg-rose-50 text-rose-400' : 'bg-emerald-50 text-emerald-400'}`}>
+                      {isContribution ? <Coins className="w-3.5 h-3.5" /> :
+                        t.type === 'DESPESA' ? <ArrowDownLeft className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-black text-slate-900 dark:text-white uppercase leading-none">{t.description}</p>
-                        {isContribution && <span className="bg-indigo-600 text-[11px] text-white px-1.5 py-0.5 rounded font-black uppercase tracking-widest">Aporte (Sócio)</span>}
+                        <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 uppercase truncate" title={t.description}>{t.description}</p>
+                        {isContribution && <span className="text-[11px] text-indigo-500 uppercase whitespace-nowrap">Aporte (Sócio)</span>}
                         {t.attachment && (
-                          <button onClick={() => setViewingAttachment({ content: t.attachment!, name: t.attachmentName || 'Anexo' })} className="text-blue-400 hover:text-blue-600">
+                          <button onClick={() => setViewingAttachment({ content: t.attachment!, name: t.attachmentName || 'Anexo' })} className="text-slate-400 hover:text-blue-600 shrink-0">
                             <Paperclip className="w-3.5 h-3.5" />
                           </button>
                         )}
                       </div>
-                      <div className="flex items-center gap-3 text-[12px] text-slate-400 font-bold uppercase tracking-widest mt-1">
-                        <span>{t.date.split('-').reverse().join('/')}</span>
-                        {!isContribution && <span className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-slate-500">{t.category}</span>}
-                        {(t.customerName || t.supplierName) && <span className="text-blue-500 px-2 bg-blue-50 rounded">{t.customerName || t.supplierName}</span>}
-                      </div>
+                      <p className="text-[11px] text-slate-400 uppercase truncate">
+                        {[t.date.split('-').reverse().join('/'), isContribution ? '' : t.category, t.customerName || t.supplierName, t.id].filter(Boolean).join('  ·  ')}
+                      </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-6">
-                    <div className="text-right">
-                      <p className={`text-lg font-black ${isContribution ? 'text-indigo-600' : t.type === 'DESPESA' ? 'text-rose-600' : 'text-emerald-600'} leading-none`}>
-                        {isContribution ? '+' : t.type === 'DESPESA' ? '-' : '+'} R$ {t.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                      </p>
-                      <p className="text-[11px] text-slate-300 dark:text-slate-500 font-bold uppercase mt-1 tracking-tighter">{t.id}</p>
-                    </div>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <p className={`text-[11px] font-semibold tabular-nums whitespace-nowrap ${isContribution ? 'text-indigo-600' : t.type === 'DESPESA' ? 'text-rose-600' : 'text-emerald-600'}`}>
+                      {isContribution ? '+' : t.type === 'DESPESA' ? '-' : '+'} R$ {t.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                    </p>
                     {isAdmin && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1">
                         <button
                           onClick={() => setEditingItem(t)}
-                          className="p-3 bg-slate-50 dark:bg-slate-700 text-slate-400 dark:text-slate-300 rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-sm"
+                          className="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                           title="Editar Lançamento Realizado"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteRealized(t.id)}
-                          className="p-3 bg-slate-50 dark:bg-slate-700 text-slate-400 dark:text-slate-300 rounded-2xl hover:bg-rose-600 hover:text-white transition-all shadow-sm"
+                          className="p-2 rounded-lg text-slate-300 dark:text-slate-600 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors"
                           title="Excluir Lançamento Realizado"
                         >
                           <Trash2 className="w-4 h-4" />
