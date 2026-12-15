@@ -2,6 +2,7 @@
 import { ServiceOrder, CompanyProfile } from '../types';
 import { escapeHtml, toNumber, formatMoney, valorPorExtenso } from './formatUtils';
 import { buildCompanyHeaderHtml } from './reportHeader';
+import { buildBudgetHeaderHtml, buildBudgetFooterHtml, getBudgetBodyHtml, formatDate } from './budgetPdfService';
 
 // Styles are now handled by the unified ReportPreview component.
 
@@ -44,6 +45,83 @@ const buildContractHeaderHtml = (
   </div>
 `;
 
+// ---------- Escopo dos serviços e proposta comercial (Anexo I) ----------
+
+// Orçamento aprovado vira O.S. mantendo o número; originBudgetId cobre a O.S. criada à parte.
+const proposalNumber = (order: ServiceOrder) => order.originBudgetId || order.id;
+
+// Trechos de carta que não fazem sentido dentro de uma cláusula.
+const LETTER_INTRO = /^(senhor|prezad|a\/c\b|conforme (solicitad|sua solicita|combinad)|em atenção|vimos|apresentamos|segue)/i;
+const LETTER_SIGN_OFF = /^(atenciosamente|cordialmente|respeitosamente|att\b)/i;
+
+/** Atividades a executar: o texto da descrição do orçamento, sem a saudação, a introdução e a despedida. */
+const buildActivitiesHtml = (order: ServiceOrder) => {
+  const blocks = (order.descriptionBlocks || [])
+    .filter(block => block.type === 'text')
+    .map(block => block.content || '')
+    .join('');
+  const source = blocks || (order.serviceDescription ? `<p>${escapeHtml(order.serviceDescription)}</p>` : '');
+  const body = new DOMParser().parseFromString(source, 'text/html').body;
+  const textOf = (el: Element) => (el.textContent || '').trim();
+
+  while (body.firstElementChild && body.firstElementChild.tagName === 'P') {
+    const text = textOf(body.firstElementChild);
+    if (text && !LETTER_INTRO.test(text)) break;
+    body.firstElementChild.remove();
+  }
+
+  const signOff = Array.from(body.children).findIndex(el => LETTER_SIGN_OFF.test(textOf(el)));
+  if (signOff >= 0) {
+    Array.from(body.children).slice(signOff).forEach(el => el.remove());
+  }
+
+  while (body.lastElementChild && !textOf(body.lastElementChild)) {
+    body.lastElementChild.remove();
+  }
+
+  return textOf(body) ? body.innerHTML : '';
+};
+
+const clauseParagraph = (text: string) =>
+  `<p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">${text}</p>`;
+
+/**
+ * Cláusula 2ª dos dois contratos. `followingItems` são os itens que continuam a
+ * numeração (2.3, 2.4...) depois da proposta e das atividades.
+ */
+const buildScopeClauseHtml = (order: ServiceOrder, title: string, followingItems: string[] = [], tail = '') => {
+  const activities = buildActivitiesHtml(order);
+  const firstNumber = activities ? 3 : 2;
+
+  return `
+        <div style="margin-bottom: 3.5mm;">
+            <div style="break-inside: avoid; page-break-inside: avoid;">
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">${title}</h4>
+              ${clauseParagraph(`2.1. A Proposta Comercial nº ${escapeHtml(proposalNumber(order))}, de ${formatDate(order.createdAt)}, aprovada pelo CONTRATANTE e anexada a este contrato como Anexo I, integra este instrumento para todos os fins, independentemente de transcrição.`)}
+            </div>
+            ${activities ? `
+              ${clauseParagraph('2.2. As atividades que deverão ser executadas são as seguintes:')}
+              <div class="ql-editor-print budget-text" style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 6mm; counter-reset: budget-global-counter;">${activities}</div>
+            ` : ''}
+            ${followingItems.map((text, index) => clauseParagraph(`2.${firstNumber + index}. ${text}`)).join('')}
+            ${tail}
+        </div>`;
+};
+
+/** A própria proposta, em página nova depois das assinaturas. */
+const buildProposalAnnexHtml = (order: ServiceOrder, customer: any, company: CompanyProfile) => {
+  const proposal = { ...order, id: proposalNumber(order) };
+  const customerDoc = customer.document && customer.document !== 'N/A' ? customer.document : undefined;
+
+  return `
+        <div style="break-before: page; page-break-before: always;">
+          <p style="font-size:14px; font-weight:900; color:#0f172a; text-align:center; text-transform:uppercase; letter-spacing:1px; margin:0 0 6mm 0;">ANEXO I – PROPOSTA COMERCIAL Nº ${escapeHtml(proposal.id)}</p>
+          ${buildBudgetHeaderHtml(proposal, company)}
+          ${getBudgetBodyHtml(proposal, company, customerDoc)}
+          ${buildBudgetFooterHtml(company)}
+        </div>`;
+};
+
 export const getContractHtml = (order: ServiceOrder, customer: any, company: CompanyProfile) => {
   const contractValue = order.contractPrice && order.contractPrice > 0
     ? order.contractPrice
@@ -80,105 +158,108 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
         </div>
 
         <!-- CLÁUSULA 2 -->
-        <div style="margin-bottom: 3.5mm;">
-            <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 2ª – DA FORMA DE EXECUÇÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">2.1. A CONTRATADA executará os serviços com autonomia técnica e gerencial, utilizando meios próprios, inclusive pessoal, ferramentas, equipamentos e métodos de trabalho.</p>
-            </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.2. Não haverá subordinação, exclusividade, controle de jornada ou disponibilização de trabalhadores ao CONTRATANTE.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">2.3. A CONTRATADA assume integral responsabilidade pela obra e pelos profissionais por ela contratados.</p>
-        </div>
+        ${buildScopeClauseHtml(order, 'CLÁUSULA 2ª – DO ESCOPO DOS SERVIÇOS E DA PROPOSTA COMERCIAL')}
 
         <!-- CLÁUSULA 3 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 3ª – DO PREÇO E FORMA DE PAGAMENTO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">3.1. Pelos serviços objeto deste contrato, o CONTRATANTE pagará à CONTRATADA o valor global de <b style="color:#0f172a;">R$ ${formatMoney(contractValue)} (${valorPorExtenso(contractValue)})</b>.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 3ª – DA FORMA DE EXECUÇÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">3.1. A CONTRATADA executará os serviços com autonomia técnica e gerencial, utilizando meios próprios, inclusive pessoal, ferramentas, equipamentos e métodos de trabalho.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">3.2. O pagamento será realizado da seguinte forma: <b>${escapeHtml(order.paymentTerms || 'Conforme combinado')}</b>.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">3.3. Os pagamentos deverão ser feitos via Pix chave <b>CNPJ (${escapeHtml(company.cnpj || '57.886.036/0001-31')})</b>.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">3.4. O valor contratado corresponde a preço fechado por obra certa, não estando vinculado a horas trabalhadas ou número de funcionários.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">3.2. Não haverá subordinação, exclusividade, controle de jornada ou disponibilização de trabalhadores ao CONTRATANTE.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">3.3. A CONTRATADA assume integral responsabilidade pela obra e pelos profissionais por ela contratados.</p>
         </div>
 
         <!-- CLÁUSULA 4 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 4ª – DAS OBRIGAÇÕES DA CONTRATADA</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 3mm 0 2mm 0;">4.1. Executar os serviços conforme escopo contratado e normas técnicas aplicáveis.</p>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">4.2. Responsabilizar-se por seus empregados quanto a encargos trabalhistas, previdenciários e fiscais.</p>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">4.3. Manter regularidade fiscal durante a execução do contrato.</p>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 0 0;">4.4. Responder por danos causados ao imóvel decorrentes de culpa comprovada.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 4ª – DO PREÇO E FORMA DE PAGAMENTO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">4.1. Pelos serviços objeto deste contrato, o CONTRATANTE pagará à CONTRATADA o valor global de <b style="color:#0f172a;">R$ ${formatMoney(contractValue)} (${valorPorExtenso(contractValue)})</b>.</p>
             </div>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">4.2. O pagamento será realizado da seguinte forma: <b>${escapeHtml(order.paymentTerms || 'Conforme combinado')}</b>.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">4.3. Os pagamentos deverão ser feitos via Pix chave <b>CNPJ (${escapeHtml(company.cnpj || '57.886.036/0001-31')})</b>.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">4.4. O valor contratado corresponde a preço fechado por obra certa, não estando vinculado a horas trabalhadas ou número de funcionários.</p>
         </div>
 
         <!-- CLÁUSULA 5 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 5ª – DAS OBRIGAÇÕES DO CONTRATANTE</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 3mm 0 2mm 0;">5.1. Garantir acesso ao local da obra.</p>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">5.2. Efetuar os pagamentos conforme pactuado.</p>
-              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 0 0;">5.3. Providenciar autorizações condominiais, quando exigidas.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 5ª – DAS OBRIGAÇÕES DA CONTRATADA</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 3mm 0 2mm 0;">5.1. Executar os serviços conforme escopo contratado e normas técnicas aplicáveis.</p>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">5.2. Responsabilizar-se por seus empregados quanto a encargos trabalhistas, previdenciários e fiscais.</p>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">5.3. Manter regularidade fiscal durante a execução do contrato.</p>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 0 0;">5.4. Responder por danos causados ao imóvel decorrentes de culpa comprovada.</p>
             </div>
         </div>
 
         <!-- CLÁUSULA 6 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 6ª – DAS RESPONSABILIDADES PREVIDENCIÁRIAS E FISCAIS</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">6.1. O presente contrato caracteriza empreitada total, nos termos da legislação previdenciária vigente, especialmente Lei nº 8.212/91 e IN RFB 2110/2022.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 6ª – DAS OBRIGAÇÕES DO CONTRATANTE</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 3mm 0 2mm 0;">6.1. Garantir acesso ao local da obra.</p>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 2mm 0;">6.2. Efetuar os pagamentos conforme pactuado.</p>
+              <p style="font-size:14px; color:#475569; line-height:1.6; margin: 2mm 0 0 0;">6.3. Providenciar autorizações condominiais, quando exigidas.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">6.2. Não se aplica retenção de 11% de INSS, por não se tratar de cessão de mão de obra.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">6.3. A CONTRATADA é responsável pelo recolhimento de tributos incidentes sobre suas atividades.</p>
         </div>
 
         <!-- CLÁUSULA 7 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 7ª – DO PRAZO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">7.1. O prazo estimado para execução da obra é de <b>${escapeHtml(order.deliveryTime || '15 dias úteis')}</b>, contados do início efetivo dos serviços.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 7ª – DAS RESPONSABILIDADES PREVIDENCIÁRIAS E FISCAIS</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">7.1. O presente contrato caracteriza empreitada total, nos termos da legislação previdenciária vigente, especialmente Lei nº 8.212/91 e IN RFB 2110/2022.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">7.2. O prazo poderá ser prorrogado em caso de: serviços adicionais, atraso de pagamento, impedimento de acesso, ou caso fortuito/força maior.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">7.2. Não se aplica retenção de 11% de INSS, por não se tratar de cessão de mão de obra.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">7.3. A CONTRATADA é responsável pelo recolhimento de tributos incidentes sobre suas atividades.</p>
         </div>
 
         <!-- CLÁUSULA 8 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 8ª – DA RESPONSABILIDADE TÉCNICA</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">8.1. Quando exigido pela natureza dos serviços, será providenciada ART ou RRT por profissional habilitado.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 8ª – DO PRAZO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">8.1. O prazo estimado para execução da obra é de <b>${escapeHtml(order.deliveryTime || '15 dias úteis')}</b>, contados do início efetivo dos serviços.</p>
             </div>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">8.2. O prazo poderá ser prorrogado em caso de: serviços adicionais, atraso de pagamento, impedimento de acesso, ou caso fortuito/força maior.</p>
         </div>
 
         <!-- CLÁUSULA 9 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 9ª – DOS SERVIÇOS ADICIONAIS</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">9.1. Qualquer serviço não previsto no escopo original será considerado extra e dependerá de orçamento complementar e aprovação formal do CONTRATANTE.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 9ª – DA RESPONSABILIDADE TÉCNICA</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">9.1. Quando exigido pela natureza dos serviços, será providenciada ART ou RRT por profissional habilitado.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">9.2. A execução de serviços adicionais implicará ajuste de prazo e valor mediante termo aditivo.</p>
         </div>
 
         <!-- CLÁUSULA 10 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 10ª – DA MULTA E INADIMPLEMENTO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">10.1. O atraso no pagamento implicará multa de 2% sobre o valor devido, juros de 1% ao mês e correção monetária pelo índice oficial vigente.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 10ª – DOS SERVIÇOS ADICIONAIS</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">10.1. Qualquer serviço não previsto no escopo original será considerado extra e dependerá de orçamento complementar e aprovação formal do CONTRATANTE.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">10.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">10.2. A execução de serviços adicionais implicará ajuste de prazo e valor mediante termo aditivo.</p>
         </div>
 
         <!-- CLÁUSULA 11 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 11ª – DA RESCISÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">11.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 11ª – DA MULTA E INADIMPLEMENTO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">11.1. O atraso no pagamento implicará multa de 2% sobre o valor devido, juros de 1% ao mês e correção monetária pelo índice oficial vigente.</p>
             </div>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">11.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
         </div>
 
         <!-- CLÁUSULA 12 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 12ª – DO FORO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">12.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 12ª – DA RESCISÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">12.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
+            </div>
+        </div>
+
+        <!-- CLÁUSULA 13 -->
+        <div style="margin-bottom: 3.5mm;">
+            <div style="break-inside: avoid; page-break-inside: avoid;">
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 13ª – DO FORO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">13.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
             </div>
         </div>
 
@@ -199,6 +280,8 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
                 </div>
             </div>
         </div>
+
+        ${buildProposalAnnexHtml(order, customer, company)}
       </div>
     </div>
   `;
@@ -248,24 +331,21 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
         </div>
 
         <!-- CLÁUSULA SEGUNDA -->
-        <div style="margin-bottom: 3.5mm;">
-            <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA SEGUNDA – DOS SERVIÇOS</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">2.1. A proposta comercial aprovada pelo CONTRATANTE, contendo a descrição dos serviços a serem executados, passa a integrar o presente contrato para todos os fins, desde que suas disposições não contrariem as cláusulas deste instrumento.</p>
-            </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.2. Os equipamentos que eventualmente forem desativados, substituídos ou retirados de operação durante a vigência deste contrato deixarão de integrar o escopo dos serviços. Eventuais intervenções necessárias à sua reativação somente serão executadas mediante apresentação e aprovação prévia de proposta comercial específica.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.3. Para a execução dos serviços previstos na Cláusula Primeira, o CONTRATANTE deverá permitir e facilitar o acesso da equipe técnica da CONTRATADA às instalações e aos equipamentos abrangidos pelo contrato, possibilitando a realização das inspeções, visitas técnicas e manutenções preventivas e corretivas necessárias.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.4. A CONTRATADA deverá disponibilizar profissionais devidamente capacitados e qualificados para a execução dos serviços, observando as normas técnicas, operacionais e de segurança aplicáveis às atividades contratadas.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.5. O CONTRATANTE poderá solicitar, mediante justificativa, a substituição de qualquer profissional da CONTRATADA cuja conduta, desempenho ou qualificação técnica se mostre incompatível com as atividades a serem executadas.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.6. A CONTRATADA poderá substituir seus profissionais sempre que necessário, desde que os substitutos possuam qualificação compatível com as funções desempenhadas e sejam devidamente identificados perante o CONTRATANTE.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.7. A CONTRATADA deverá observar, no momento da admissão e durante a permanência de seus profissionais nas dependências do CONTRATANTE, as condições de aptidão, identificação, apresentação pessoal e demais requisitos necessários ao exercício das respectivas funções.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.8. O CONTRATANTE poderá solicitar, mediante justificativa, o afastamento de profissional da CONTRATADA cuja permanência seja considerada inadequada em razão de conduta incompatível, descumprimento das normas internas ou outro motivo devidamente fundamentado.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.9. O retorno de profissional anteriormente afastado das dependências do CONTRATANTE para execução dos serviços dependerá de autorização prévia do CONTRATANTE.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.10. A substituição de profissionais em razão de férias, licenças, afastamentos ou outros impedimentos deverá ocorrer de modo a não prejudicar a continuidade dos serviços.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.11. Na execução dos serviços, a CONTRATADA deverá observar as normas técnicas vigentes, as normas de segurança aplicáveis e as determinações administrativas do CONTRATANTE, desde que compatíveis com o objeto deste contrato.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.12. O CONTRATANTE poderá solicitar a execução de serviços extraordinários não compreendidos no objeto deste contrato, mediante orçamento específico e autorização prévia e formal.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">2.13. A CONTRATADA manterá profissional encarregado ou responsável pela coordenação dos serviços, competindo-lhe:</p>
-            ${letteredList([
+        ${buildScopeClauseHtml(order, 'CLÁUSULA SEGUNDA – DO ESCOPO DOS SERVIÇOS E DA PROPOSTA COMERCIAL', [
+            'As disposições da Proposta Comercial aplicam-se desde que não contrariem as cláusulas deste instrumento.',
+            'Os equipamentos que eventualmente forem desativados, substituídos ou retirados de operação durante a vigência deste contrato deixarão de integrar o escopo dos serviços. Eventuais intervenções necessárias à sua reativação somente serão executadas mediante apresentação e aprovação prévia de proposta comercial específica.',
+            'Para a execução dos serviços previstos na Cláusula Primeira, o CONTRATANTE deverá permitir e facilitar o acesso da equipe técnica da CONTRATADA às instalações e aos equipamentos abrangidos pelo contrato, possibilitando a realização das inspeções, visitas técnicas e manutenções preventivas e corretivas necessárias.',
+            'A CONTRATADA deverá disponibilizar profissionais devidamente capacitados e qualificados para a execução dos serviços, observando as normas técnicas, operacionais e de segurança aplicáveis às atividades contratadas.',
+            'O CONTRATANTE poderá solicitar, mediante justificativa, a substituição de qualquer profissional da CONTRATADA cuja conduta, desempenho ou qualificação técnica se mostre incompatível com as atividades a serem executadas.',
+            'A CONTRATADA poderá substituir seus profissionais sempre que necessário, desde que os substitutos possuam qualificação compatível com as funções desempenhadas e sejam devidamente identificados perante o CONTRATANTE.',
+            'A CONTRATADA deverá observar, no momento da admissão e durante a permanência de seus profissionais nas dependências do CONTRATANTE, as condições de aptidão, identificação, apresentação pessoal e demais requisitos necessários ao exercício das respectivas funções.',
+            'O CONTRATANTE poderá solicitar, mediante justificativa, o afastamento de profissional da CONTRATADA cuja permanência seja considerada inadequada em razão de conduta incompatível, descumprimento das normas internas ou outro motivo devidamente fundamentado.',
+            'O retorno de profissional anteriormente afastado das dependências do CONTRATANTE para execução dos serviços dependerá de autorização prévia do CONTRATANTE.',
+            'A substituição de profissionais em razão de férias, licenças, afastamentos ou outros impedimentos deverá ocorrer de modo a não prejudicar a continuidade dos serviços.',
+            'Na execução dos serviços, a CONTRATADA deverá observar as normas técnicas vigentes, as normas de segurança aplicáveis e as determinações administrativas do CONTRATANTE, desde que compatíveis com o objeto deste contrato.',
+            'O CONTRATANTE poderá solicitar a execução de serviços extraordinários não compreendidos no objeto deste contrato, mediante orçamento específico e autorização prévia e formal.',
+            'A CONTRATADA manterá profissional encarregado ou responsável pela coordenação dos serviços, competindo-lhe:',
+        ], letteredList([
               'a) coordenar os serviços;',
               'b) acompanhar e fiscalizar o seu adequado andamento;',
               'c) orientar os profissionais quanto à disciplina, assiduidade, pontualidade e apresentação pessoal;',
@@ -273,8 +353,7 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
               'e) acompanhar e conferir os serviços executados;',
               'f) controlar os registros administrativos de sua equipe; e',
               'g) adotar as providências necessárias para solucionar falhas ou irregularidades constatadas.'
-            ])}
-        </div>
+            ]))}
 
         <!-- CLÁUSULA TERCEIRA -->
         <div style="margin-bottom: 3.5mm;">
@@ -474,6 +553,8 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
                 </div>
             </div>
         </div>
+
+        ${buildProposalAnnexHtml(order, customer, company)}
       </div>
     </div>
   `;

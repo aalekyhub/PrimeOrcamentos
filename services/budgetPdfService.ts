@@ -4,16 +4,15 @@ import { escapeHtml, toNumber, roundMoney, formatMoney } from './formatUtils';
 import { financeUtils } from './financeUtils';
 import { buildCompanyHeaderHtml } from './reportHeader';
 
-// Helper to format dates
-const formatDate = (dateStr?: string) => {
-  if (!dateStr) return new Date().toLocaleDateString('pt-BR');
-  try {
-    const d = new Date(dateStr);
-    return isNaN(d.getTime()) ? new Date().toLocaleDateString('pt-BR') : d.toLocaleDateString('pt-BR');
-  } catch {
-    return new Date().toLocaleDateString('pt-BR');
-  }
+// "AAAA-MM-DD" lido direto pelo JavaScript é tratado como UTC e, no Brasil, volta um dia.
+const parseDate = (dateStr?: string) => {
+  if (!dateStr) return new Date();
+  const dayOnly = dateStr.match(/^(\d{4}-\d{2}-\d{2})(T00:00:00(\.0+)?(Z|\+00:00))?$/);
+  const d = new Date(dayOnly ? `${dayOnly[1]}T00:00:00` : dateStr);
+  return isNaN(d.getTime()) ? new Date() : d;
 };
+
+export const formatDate = (dateStr?: string) => parseDate(dateStr).toLocaleDateString('pt-BR');
 
 export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProfile) => {
   const eDate = formatDate(budget.createdAt);
@@ -22,7 +21,7 @@ export const buildBudgetHeaderHtml = (budget: ServiceOrder, company: CompanyProf
     ? formatDate(budget.dueDate)
     : formatDate(
       new Date(
-        new Date(budget.createdAt || Date.now()).getTime() + vDays * 24 * 60 * 60 * 1000
+        parseDate(budget.createdAt).getTime() + vDays * 24 * 60 * 60 * 1000
       ).toISOString()
     );
 
