@@ -80,7 +80,7 @@ const buildScopeClauseHtml = (order: ServiceOrder, title: string, followingItems
             </div>
             ${services ? `
               <div style="break-inside: avoid; page-break-inside: avoid;">
-                ${clauseParagraph('2.2. <b style="color:#0f172a;">Escopo dos Serviços</b>')}
+                ${clauseParagraph('2.2. Escopo dos Serviços')}
               </div>
               ${services}
             ` : ''}
