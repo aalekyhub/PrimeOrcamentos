@@ -363,12 +363,12 @@ const UnifiedWorksManager: React.FC<Props> = ({
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-slate-50 border-b border-slate-100">
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Código</th>
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Cliente / Razão Social</th>
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest">Descrição do Projeto</th>
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Total Orçado</th>
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Realizado</th>
-                                    <th className="px-6 py-4 text-[12px] font-black text-slate-400 uppercase tracking-widest text-right">Ações</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Código</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Cliente / Razão Social</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Descrição do Projeto</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-right">Total Orçado</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-right">Realizado</th>
+                                    <th className="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-right">Ações</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -382,37 +382,37 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                         className="hover:bg-slate-50/80 transition-colors cursor-pointer group"
                                     >
                                         <td className="px-6 py-1.5 whitespace-nowrap">
-                                            <span className="text-[11px] font-black text-blue-600 tracking-tight">
+                                            <span className="text-[11px] font-mono font-semibold text-blue-600">
                                                 {plan.id}
                                             </span>
                                         </td>
                                         <td className="px-6 py-1.5">
-                                            <div className="max-w-[480px]">
-                                                <p className="font-black text-slate-800 text-[11px] truncate uppercase tracking-tight">
+                                            <div className="max-w-[340px]">
+                                                <p className="font-semibold text-slate-700 text-[11px] truncate uppercase" title={plan.client_name || customers.find(c => c.id === plan.client_id)?.name}>
                                                     {plan.client_name || customers.find(c => c.id === plan.client_id)?.name || 'Cliente não informado'}
                                                 </p>
                                                 {!isAdmin && <span className="text-[11px] font-black text-rose-500 uppercase tracking-tighter bg-rose-50 px-1 rounded">BLOQUEADO</span>}
                                             </div>
                                         </td>
                                         <td className="px-6 py-1.5">
-                                            <div className="max-w-[640px]">
-                                                <p className="text-slate-500 text-[11px] font-bold uppercase tracking-tight truncate">
+                                            <div className="max-w-[420px]">
+                                                <p className="text-slate-500 text-[11px] font-normal uppercase truncate" title={plan.name}>
                                                     {plan.name}
                                                 </p>
                                             </div>
                                         </td>
                                         <td className="px-6 py-1.5 text-right whitespace-nowrap">
-                                            <span className="font-black text-slate-800 text-[11px]">
+                                            <span className="font-semibold tabular-nums text-slate-800 text-[11px]">
                                                 R$ {getBudgetedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                         </td>
                                         <td className="px-6 py-1.5 text-right whitespace-nowrap">
                                             {getRealizedTotal(plan) > 0 ? (
-                                                <span className="font-black text-emerald-600 text-[11px]">
+                                                <span className="font-semibold tabular-nums text-emerald-600 text-[11px]">
                                                     R$ {getRealizedTotal(plan).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-300 text-[11px] font-bold uppercase">—</span>
+                                                <span className="text-slate-300 text-[11px]">—</span>
                                             )}
                                         </td>
                                         <td className="px-6 py-1.5">
@@ -428,13 +428,13 @@ const UnifiedWorksManager: React.FC<Props> = ({
                                                 <button
                                                     type="button"
                                                     onClick={(e) => handleDeletePlan(plan.id, e)}
-                                                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                                                    className="p-2 text-slate-300 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
                                                     title="Excluir"
                                                 >
                                                     <Trash2 size={16} />
                                                 </button>
-                                                <div className="w-8 h-8 flex items-center justify-center text-emerald-600 bg-emerald-50 rounded-lg ml-2 hover:bg-emerald-100 transition-colors">
-                                                    <ArrowRight size={18} />
+                                                <div className="w-8 h-8 flex items-center justify-center text-slate-400 rounded-lg ml-2 group-hover:text-emerald-600 transition-colors">
+                                                    <ArrowRight size={16} />
                                                 </div>
                                             </div>
                                         </td>
