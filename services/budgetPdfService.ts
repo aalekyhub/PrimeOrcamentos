@@ -152,7 +152,7 @@ export const buildBudgetItemsTableHtml = (budget: ServiceOrder, company: Company
 };
 
 export const buildBudgetTotalsHtml = (budget: ServiceOrder) => {
-  const { subtotal, bdiValue, taxValue, inssValue, finalTotal } = financeUtils.getDetailedFinancials(budget);
+  const { subtotal, bdiValue, taxValue, inssValue, discountValue, finalTotal } = financeUtils.getDetailedFinancials(budget);
 
   const subT = roundMoney(subtotal);
   const bdiR = Math.max(0, toNumber(budget.bdiRate));
@@ -163,6 +163,8 @@ export const buildBudgetTotalsHtml = (budget: ServiceOrder) => {
   const taxV = roundMoney(taxValue);
   const inssV = roundMoney(inssValue);
   const finalT = roundMoney(finalTotal);
+  const discV = roundMoney(discountValue);
+  const discLabel = budget.discountType === 'VALUE' ? 'DESCONTO' : `DESCONTO (${toNumber(budget.discount)}%)`;
 
   return `
     <!-- Total Bar -->
@@ -189,6 +191,12 @@ export const buildBudgetTotalsHtml = (budget: ServiceOrder) => {
               <div style="text-align: right;">
                  <span style="font-size: 8px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">RET. INSS (${inssR}%)</span>
                  <span style="font-size: 11px; font-weight: 700; color: #6366f1; display: block; white-space: nowrap;">+ R$ ${formatMoney(inssV)}</span>
+              </div>
+              ` : ''}
+              ${discV > 0 ? `
+              <div style="text-align: right;">
+                 <span style="font-size: 8px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">${discLabel}</span>
+                 <span style="font-size: 11px; font-weight: 700; color: #e11d48; display: block; white-space: nowrap;">- R$ ${formatMoney(discV)}</span>
               </div>
               ` : ''}
           </div>

@@ -506,6 +506,8 @@ export const db = {
 
       const { error } = await supabase.from(tableName).upsert(payload, {
         onConflict: 'id',
+        // Orçamentos salvos em lote sem algum campo (ex.: desconto) usam o padrão da coluna, não NULL
+        defaultToNull: tableName !== 'orders',
       });
 
       if (error) {

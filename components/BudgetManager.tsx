@@ -99,6 +99,8 @@ const BudgetManager: React.FC<Props> = ({
   const [taxRate, setTaxRate] = useState<string | number>(0);
   const [bdiRate, setBdiRate] = useState<string | number>(0);
   const [inssRate, setInssRate] = useState<string | number>(0);
+  const [discount, setDiscount] = useState<string | number>(0);
+  const [discountType, setDiscountType] = useState<'PERCENT' | 'VALUE'>('PERCENT');
   const [showImportModal, setShowImportModal] = useState(false);
   const [showPdfImport, setShowPdfImport] = useState(false);
   const [importSearch, setImportSearch] = useState('');
@@ -124,6 +126,8 @@ const BudgetManager: React.FC<Props> = ({
     setTaxRate(0);
     setBdiRate(0);
     setInssRate(0);
+    setDiscount(0);
+    setDiscountType('PERCENT');
     setSelectedCatalogId('');
   }, []);
 
@@ -217,10 +221,14 @@ const BudgetManager: React.FC<Props> = ({
     return roundMoney(res);
   }, [items]);
 
-  const totalAmount = useMemo(() => {
+  // Total com BDI e impostos, antes do desconto
+  const grossTotal = useMemo(() => {
     const res = financeUtils.calculateGrossTotal(subtotal, safeNumber(bdiRate), safeNumber(taxRate), safeNumber(inssRate));
     return roundMoney(res);
   }, [subtotal, taxRate, bdiRate, inssRate]);
+
+  const discountAmount = financeUtils.calculateDiscount(grossTotal, safeNumber(discount), discountType);
+  const totalAmount = roundMoney(grossTotal - discountAmount);
 
   // Condição de pagamento gerada pelo sistema acompanha o total: se os valores mudarem
   // depois, o texto é recalculado (texto escrito à mão não é alterado).
@@ -252,6 +260,8 @@ const BudgetManager: React.FC<Props> = ({
       taxRate: safeNumber(taxRate),
       bdiRate: safeNumber(bdiRate),
       inssRate: safeNumber(inssRate),
+      discount: Math.max(0, safeNumber(discount)),
+      discountType,
       createdAt: existingBudget?.createdAt || getTodayIsoDate(),
       dueDate: existingBudget?.dueDate || getFutureIsoDate(validityDays)
     };
@@ -270,7 +280,9 @@ const BudgetManager: React.FC<Props> = ({
     paymentEntryPercent,
     taxRate,
     bdiRate,
-    inssRate
+    inssRate,
+    discount,
+    discountType
   ]);
 
   // Acrescenta ao orçamento o que foi conferido na importação do PDF; nada do que já existe é apagado.
@@ -521,6 +533,8 @@ const BudgetManager: React.FC<Props> = ({
     setTaxRate(t);
     setBdiRate(d);
     setInssRate(i);
+    setDiscount(budget.discount ?? 0);
+    setDiscountType(budget.discountType === 'VALUE' ? 'VALUE' : 'PERCENT');
     setShowForm(true);
 
     if (isClone) notify('Orçamento clonado! Você está editando uma nova cópia.');
@@ -885,6 +899,12 @@ const BudgetManager: React.FC<Props> = ({
                 setTaxRate={setTaxRate}
                 inssRate={inssRate}
                 setInssRate={setInssRate}
+                discount={discount}
+                setDiscount={setDiscount}
+                discountType={discountType}
+                setDiscountType={setDiscountType}
+                discountAmount={discountAmount}
+                grossTotal={grossTotal}
                 subtotal={subtotal}
                 totalAmount={totalAmount}
                 paymentTerms={paymentTerms}

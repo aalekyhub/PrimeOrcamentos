@@ -8,6 +8,13 @@ interface BudgetSummarySidebarProps {
     setTaxRate: (value: number | string) => void;
     inssRate: number | string;
     setInssRate: (value: number | string) => void;
+    discount: number | string;
+    setDiscount: (value: number | string) => void;
+    discountType: 'PERCENT' | 'VALUE';
+    setDiscountType: (value: 'PERCENT' | 'VALUE') => void;
+    discountAmount: number;
+    /** Total com BDI e impostos, antes do desconto */
+    grossTotal: number;
     subtotal: number;
     totalAmount: number;
     paymentTerms: string;
@@ -25,7 +32,7 @@ interface BudgetSummarySidebarProps {
 }
 
 const BudgetSummarySidebar: React.FC<BudgetSummarySidebarProps> = ({
-    bdiRate, setBdiRate, taxRate, setTaxRate, inssRate, setInssRate, subtotal, totalAmount,
+    bdiRate, setBdiRate, taxRate, setTaxRate, inssRate, setInssRate, discount, setDiscount, discountType, setDiscountType, discountAmount, grossTotal, subtotal, totalAmount,
     paymentTerms, setPaymentTerms, deliveryTime, setDeliveryTime,
     onShowPayment, onPrint, onSave, onGenerateContract, onGenerateMaintenanceContract,
     isAdmin = true, isEditing = false, isSaving = false
@@ -35,7 +42,7 @@ const BudgetSummarySidebar: React.FC<BudgetSummarySidebarProps> = ({
     const inssNum = Number(inssRate) || 0;
 
     return (
-        <div className="w-full lg:w-[340px] bg-[#0f172a] text-white p-6 flex flex-col space-y-6 shrink-0 shadow-2xl relative overflow-hidden h-auto lg:h-full">
+        <div className="w-full lg:w-[340px] bg-[#0f172a] text-white p-6 flex flex-col space-y-6 shrink-0 shadow-2xl relative overflow-y-auto h-auto lg:h-full">
             <div className="relative z-10">
                 <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Investimento Total</h4>
 
@@ -55,19 +62,42 @@ const BudgetSummarySidebar: React.FC<BudgetSummarySidebarProps> = ({
                     </div>
                 </div>
 
+                <div className="mb-4">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1 block">Desconto</label>
+                    <div className="flex gap-1.5">
+                        <input type="number" min="0" className="flex-1 min-w-0 bg-slate-800/50 border border-slate-700 rounded-lg p-1.5 text-xs font-bold text-slate-200 outline-none focus:ring-1 focus:ring-blue-500" value={discount} onChange={e => setDiscount(e.target.value)} placeholder="0" />
+                        {(['PERCENT', 'VALUE'] as const).map(type => (
+                            <button
+                                key={type}
+                                type="button"
+                                onClick={() => setDiscountType(type)}
+                                className={`w-10 rounded-lg border text-xs font-bold transition-colors ${discountType === type ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-slate-200'}`}
+                            >
+                                {type === 'PERCENT' ? '%' : 'R$'}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
                 <div className="space-y-1 mb-4 text-[12px] text-slate-400">
                     <div className="flex justify-between"><span>Subtotal:</span> <span className="whitespace-nowrap">R$ {subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>
                     {bdiNum > 0 && <div className="flex justify-between text-emerald-400"><span>+ BDI:</span> <span className="whitespace-nowrap">R$ {(subtotal * (bdiNum / 100)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></div>}
                     {taxNum > 0 && (
                         <div className="flex justify-between text-blue-400">
                             <span>+ Impostos:</span>
-                            <span className="whitespace-nowrap">R$ {(totalAmount * (taxNum / 100)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="whitespace-nowrap">R$ {(grossTotal * (taxNum / 100)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                     )}
                     {inssNum > 0 && (
                         <div className="flex justify-between text-indigo-400">
                             <span>+ Ret. INSS:</span>
-                            <span className="whitespace-nowrap">R$ {(totalAmount * (inssNum / 100)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="whitespace-nowrap">R$ {(grossTotal * (inssNum / 100)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        </div>
+                    )}
+                    {discountAmount > 0 && (
+                        <div className="flex justify-between text-rose-400">
+                            <span>- Desconto:</span>
+                            <span className="whitespace-nowrap">R$ {discountAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                     )}
                     <div className="flex justify-between text-lg font-black border-t border-slate-700 pt-2 mt-2">

@@ -116,6 +116,8 @@ export interface ServiceOrder {
   taxRate?: number; // Impostos (%)
   bdiRate?: number; // BDI (%)
   inssRate?: number; // Retenção de INSS (%)
+  discount?: number; // Desconto sobre o total (% ou R$, conforme discountType)
+  discountType?: 'PERCENT' | 'VALUE';
   equipmentBrand?: string;
   equipmentModel?: string;
   equipmentSerialNumber?: string;

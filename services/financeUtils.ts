@@ -40,6 +40,15 @@ export const financeUtils = {
     },
 
     /**
+     * Desconto em reais sobre o total já com BDI e impostos. Nunca passa do próprio total.
+     */
+    calculateDiscount: (grossTotal: number, discount?: number, discountType?: 'PERCENT' | 'VALUE'): number => {
+        if (!discount || discount <= 0) return 0;
+        const value = discountType === 'VALUE' ? discount : grossTotal * (Math.min(discount, 100) / 100);
+        return Math.round(Math.min(value, grossTotal) * 100) / 100;
+    },
+
+    /**
      * Calcula o investimento total final: usa o preço fechado com o cliente
      * se houver, senão o total já salvo no orçamento, e só recalcula do zero
      * como último recurso (orçamento antigo sem totalAmount salvo).
@@ -48,7 +57,8 @@ export const financeUtils = {
         if (order.contractPrice && order.contractPrice > 0) return order.contractPrice;
         if (order.totalAmount && order.totalAmount > 0) return order.totalAmount;
         const subtotal = financeUtils.calculateSubtotal(order.items);
-        return financeUtils.calculateGrossTotal(subtotal, order.bdiRate, order.taxRate, order.inssRate);
+        const grossTotal = financeUtils.calculateGrossTotal(subtotal, order.bdiRate, order.taxRate, order.inssRate);
+        return grossTotal - financeUtils.calculateDiscount(grossTotal, order.discount, order.discountType);
     },
 
     /**
@@ -65,7 +75,12 @@ export const financeUtils = {
         const taxRate = order.taxRate || 0;
         const inssRate = order.inssRate || 0;
         const totalRate = taxRate + inssRate;
-        const taxAndInssValue = Math.max(0, finalTotal - subtotal - bdiValue);
+        // Preço fechado com o cliente já é o valor negociado: o desconto não entra de novo.
+        const grossFromItems = financeUtils.calculateGrossTotal(subtotal, order.bdiRate, order.taxRate, order.inssRate);
+        const discountValue = order.contractPrice && order.contractPrice > 0
+            ? 0
+            : financeUtils.calculateDiscount(grossFromItems, order.discount, order.discountType);
+        const taxAndInssValue = Math.max(0, finalTotal + discountValue - subtotal - bdiValue);
         const taxValue = totalRate > 0 ? taxAndInssValue * (taxRate / totalRate) : 0;
         const inssValue = totalRate > 0 ? taxAndInssValue * (inssRate / totalRate) : 0;
 
@@ -74,6 +89,7 @@ export const financeUtils = {
             bdiValue,
             taxValue,
             inssValue,
+            discountValue,
             plannedCost: finalTotal,
             finalTotal
         };

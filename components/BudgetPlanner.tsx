@@ -76,7 +76,7 @@ const BudgetPlanner: React.FC<Props> = ({ setOrders, customers }) => {
 
     setOrders(prev => {
       const updatedList = [newOrder, ...prev];
-      db.save('serviflow_orders', updatedList).then(res => {
+      db.save('serviflow_orders', updatedList, newOrder).then(res => {
         if (res?.success) notify("Ordem de Serviço criada e sincronizada!");
         else notify("Criada localmente. Erro na nuvem.", "warning");
       });
