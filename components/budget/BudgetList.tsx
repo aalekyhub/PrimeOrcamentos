@@ -74,7 +74,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
     const renderActions = (budget: ServiceOrder) => (
         <>
             {isAdmin && budget.status !== OrderStatus.APPROVED && (
-                <button onClick={(e) => { e.stopPropagation(); onApprove(budget); }} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 transition-colors" title="Aprovar">
+                <button onClick={(e) => { e.stopPropagation(); onApprove(budget); }} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 transition-colors" title="Aprovar">
                     <CheckCircle className="w-4 h-4" />
                 </button>
             )}
@@ -83,20 +83,20 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     <FileDown className="w-4 h-4" />
                 </button>
             )}
-            <button onClick={(e) => { e.stopPropagation(); onDuplicate(budget); }} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 transition-colors" title="Duplicar">
+            <button onClick={(e) => { e.stopPropagation(); onDuplicate(budget); }} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 transition-colors" title="Duplicar">
                 <Copy className="w-4 h-4" />
             </button>
-            <button onClick={(e) => { e.stopPropagation(); onPrint(budget); }} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Imprimir">
+            <button onClick={(e) => { e.stopPropagation(); onPrint(budget); }} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Imprimir">
                 <Printer className="w-4 h-4" />
             </button>
-            <button onClick={(e) => { e.stopPropagation(); onGenerateContract(budget); }} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Gerar Contrato">
+            <button onClick={(e) => { e.stopPropagation(); onGenerateContract(budget); }} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Gerar Contrato">
                 <ScrollText className="w-4 h-4" />
             </button>
-            <button onClick={(e) => { e.stopPropagation(); onGenerateMaintenanceContract(budget); }} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Gerar Contrato de Manutenção">
+            <button onClick={(e) => { e.stopPropagation(); onGenerateMaintenanceContract(budget); }} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 transition-colors" title="Gerar Contrato de Manutenção">
                 <Wrench className="w-4 h-4" />
             </button>
             {isAdmin && (
-                <button onClick={(e) => { e.stopPropagation(); onDelete(budget); }} className="p-2 rounded-lg text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 hover:text-rose-600 transition-colors" title="Excluir">
+                <button onClick={(e) => { e.stopPropagation(); onDelete(budget); }} className="p-2 rounded-lg text-slate-300 dark:text-slate-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 hover:text-rose-600 transition-colors" title="Excluir">
                     <Trash2 className="w-4 h-4" />
                 </button>
             )}
@@ -192,34 +192,29 @@ const BudgetList: React.FC<BudgetListProps> = ({
 
             <div className="hidden md:block bg-white dark:bg-slate-900/50 rounded-[2rem] border dark:border-slate-800 overflow-hidden shadow-sm overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[12px] font-black uppercase text-slate-400 dark:text-slate-500 border-b dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-slate-800/50 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 border-b dark:border-slate-800">
                         <tr>
-                            <th className="px-5 py-4">ORC</th>
-                            <th className="px-5 py-4">STATUS</th>
-                            <th className="px-5 py-4">CLIENTE</th>
-                            <th className="px-5 py-4">DESCRIÇÃO</th>
-                            <th className="px-5 py-4">VALOR</th>
-                            <th className="px-5 py-4 text-right">AÇÕES</th>
+                            <th className="px-5 py-3 font-semibold">ORC</th>
+                            <th className="px-5 py-3 font-semibold">STATUS</th>
+                            <th className="px-5 py-3 font-semibold">CLIENTE</th>
+                            <th className="px-5 py-3 font-semibold">DESCRIÇÃO</th>
+                            <th className="px-5 py-3 font-semibold text-right">VALOR</th>
+                            <th className="px-5 py-3 font-semibold text-right">AÇÕES</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {budgets.map(budget => (
                             <tr key={budget.id} onClick={() => onEdit(budget)} className="hover:bg-blue-50/60 dark:hover:bg-slate-800/50 group transition-all cursor-pointer">
-                                <td className="px-5 py-1.5 text-[11px] font-mono font-black text-blue-600 whitespace-nowrap">{budget.id}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-mono font-semibold text-blue-600 whitespace-nowrap">{budget.id}</td>
                                 <td className="px-5 py-1.5 whitespace-nowrap">
-                                    {budget.status === OrderStatus.APPROVED ? (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full uppercase text-[11px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
-                                            <CheckCircle className="w-3.5 h-3.5" /> Aprovado
-                                        </span>
-                                    ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full uppercase text-[11px] font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" /> Pendente
-                                        </span>
-                                    )}
+                                    <span className="inline-flex items-center gap-1.5 text-[11px] uppercase text-slate-500 dark:text-slate-400">
+                                        <span className={`w-1.5 h-1.5 rounded-full ${budget.status === OrderStatus.APPROVED ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+                                        {budget.status === OrderStatus.APPROVED ? 'Aprovado' : 'Pendente'}
+                                    </span>
                                 </td>
-                                <td className="px-5 py-1.5 text-[11px] font-black uppercase text-slate-900 dark:text-slate-100">{budget.customerName}</td>
-                                <td className="px-5 py-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase max-w-[420px] truncate" title={budget.description}>{budget.description}</td>
-                                <td className="px-5 py-1.5 text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-semibold uppercase text-slate-700 dark:text-slate-200 max-w-[340px] truncate" title={budget.customerName}>{budget.customerName}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-normal text-slate-500 dark:text-slate-400 uppercase max-w-[420px] truncate" title={budget.description}>{budget.description}</td>
+                                <td className="px-5 py-1.5 text-[11px] font-semibold tabular-nums text-right text-slate-800 dark:text-white whitespace-nowrap">R$ {budget.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                                 <td className="px-5 py-1.5">
                                     <div className="flex justify-end gap-1">
                                         {renderActions(budget)}
