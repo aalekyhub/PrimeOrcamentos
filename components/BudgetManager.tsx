@@ -1137,20 +1137,20 @@ const PaymentTypeModal: React.FC<{
 
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 border dark:border-slate-800">
-        <div className="p-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
-          <h3 className="font-black text-slate-800 dark:text-white uppercase tracking-tight">Condição de Pagamento</h3>
+      <div className="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 border dark:border-slate-800">
+        <div className="px-8 py-6 border-b dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 shrink-0">
+          <h3 className="text-xl font-black text-slate-800 dark:text-white uppercase tracking-tight">Condição de Pagamento</h3>
           <button onClick={onClose}><X className="w-5 h-5 text-slate-400 hover:text-rose-500" /></button>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-8 space-y-7 overflow-y-auto flex-1">
           <div>
-            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Tipo de Negociação</label>
-            <div className="grid grid-cols-4 gap-2">
-              <button onClick={() => setType('vista')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'vista' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>À Vista</button>
-              <button onClick={() => setType('parcelado')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'parcelado' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Parcelado</button>
-              <button onClick={() => setType('conclusao')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'conclusao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Entrega</button>
-              <button onClick={() => setType('medicao')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'medicao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Medição</button>
+            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-3">Tipo de Negociação</label>
+            <div className="grid grid-cols-4 gap-3">
+              <button onClick={() => setType('vista')} className={`p-4 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'vista' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>À Vista</button>
+              <button onClick={() => setType('parcelado')} className={`p-4 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'parcelado' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Parcelado</button>
+              <button onClick={() => setType('conclusao')} className={`p-4 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'conclusao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Entrega</button>
+              <button onClick={() => setType('medicao')} className={`p-4 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'medicao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Medição</button>
             </div>
           </div>
 
@@ -1212,7 +1212,7 @@ const PaymentTypeModal: React.FC<{
           )}
 
           {type === 'medicao' && (
-            <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-4 bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-100 dark:border-slate-700">
               {([
                 ['entryPercent', 'Entrada (%)', 0, 100],
                 ['intervalDays', 'Medição a cada (dias corridos)', 1, 365],
@@ -1220,13 +1220,13 @@ const PaymentTypeModal: React.FC<{
                 ['paymentDays', 'Pagar em até (dias úteis)', 1, 60]
               ] as const).map(([key, label, min, max]) => (
                 <div key={key}>
-                  <label className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">{label}</label>
+                  <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase block mb-2 sm:min-h-[2.25rem]">{label}</label>
                   <input
                     type="number"
                     min={min}
                     max={max}
                     step={key === 'entryPercent' ? 0.5 : 1}
-                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 text-base font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
                     value={plan[key]}
                     onChange={e => {
                       const raw = toNumber(e.target.value);
@@ -1237,21 +1237,21 @@ const PaymentTypeModal: React.FC<{
                   />
                 </div>
               ))}
-              <p className="col-span-2 text-[11px] text-slate-400">No contrato, esta condição vira a cláusula 4.2 completa, com entrada, saldo e regras de medição.</p>
+              <p className="col-span-2 text-xs text-slate-400">No contrato, esta condição vira a cláusula 4.2 completa, com entrada, saldo e regras de medição.</p>
             </div>
           )}
 
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Prévia do Texto</label>
-            <div className="bg-slate-800 text-slate-200 p-4 rounded-xl text-sm font-medium leading-relaxed border border-slate-700 min-h-[80px] whitespace-pre-line">
+            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-3">Prévia do Texto</label>
+            <div className="bg-slate-800 text-slate-200 p-5 rounded-xl text-base font-medium leading-relaxed border border-slate-700 min-h-[110px] whitespace-pre-line">
               {preview}
             </div>
           </div>
         </div>
 
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800 flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 text-xs font-bold uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancelar</button>
-          <button onClick={() => onConfirm(preview, type === 'medicao' ? plan.entryPercent : percentValue)} className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
+        <div className="px-8 py-5 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800 flex gap-4 shrink-0">
+          <button onClick={onClose} className="flex-1 py-4 text-sm font-bold uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancelar</button>
+          <button onClick={() => onConfirm(preview, type === 'medicao' ? plan.entryPercent : percentValue)} className="flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-black uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
         </div>
       </div>
     </div>
