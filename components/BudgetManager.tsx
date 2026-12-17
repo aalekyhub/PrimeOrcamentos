@@ -32,7 +32,7 @@ import { getTodayIsoDate, addDaysToDate } from '../services/dateService';
 import { generateBudgetReportHtml } from '../services/budgetPdfService';
 import { getContractHtml, getMaintenanceContractHtml } from '../services/contractPdfService';
 import { roundMoney, toNumber } from '../services/formatUtils';
-import { buildPaymentText, refreshPaymentText } from '../services/paymentTerms';
+import { buildPaymentText, refreshPaymentText, buildMeasurementText, parseMeasurementPlan, DEFAULT_MEASUREMENT_PLAN, MeasurementPlan } from '../services/paymentTerms';
 import { financeUtils } from '../services/financeUtils';
 import { buildPriceBook, findPrice, formatPriceDate } from '../services/clientPrices';
 import { formatMoney } from '../services/formatUtils';
@@ -1005,6 +1005,7 @@ const BudgetManager: React.FC<Props> = ({
           }}
           totalValue={totalAmount}
           initialPercent={paymentEntryPercent}
+          currentText={paymentTerms}
         />
       )}
 
@@ -1109,8 +1110,11 @@ const PaymentTypeModal: React.FC<{
   onConfirm: (text: string, percent: number) => void;
   totalValue: number;
   initialPercent?: number;
-}> = ({ onClose, onConfirm, totalValue, initialPercent }) => {
-  const [type, setType] = useState<'vista' | 'parcelado' | 'conclusao'>('parcelado');
+  currentText?: string;
+}> = ({ onClose, onConfirm, totalValue, initialPercent, currentText }) => {
+  const currentPlan = parseMeasurementPlan(currentText);
+  const [type, setType] = useState<'vista' | 'parcelado' | 'conclusao' | 'medicao'>(currentPlan ? 'medicao' : 'parcelado');
+  const [plan, setPlan] = useState<MeasurementPlan>(currentPlan || DEFAULT_MEASUREMENT_PLAN);
   const [entryValue, setEntryValue] = useState(0);
   const [percentValue, setPercentValue] = useState(initialPercent || 30);
   const [installments, setInstallments] = useState(1);
@@ -1125,9 +1129,11 @@ const PaymentTypeModal: React.FC<{
   }, [totalValue, initialPercent]);
 
   useEffect(() => {
-    const text = buildPaymentText(type, totalValue, entryValue, installments);
+    const text = type === 'medicao'
+      ? buildMeasurementText(totalValue, plan)
+      : buildPaymentText(type, totalValue, entryValue, installments);
     setPreview(text);
-  }, [type, entryValue, installments, totalValue]);
+  }, [type, entryValue, installments, totalValue, plan]);
 
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
@@ -1140,10 +1146,11 @@ const PaymentTypeModal: React.FC<{
         <div className="p-6 space-y-6">
           <div>
             <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Tipo de Negociação</label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               <button onClick={() => setType('vista')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'vista' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>À Vista</button>
               <button onClick={() => setType('parcelado')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'parcelado' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Parcelado</button>
               <button onClick={() => setType('conclusao')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'conclusao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Entrega</button>
+              <button onClick={() => setType('medicao')} className={`p-3 rounded-xl border text-xs font-bold uppercase transition-all ${type === 'medicao' ? 'bg-blue-600 border-blue-600 text-white ring-2 ring-blue-200' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>Medição</button>
             </div>
           </div>
 
@@ -1204,6 +1211,36 @@ const PaymentTypeModal: React.FC<{
             </div>
           )}
 
+          {type === 'medicao' && (
+            <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700">
+              {([
+                ['entryPercent', 'Entrada (%)', 0, 100],
+                ['intervalDays', 'Medição a cada (dias corridos)', 1, 365],
+                ['approvalDays', 'Aprovar em até (dias úteis)', 1, 60],
+                ['paymentDays', 'Pagar em até (dias úteis)', 1, 60]
+              ] as const).map(([key, label, min, max]) => (
+                <div key={key}>
+                  <label className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">{label}</label>
+                  <input
+                    type="number"
+                    min={min}
+                    max={max}
+                    step={key === 'entryPercent' ? 0.5 : 1}
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500"
+                    value={plan[key]}
+                    onChange={e => {
+                      const raw = toNumber(e.target.value);
+                      const val = key === 'entryPercent' ? Math.max(min, Math.min(max, raw)) : Math.max(min, Math.min(max, Math.round(raw)));
+                      setPlan({ ...plan, [key]: val });
+                      if (key === 'entryPercent') setPercentValue(val);
+                    }}
+                  />
+                </div>
+              ))}
+              <p className="col-span-2 text-[11px] text-slate-400">No contrato, esta condição vira a cláusula 4.2 completa, com entrada, saldo e regras de medição.</p>
+            </div>
+          )}
+
           <div>
             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Prévia do Texto</label>
             <div className="bg-slate-800 text-slate-200 p-4 rounded-xl text-sm font-medium leading-relaxed border border-slate-700 min-h-[80px] whitespace-pre-line">
@@ -1214,7 +1251,7 @@ const PaymentTypeModal: React.FC<{
 
         <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800 flex gap-3">
           <button onClick={onClose} className="flex-1 py-3 text-xs font-bold uppercase text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">Cancelar</button>
-          <button onClick={() => onConfirm(preview, percentValue)} className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
+          <button onClick={() => onConfirm(preview, type === 'medicao' ? plan.entryPercent : percentValue)} className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-wide shadow-md shadow-blue-950/20 transition-all active:scale-95">Aplicar Texto</button>
         </div>
       </div>
     </div>

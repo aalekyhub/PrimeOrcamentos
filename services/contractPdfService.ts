@@ -1,6 +1,7 @@
 // No longer using html2pdf here
 import { ServiceOrder, CompanyProfile } from '../types';
-import { escapeHtml, toNumber, formatMoney, valorPorExtenso } from './formatUtils';
+import { escapeHtml, toNumber, formatMoney, valorPorExtenso, inteiroPorExtenso, roundMoney } from './formatUtils';
+import { parseMeasurementPlan } from './paymentTerms';
 import { buildCompanyHeaderHtml } from './reportHeader';
 import { buildBudgetHeaderHtml, buildBudgetFooterHtml, getBudgetBodyHtml, formatDate } from './budgetPdfService';
 
@@ -105,6 +106,41 @@ const buildSuspensionClause = (title: string, n: number, lateFeeReference: strin
   `${n}.2. O prazo de execução será revisto proporcionalmente ao período de paralisação e ao tempo necessário à remobilização da equipe, podendo ser acrescidos os custos adicionais comprovadamente decorrentes da inadimplência do CONTRATANTE.`,
   `${n}.3. A suspensão não afasta a incidência dos encargos moratórios previstos ${lateFeeReference}.`
 ]);
+
+/** Número com o extenso entre parênteses: "15 (quinze)". */
+const withWords = (n: number) => `${n} (${inteiroPorExtenso(n)})`;
+
+/** Percentual com o extenso quando inteiro: "10% (dez por cento)". */
+const percentWithWords = (p: number) =>
+  Number.isInteger(p) ? `${p}% (${inteiroPorExtenso(p)} por cento)` : `${String(p).replace('.', ',')}%`;
+
+/**
+ * Cláusula 4.2 (forma de pagamento). Quando a condição de pagamento do orçamento é "entrada + medições",
+ * escreve as alíneas de entrada e saldo e as regras de medição (4.2.1 a 4.2.5); senão, usa o texto digitado.
+ */
+const buildPaymentFormHtml = (order: ServiceOrder, contractValue: number) => {
+  const plan = parseMeasurementPlan(order.paymentTerms);
+  if (!plan) {
+    return `<p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">4.2. O pagamento será realizado da seguinte forma: <b>${escapeHtml(order.paymentTerms || 'Conforme combinado')}</b>.</p>`;
+  }
+
+  const entry = roundMoney((contractValue * plan.entryPercent) / 100);
+  const balance = roundMoney(Math.max(0, contractValue - entry));
+  const balancePercent = Math.round((100 - plan.entryPercent) * 100) / 100;
+  const money = (value: number) => `R$ ${formatMoney(value)} (${valorPorExtenso(value)})`;
+
+  return [
+    `<div style="break-inside: avoid; page-break-inside: avoid;">${clauseParagraph('4.2. O pagamento será realizado da seguinte forma:')}${letteredList([
+      `a) <b style="color:#0f172a;">Entrada de ${money(entry)}</b>, correspondente a ${percentWithWords(plan.entryPercent)} do valor global, a ser paga na assinatura deste contrato, como condição para o início dos serviços;`,
+      `b) <b style="color:#0f172a;">Saldo de ${money(balance)}</b>, correspondente a ${percentWithWords(balancePercent)} do valor global, a ser pago por meio de medições dos serviços executados, acompanhadas das notas fiscais dos materiais adquiridos e aplicados na obra.`
+    ])}</div>`,
+    clauseParagraph(`4.2.1. As medições serão realizadas a cada ${withWords(plan.intervalDays)} dias corridos, contados do início efetivo dos serviços, ou em outra periodicidade acordada por escrito entre as partes.`),
+    clauseParagraph('4.2.2. Em cada medição, a CONTRATADA apresentará ao CONTRATANTE boletim de medição com a descrição e o percentual dos serviços executados no período, acompanhado das notas fiscais dos materiais correspondentes.'),
+    clauseParagraph(`4.2.3. O CONTRATANTE terá até ${withWords(plan.approvalDays)} dias úteis, contados do recebimento do boletim, para conferir e aprovar a medição ou apontar, por escrito, divergências justificadas. Na ausência de manifestação nesse prazo, a medição será considerada aprovada.`),
+    clauseParagraph(`4.2.4. O pagamento de cada medição aprovada será efetuado em até ${withWords(plan.paymentDays)} dias úteis após a aprovação.`),
+    clauseParagraph('4.2.5. A soma das medições não poderá ultrapassar o saldo previsto na alínea "b", e a última medição será feita na conclusão e entrega da obra.')
+  ].join('');
+};
 
 /** Garantia dos serviços (obra: com a garantia legal de solidez e segurança; manutenção: peças seguem a garantia do fabricante). */
 const buildWarrantyClause = (title: string, n: number, kind: 'work' | 'maintenance') => buildClauseHtml(title, kind === 'work' ? [
@@ -271,7 +307,7 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
               <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 4ª – DO PREÇO E FORMA DE PAGAMENTO</h4>
               <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">4.1. Pelos serviços objeto deste contrato, o CONTRATANTE pagará à CONTRATADA o valor global de <b style="color:#0f172a;">R$ ${formatMoney(contractValue)} (${valorPorExtenso(contractValue)})</b>.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">4.2. O pagamento será realizado da seguinte forma: <b>${escapeHtml(order.paymentTerms || 'Conforme combinado')}</b>.</p>
+            ${buildPaymentFormHtml(order, contractValue)}
             <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">4.3. Os pagamentos deverão ser feitos via Pix chave <b>CNPJ (${escapeHtml(company.cnpj || '57.886.036/0001-31')})</b>.</p>
             <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">4.4. O valor contratado corresponde a preço fechado por obra certa, não estando vinculado a horas trabalhadas ou número de funcionários.</p>
         </div>

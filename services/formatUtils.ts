@@ -78,7 +78,7 @@ const tresDigitosPorExtenso = (n: number): string => {
 // milhares/milhões/bilhões, com "e"/vírgula entre grupos seguindo a
 // convenção usual do português (ex: "mil e seiscentos", "doze mil,
 // trezentos e quarenta e cinco").
-const inteiroPorExtenso = (n: number): string => {
+export const inteiroPorExtenso = (n: number): string => {
     if (n === 0) return 'zero';
 
     const escalas: { valor: number; texto: (qtd: number) => string }[] = [
