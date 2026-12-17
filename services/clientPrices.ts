@@ -4,7 +4,7 @@ import { ServiceOrder, OrderStatus } from '../types';
  * Histórico de preços por cliente.
  *
  * Não há tabela própria: o histórico é montado a partir dos orçamentos já salvos do cliente
- * (só os aprovados em diante), então nunca fica diferente do que está nos orçamentos.
+ * (aprovados em diante e os pendentes), então nunca fica diferente do que está nos orçamentos.
  */
 
 export interface PriceEntry {
@@ -32,8 +32,9 @@ export interface PriceMatch {
     exact: boolean;
 }
 
-// Só o que o cliente de fato fechou entra no histórico.
+// Rascunho e cancelado ficam de fora; os pendentes contam, pois já foram enviados ao cliente.
 const COUNTED_STATUSES: string[] = [
+    OrderStatus.PENDING,
     OrderStatus.APPROVED,
     OrderStatus.IN_PROGRESS,
     OrderStatus.COMPLETED,

@@ -221,7 +221,7 @@ const BudgetManager: React.FC<Props> = ({
     notify('Dados do planejamento importados com sucesso!');
   }, [prefilledData, onPrefilledDataConsumed, notify, resetForm]);
 
-  // Valores já cobrados deste cliente em orçamentos aprovados (o orçamento aberto não conta).
+  // Valores já cobrados deste cliente em orçamentos pendentes e aprovados (o orçamento aberto não conta).
   const priceBook = useMemo(
     () => (selectedCustomerId ? buildPriceBook(orders, selectedCustomerId, editingBudgetId ? [editingBudgetId] : []) : null),
     [orders, selectedCustomerId, editingBudgetId]

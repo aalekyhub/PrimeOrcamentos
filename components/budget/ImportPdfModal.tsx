@@ -215,7 +215,7 @@ const ImportPdfModal: React.FC<ImportPdfModalProps> = ({ onClose, onImport, pric
                                         ? 'Cliente não escolhido: os preços entram zerados. Escolha o cliente no orçamento antes de importar para trazer os valores já cobrados dele.'
                                         : hasHistory
                                             ? `${withPrice} de ${selected.length} itens com valor do histórico${customerName ? ` de ${customerName}` : ''}. Itens com borda amarela estão sem valor: preencha aqui ou na lista do orçamento.`
-                                            : 'Este cliente ainda não tem orçamento aprovado com valores: os preços entram zerados. Preencha aqui ou na lista do orçamento.'}
+                                            : 'Este cliente ainda não tem orçamento pendente ou aprovado com valores: os preços entram zerados. Preencha aqui ou na lista do orçamento.'}
                                 </p>
                             </div>
                         </>

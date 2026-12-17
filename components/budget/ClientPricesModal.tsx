@@ -29,7 +29,7 @@ const ClientPricesModal: React.FC<ClientPricesModalProps> = ({ customerName, pri
                     <div className="min-w-0">
                         <h3 className="font-black text-slate-800 dark:text-white uppercase tracking-tight">Preços já cobrados</h3>
                         <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest truncate">
-                            {customerName} · só orçamentos aprovados
+                            {customerName} · orçamentos pendentes e aprovados
                         </p>
                     </div>
                     <button type="button" onClick={onClose} title="Fechar"><X className="w-5 h-5 text-slate-400 hover:text-rose-500" /></button>
@@ -51,7 +51,7 @@ const ClientPricesModal: React.FC<ClientPricesModalProps> = ({ customerName, pri
 
                 <div className="flex-1 overflow-y-auto p-6">
                     {priceBook.size === 0 ? (
-                        <p className="text-center text-sm text-slate-400 py-10">Este cliente ainda não tem orçamento aprovado com valores.</p>
+                        <p className="text-center text-sm text-slate-400 py-10">Este cliente ainda não tem orçamento pendente ou aprovado com valores.</p>
                     ) : list.length === 0 ? (
                         <p className="text-center text-sm text-slate-400 py-10">Nenhum serviço encontrado.</p>
                     ) : (
