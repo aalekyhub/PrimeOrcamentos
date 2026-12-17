@@ -12,7 +12,8 @@ import {
   ChevronDown,
   GripVertical,
   ScrollText,
-  FileUp
+  FileUp,
+  Tag
 } from 'lucide-react';
 import { ServiceOrder, OrderStatus, Customer, ServiceItem, CatalogService, CompanyProfile, DescriptionBlock, UserAccount } from '../types';
 import { useNotify } from './ToastProvider';
@@ -26,12 +27,15 @@ import BudgetSummarySidebar from './budget/BudgetSummarySidebar';
 import ReportPreview from './ReportPreview';
 import BillingModal from './budget/BillingModal';
 import ImportPdfModal, { PdfImportResult } from './budget/ImportPdfModal';
+import ClientPricesModal from './budget/ClientPricesModal';
 import { getTodayIsoDate, addDaysToDate } from '../services/dateService';
 import { generateBudgetReportHtml } from '../services/budgetPdfService';
 import { getContractHtml, getMaintenanceContractHtml } from '../services/contractPdfService';
 import { roundMoney, toNumber } from '../services/formatUtils';
 import { buildPaymentText, refreshPaymentText } from '../services/paymentTerms';
 import { financeUtils } from '../services/financeUtils';
+import { buildPriceBook, findPrice, formatPriceDate } from '../services/clientPrices';
+import { formatMoney } from '../services/formatUtils';
 // DocumentPreview and BudgetDocument are replaced by the unified system
 
 interface Props {
@@ -103,6 +107,7 @@ const BudgetManager: React.FC<Props> = ({
   const [discountType, setDiscountType] = useState<'PERCENT' | 'VALUE'>('PERCENT');
   const [showImportModal, setShowImportModal] = useState(false);
   const [showPdfImport, setShowPdfImport] = useState(false);
+  const [showClientPrices, setShowClientPrices] = useState(false);
   const [importSearch, setImportSearch] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedCatalogId, setSelectedCatalogId] = useState('');
@@ -216,6 +221,12 @@ const BudgetManager: React.FC<Props> = ({
     notify('Dados do planejamento importados com sucesso!');
   }, [prefilledData, onPrefilledDataConsumed, notify, resetForm]);
 
+  // Valores já cobrados deste cliente em orçamentos aprovados (o orçamento aberto não conta).
+  const priceBook = useMemo(
+    () => (selectedCustomerId ? buildPriceBook(orders, selectedCustomerId, editingBudgetId ? [editingBudgetId] : []) : null),
+    [orders, selectedCustomerId, editingBudgetId]
+  );
+
   const subtotal = useMemo(() => {
     const res = items.reduce((acc, i) => acc + safeNumber(i.unitPrice) * safeNumber(i.quantity), 0);
     return roundMoney(res);
@@ -294,7 +305,7 @@ const BudgetManager: React.FC<Props> = ({
         id: `ITEM-${stamp}-${index}`,
         description: item.description,
         quantity: item.quantity,
-        unitPrice: 0,
+        unitPrice: item.unitPrice || 0,
         unit: item.unit,
         type: 'Serviço'
       }))
@@ -311,7 +322,8 @@ const BudgetManager: React.FC<Props> = ({
     if (result.title) setProposalTitle(prev => (prev.trim() ? prev : result.title));
 
     setShowPdfImport(false);
-    notify(`${result.items.length} ${result.items.length === 1 ? 'item importado' : 'itens importados'}. Agora preencha os preços.`);
+    const priced = result.items.filter(item => item.unitPrice > 0).length;
+    notify(`${result.items.length} ${result.items.length === 1 ? 'item importado' : 'itens importados'}. ${priced > 0 ? `${priced} com valor do histórico do cliente; confira e preencha os demais.` : 'Agora preencha os preços.'}`);
   }, [notify]);
 
   const handleAddItem = useCallback(() => {
@@ -669,6 +681,11 @@ const BudgetManager: React.FC<Props> = ({
                     ID: {editingBudgetId}
                   </div>
                 )}
+                {selectedCustomerId && (
+                  <button onClick={() => setShowClientPrices(true)} className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all" title="Valores já cobrados deste cliente">
+                    <Tag className="w-4 h-4" /> Preços do cliente
+                  </button>
+                )}
                 {(!editingBudgetId || isAdmin) && (
                   <button onClick={() => setShowPdfImport(true)} className="bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-xl text-[12px] font-black uppercase flex items-center gap-2 transition-all">
                     <FileUp className="w-4 h-4" /> Importar PDF
@@ -851,6 +868,21 @@ const BudgetManager: React.FC<Props> = ({
 
                           <div className="text-center">
                             <input type="number" min={0} step="0.01" className="w-full bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 rounded h-[32px] text-[12px] font-bold text-center outline-none text-slate-900 dark:text-slate-100" value={item.unitPrice} onChange={e => updateItem(item.id, 'unitPrice', Math.max(0, toNumber(e.target.value)))} />
+                            {(() => {
+                              const known = findPrice(priceBook, item.description);
+                              if (!known || (known.exact && roundMoney(item.unitPrice) === known.item.last.price)) return null;
+                              return (
+                                <button
+                                  type="button"
+                                  disabled={editingBudgetId !== null && !isAdmin}
+                                  onClick={() => updateItem(item.id, 'unitPrice', known.item.last.price)}
+                                  className="mt-0.5 block w-full text-[10px] leading-tight font-medium text-amber-600 hover:underline"
+                                  title={`${known.exact ? 'Último valor' : `Item parecido (${known.item.description})`} neste cliente: R$ ${formatMoney(known.item.last.price)} em ${formatPriceDate(known.item.last.date)} (${known.item.last.orderId}). Clique para usar.`}
+                                >
+                                  {known.exact ? 'último' : 'parecido'}: {formatMoney(known.item.last.price)}
+                                </button>
+                              );
+                            })()}
                           </div>
 
                           <div className="text-right">
@@ -938,7 +970,27 @@ const BudgetManager: React.FC<Props> = ({
       )}
 
       {showPdfImport && (
-        <ImportPdfModal onClose={() => setShowPdfImport(false)} onImport={handlePdfImport} />
+        <ImportPdfModal onClose={() => setShowPdfImport(false)} onImport={handlePdfImport} priceBook={priceBook} customerName={customers.find(c => c.id === selectedCustomerId)?.name} />
+      )}
+
+      {showClientPrices && priceBook && (
+        <ClientPricesModal
+          customerName={customers.find(c => c.id === selectedCustomerId)?.name || ''}
+          priceBook={priceBook}
+          canAdd={editingBudgetId === null || isAdmin}
+          onClose={() => setShowClientPrices(false)}
+          onAdd={entry => {
+            setItems(prev => [...prev, {
+              id: db.generateId('ITEM'),
+              description: entry.description,
+              quantity: 1,
+              unitPrice: entry.last.price,
+              unit: entry.unit || 'un',
+              type: 'Serviço'
+            }]);
+            notify('Item adicionado com o último valor deste cliente.');
+          }}
+        />
       )}
 
       {showPaymentModal && (
