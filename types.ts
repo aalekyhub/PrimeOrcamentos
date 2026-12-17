@@ -31,6 +31,8 @@ export interface CompanyProfile {
   tagline: string;
   cnpj: string;
   municipalRegistration?: string; // Inscrição Municipal
+  technicalResponsibleName?: string; // Responsável técnico (ART/RRT nos contratos)
+  technicalResponsibleRegistry?: string; // Registro no CREA/CAU
   email: string;
   phone: string;
   address: string;

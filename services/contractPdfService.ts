@@ -127,9 +127,20 @@ const buildInsuranceClause = (title: string, n: number, liabilityReference: stri
   `${n}.2. Não havendo essa exigência, a CONTRATADA responde pelos danos comprovadamente causados por sua culpa, nos termos ${liabilityReference}.`
 ]);
 
-/** ART/RRT; os dados do responsável técnico são preenchidos à mão no contrato impresso. */
-const buildTechnicalResponsibilityClause = (title: string, n: number) => buildClauseHtml(title, [
-  `${n}.1. Sempre que a legislação exigir, a CONTRATADA providenciará a Anotação de Responsabilidade Técnica (ART) ou o Registro de Responsabilidade Técnica (RRT), em nome de profissional habilitado, identificado a seguir:<span style="display:block; text-align:left; margin-top:3mm; white-space:nowrap;">Nome: <span style="display:inline-block; width:70mm; border-bottom:1px solid #64748b;">&nbsp;</span> &nbsp; CREA/CAU nº: <span style="display:inline-block; width:35mm; border-bottom:1px solid #64748b;">&nbsp;</span></span>`,
+/** Responsável técnico: sai preenchido quando cadastrado na tela Empresa; senão, linhas para preencher à mão. */
+const technicalResponsibleHtml = (company: CompanyProfile) => {
+  const name = (company.technicalResponsibleName || '').trim();
+  const registry = (company.technicalResponsibleRegistry || '').trim();
+  const blank = (width: number) => `<span style="display:inline-block; width:${width}mm; border-bottom:1px solid #64748b;">&nbsp;</span>`;
+  const value = (text: string, width: number) => text
+    ? `<b style="color:#0f172a;">${escapeHtml(text)}</b>`
+    : blank(width);
+  return `<span style="display:block; text-align:left; margin-top:3mm;">Nome: ${value(name, 70)} &nbsp; CREA/CAU nº: ${value(registry, 35)}</span>`;
+};
+
+/** ART/RRT; sem responsável cadastrado, os dados são preenchidos à mão no contrato impresso. */
+const buildTechnicalResponsibilityClause = (title: string, n: number, company: CompanyProfile) => buildClauseHtml(title, [
+  `${n}.1. Sempre que a legislação exigir, a CONTRATADA providenciará a Anotação de Responsabilidade Técnica (ART) ou o Registro de Responsabilidade Técnica (RRT), em nome de profissional habilitado, identificado a seguir:${technicalResponsibleHtml(company)}`,
   `${n}.2. O custo da ART ou RRT está incluído no preço contratado, salvo alteração de escopo que exija nova anotação.`,
   `${n}.3. O CONTRATANTE fornecerá as informações e os documentos necessários à emissão da ART ou RRT.`
 ]);
@@ -306,7 +317,7 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
         </div>
 
         <!-- CLÁUSULA 9 -->
-        ${buildTechnicalResponsibilityClause('CLÁUSULA 9ª – DA RESPONSABILIDADE TÉCNICA', 9)}
+        ${buildTechnicalResponsibilityClause('CLÁUSULA 9ª – DA RESPONSABILIDADE TÉCNICA', 9, company)}
 
         <!-- CLÁUSULA 10 -->
         <div style="margin-bottom: 3.5mm;">
@@ -617,7 +628,7 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
         ${buildInsuranceClause('CLÁUSULA DÉCIMA SEXTA – DO SEGURO', 16, 'da Cláusula Quarta, item 4.1.11')}
 
         <!-- CLÁUSULA DÉCIMA SÉTIMA -->
-        ${buildTechnicalResponsibilityClause('CLÁUSULA DÉCIMA SÉTIMA – DA RESPONSABILIDADE TÉCNICA', 17)}
+        ${buildTechnicalResponsibilityClause('CLÁUSULA DÉCIMA SÉTIMA – DA RESPONSABILIDADE TÉCNICA', 17, company)}
 
         <!-- CLÁUSULA DÉCIMA OITAVA -->
         <div style="margin-bottom: 3.5mm;">
