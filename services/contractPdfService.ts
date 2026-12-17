@@ -135,14 +135,14 @@ const technicalResponsibleHtml = (company: CompanyProfile) => {
   const value = (text: string, width: number) => text
     ? `<b style="color:#0f172a;">${escapeHtml(text)}</b>`
     : blank(width);
-  return `<span style="display:block; text-align:left; margin-top:3mm;">Nome: ${value(name, 70)} &nbsp; CREA/CAU nº: ${value(registry, 35)}</span>`;
+  return `<span style="display:block; text-align:left; margin-top:3mm;">Nome: ${value(name, 70)} &nbsp; Registro profissional (CREA/CAU/CFT) nº: ${value(registry, 35)}</span>`;
 };
 
-/** ART/RRT; sem responsável cadastrado, os dados são preenchidos à mão no contrato impresso. */
+/** ART/RRT/TRT; sem responsável cadastrado, os dados são preenchidos à mão no contrato impresso. */
 const buildTechnicalResponsibilityClause = (title: string, n: number, company: CompanyProfile) => buildClauseHtml(title, [
-  `${n}.1. Sempre que a legislação exigir, a CONTRATADA providenciará a Anotação de Responsabilidade Técnica (ART) ou o Registro de Responsabilidade Técnica (RRT), em nome de profissional habilitado, identificado a seguir:${technicalResponsibleHtml(company)}`,
-  `${n}.2. O custo da ART ou RRT está incluído no preço contratado, salvo alteração de escopo que exija nova anotação.`,
-  `${n}.3. O CONTRATANTE fornecerá as informações e os documentos necessários à emissão da ART ou RRT.`
+  `${n}.1. Sempre que a legislação exigir, a CONTRATADA providenciará a Anotação de Responsabilidade Técnica (ART), o Registro de Responsabilidade Técnica (RRT) ou o Termo de Responsabilidade Técnica (TRT), conforme o conselho profissional competente, em nome de profissional habilitado, identificado a seguir:${technicalResponsibleHtml(company)}`,
+  `${n}.2. O custo da ART, RRT ou TRT está incluído no preço contratado, salvo alteração de escopo que exija nova anotação.`,
+  `${n}.3. O CONTRATANTE fornecerá as informações e os documentos necessários à emissão da ART, RRT ou TRT.`
 ]);
 
 /** Assinaturas das partes, com os dados dos representantes e duas testemunhas (preenchidos à mão). */

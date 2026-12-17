@@ -289,11 +289,11 @@ const CompanySettings: React.FC<Props> = ({ company, setCompany, currentUser }) 
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.municipalRegistration || ''} onChange={e => setCompany({ ...company, municipalRegistration: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Responsável Técnico (ART/RRT)</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Responsável Técnico (ART/RRT/TRT)</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.technicalResponsibleName || ''} onChange={e => setCompany({ ...company, technicalResponsibleName: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Registro CREA/CAU</label>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-tighter">Registro profissional (CREA/CAU/CFT)</label>
                 <input type="text" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none dark:text-slate-100 disabled:opacity-70" value={company.technicalResponsibleRegistry || ''} onChange={e => setCompany({ ...company, technicalResponsibleRegistry: e.target.value })} disabled={!isAdmin} />
               </div>
               <div>
