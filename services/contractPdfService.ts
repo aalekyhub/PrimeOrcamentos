@@ -70,6 +70,75 @@ const buildServiceListHtml = (order: ServiceOrder) => {
 const clauseParagraph = (text: string) =>
   `<p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">${text}</p>`;
 
+const CLAUSE_TITLE_STYLE = 'font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;';
+
+/** Cláusula comum: o título fica junto do primeiro item; os demais seguem em sequência. */
+const buildClauseHtml = (title: string, items: string[]) => `
+        <div style="margin-bottom: 3.5mm;">
+            <div style="break-inside: avoid; page-break-inside: avoid;">
+              <h4 style="${CLAUSE_TITLE_STYLE}">${title}</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">${items[0]}</p>
+            </div>
+            ${items.slice(1).map(text => clauseParagraph(text)).join('')}
+        </div>`;
+
+/** Condições preexistentes e interferências não identificadas (obra e manutenção mudam só o objeto examinado). */
+const buildHiddenConditionsClause = (title: string, n: number, kind: 'work' | 'maintenance') => {
+  const subject = kind === 'work'
+    ? 'vícios construtivos preexistentes, patologias ocultas, deficiências estruturais ou irregularidades nas instalações existentes'
+    : 'defeitos, desgastes, vícios de instalação ou irregularidades preexistentes nos equipamentos e nas instalações abrangidos por este contrato';
+  const report = kind === 'work'
+    ? 'relatório técnico, registro fotográfico e, quando necessário, orçamento complementar e revisão do prazo de execução'
+    : 'relatório técnico, registro fotográfico e orçamento específico dos reparos necessários';
+
+  return buildClauseHtml(title, [
+    `${n}.1. A CONTRATADA não será responsável pelos custos de correção de ${subject} que não tenham sido identificados, ou que não fossem razoavelmente identificáveis, durante a vistoria técnica e a elaboração da proposta comercial.`,
+    `${n}.2. Constatada condição dessa natureza durante a execução dos serviços, a CONTRATADA comunicará formalmente o CONTRATANTE, apresentando ${report}.`,
+    `${n}.3. A execução dos serviços decorrentes dependerá de autorização formal do CONTRATANTE, ressalvadas as medidas emergenciais necessárias à segurança das pessoas e do patrimônio.`,
+    `${n}.4. Esta cláusula não exclui a responsabilidade da CONTRATADA por falhas próprias de execução, negligência técnica ou descumprimento de suas obrigações legais.`
+  ]);
+};
+
+/** Suspensão dos serviços por inadimplência; `lateFeeReference` indica onde estão os encargos de mora. */
+const buildSuspensionClause = (title: string, n: number, lateFeeReference: string) => buildClauseHtml(title, [
+  `${n}.1. O atraso superior a 10 (dez) dias corridos no pagamento de obrigação financeira vencida, líquida e incontroversa facultará à CONTRATADA, mediante notificação formal e concessão de prazo de 5 (cinco) dias úteis para regularização, suspender a execução dos serviços, preservadas as condições de segurança do local.`,
+  `${n}.2. O prazo de execução será revisto proporcionalmente ao período de paralisação e ao tempo necessário à remobilização da equipe, podendo ser acrescidos os custos adicionais comprovadamente decorrentes da inadimplência do CONTRATANTE.`,
+  `${n}.3. A suspensão não afasta a incidência dos encargos moratórios previstos ${lateFeeReference}.`
+]);
+
+/** Assinaturas das partes, com os dados dos representantes e duas testemunhas (preenchidos à mão). */
+const buildSignaturesHtml = (customer: any, company: CompanyProfile) => {
+  const field = (label: string) =>
+    `<p style="font-size:11px; color:#64748b; margin:3mm 0 0 0; display:flex; gap:2mm; align-items:flex-end;"><span>${label}</span><span style="flex:1; border-bottom:1px solid #cbd5e1;">&nbsp;</span></p>`;
+  const party = (role: string, name: string) => `
+                <div>
+                    <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
+                        <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">${role}</p>
+                        <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(name)}</p>
+                    </div>
+                    ${field('Representante legal:')}${field('CPF:')}${field('Cargo:')}
+                </div>`;
+  const witness = (number: number) => `
+                <div>
+                    <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
+                        <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0;">TESTEMUNHA ${number}</p>
+                    </div>
+                    ${field('Nome:')}${field('CPF:')}
+                </div>`;
+
+  return `
+        <div style="margin: 22mm 0 14mm 0; page-break-inside: avoid; break-inside: avoid;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm;">
+                ${party('CONTRATADA', company.name)}
+                ${party('CONTRATANTE', customer.name)}
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm; margin-top: 16mm;">
+                ${witness(1)}
+                ${witness(2)}
+            </div>
+        </div>`;
+};
+
 /**
  * Cláusula 2ª dos dois contratos. `followingItems` são os itens que continuam a
  * numeração (2.3, 2.4...) depois da proposta e do escopo.
@@ -195,7 +264,7 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
               <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 7ª – DAS RESPONSABILIDADES PREVIDENCIÁRIAS E FISCAIS</h4>
               <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">7.1. O presente contrato caracteriza empreitada total, nos termos da legislação previdenciária vigente, especialmente Lei nº 8.212/91 e IN RFB 2110/2022.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">7.2. Não se aplica retenção de 11% de INSS, por não se tratar de cessão de mão de obra.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">7.2. Serão observadas as retenções tributárias e previdenciárias legalmente exigíveis, de acordo com a natureza dos serviços contratados e o enquadramento das partes.</p>
             <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">7.3. A CONTRATADA é responsável pelo recolhimento de tributos incidentes sobre suas atividades.</p>
         </div>
 
@@ -226,27 +295,49 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
         </div>
 
         <!-- CLÁUSULA 11 -->
-        <div style="margin-bottom: 3.5mm;">
-            <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 11ª – DA MULTA E INADIMPLEMENTO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">11.1. O atraso no pagamento implicará multa de 2% sobre o valor devido, juros de 1% ao mês e correção monetária pelo índice oficial vigente.</p>
-            </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">11.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
-        </div>
+        ${buildHiddenConditionsClause('CLÁUSULA 11ª – DAS CONDIÇÕES PREEXISTENTES E INTERFERÊNCIAS NÃO IDENTIFICADAS', 11, 'work')}
 
         <!-- CLÁUSULA 12 -->
-        <div style="margin-bottom: 3.5mm;">
-            <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 12ª – DA RESCISÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">12.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
-            </div>
-        </div>
+        ${buildClauseHtml('CLÁUSULA 12ª – DA APROVAÇÃO DE MATERIAIS E ACABAMENTOS', [
+          '12.1. Os materiais, revestimentos, cores e acabamentos serão aprovados pelo CONTRATANTE antes da aquisição ou da aplicação, por meio de amostra, catálogo, fotografia ou documento equivalente do qual constem a referência, o código ou a especificação escolhida.',
+          '12.2. A aprovação será registrada por escrito, inclusive por meio eletrônico, e vinculará as partes quanto ao material ou ao acabamento aprovado.',
+          '12.3. A substituição posterior de material ou acabamento já aprovado, que não decorra de defeito ou de desconformidade com o que foi aprovado, será tratada como serviço adicional, mediante orçamento complementar e eventual ajuste de prazo, nos termos da Cláusula 10ª.'
+        ])}
 
         <!-- CLÁUSULA 13 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 13ª – DO FORO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">13.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 13ª – DA MULTA E INADIMPLEMENTO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">13.1. O atraso no pagamento implicará multa de 2% sobre o valor devido, juros de 1% ao mês e correção monetária pelo índice oficial vigente.</p>
+            </div>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">13.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
+        </div>
+
+        <!-- CLÁUSULA 14 -->
+        ${buildSuspensionClause('CLÁUSULA 14ª – DA SUSPENSÃO DOS SERVIÇOS POR INADIMPLÊNCIA', 14, 'na Cláusula 13ª')}
+
+        <!-- CLÁUSULA 15 -->
+        ${buildClauseHtml('CLÁUSULA 15ª – DO RECEBIMENTO DA OBRA', [
+          '15.1. Concluídos os serviços, a CONTRATADA comunicará o fato ao CONTRATANTE, que realizará, em conjunto com ela, vistoria para o recebimento provisório da obra, com o registro das eventuais pendências em relação escrita.',
+          '15.2. A vistoria será realizada em até 10 (dez) dias úteis da comunicação de conclusão. Não realizada a vistoria nesse prazo por razão não imputável à CONTRATADA, a obra será considerada recebida provisoriamente.',
+          '15.3. As pendências apontadas serão corrigidas pela CONTRATADA em prazo compatível com a sua natureza, ajustado entre as partes na própria relação de pendências.',
+          '15.4. Corrigidas as pendências, será firmado o termo de recebimento definitivo da obra.',
+          '15.5. O recebimento da obra não afasta a responsabilidade da CONTRATADA por vícios ocultos, nos termos da legislação aplicável.'
+        ])}
+
+        <!-- CLÁUSULA 16 -->
+        <div style="margin-bottom: 3.5mm;">
+            <div style="break-inside: avoid; page-break-inside: avoid;">
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 16ª – DA RESCISÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">16.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
+            </div>
+        </div>
+
+        <!-- CLÁUSULA 17 -->
+        <div style="margin-bottom: 3.5mm;">
+            <div style="break-inside: avoid; page-break-inside: avoid;">
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 17ª – DO FORO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">17.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
             </div>
         </div>
 
@@ -255,18 +346,7 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
             <p style="margin-top: 5mm;">${escapeHtml(customer.city || 'Brasília')}/${escapeHtml(customer.state || 'DF')}, ${new Date().getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())} de ${new Date().getFullYear()}.</p>
         </div>
 
-        <div style="margin: 30mm 0 20mm 0; page-break-inside: avoid;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm;">
-                <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                    <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">CONTRATADA</p>
-                    <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(company.name)}</p>
-                </div>
-                <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                    <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">CONTRATANTE</p>
-                    <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(customer.name)}</p>
-                </div>
-            </div>
-        </div>
+        ${buildSignaturesHtml(customer, company)}
 
         ${buildProposalAnnexHtml(order, customer, company)}
       </div>
@@ -492,10 +572,16 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
         </div>
 
         <!-- CLÁUSULA DÉCIMA TERCEIRA -->
+        ${buildHiddenConditionsClause('CLÁUSULA DÉCIMA TERCEIRA – DAS CONDIÇÕES PREEXISTENTES E INTERFERÊNCIAS NÃO IDENTIFICADAS', 13, 'maintenance')}
+
+        <!-- CLÁUSULA DÉCIMA QUARTA -->
+        ${buildSuspensionClause('CLÁUSULA DÉCIMA QUARTA – DA SUSPENSÃO DOS SERVIÇOS POR INADIMPLÊNCIA', 14, 'na legislação aplicável')}
+
+        <!-- CLÁUSULA DÉCIMA QUINTA -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA TERCEIRA – DA RESCISÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">13.1. Sem prejuízo das demais hipóteses previstas em lei, constituem motivos para rescisão do presente contrato:</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA QUINTA – DA RESCISÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">15.1. Sem prejuízo das demais hipóteses previstas em lei, constituem motivos para rescisão do presente contrato:</p>
             </div>
             ${letteredList([
               'a) o descumprimento ou cumprimento irregular das cláusulas contratuais;',
@@ -505,21 +591,21 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
               'e) alteração societária ou modificação da finalidade ou estrutura da CONTRATADA que prejudique ou impossibilite a execução do objeto contratual;',
               'f) razões de interesse das partes devidamente formalizadas.'
             ])}
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">13.2. A rescisão poderá ocorrer:</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">15.2. A rescisão poderá ocorrer:</p>
             ${letteredList([
               'a) mediante ato unilateral e escrito do CONTRATANTE, quando houver descumprimento contratual grave imputável à CONTRATADA, observadas as garantias previstas neste instrumento e na legislação aplicável;',
               'b) por acordo entre as partes; ou',
               'c) por iniciativa de qualquer das partes, sem necessidade de apresentação de justa causa, mediante comunicação prévia por escrito com antecedência mínima de 30 (trinta) dias, sem prejuízo do pagamento dos serviços efetivamente prestados até a data do encerramento.'
             ])}
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">13.3. Na hipótese de rescisão decorrente de culpa comprovada da CONTRATADA, esta responderá pelos prejuízos diretamente decorrentes de sua conduta, desde que devidamente demonstrados.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">13.4. O CONTRATANTE poderá reter valores estritamente necessários à quitação de obrigações comprovadamente de responsabilidade da CONTRATADA, desde que exista fundamento contratual ou legal para a retenção.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">15.3. Na hipótese de rescisão decorrente de culpa comprovada da CONTRATADA, esta responderá pelos prejuízos diretamente decorrentes de sua conduta, desde que devidamente demonstrados.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">15.4. O CONTRATANTE poderá reter valores estritamente necessários à quitação de obrigações comprovadamente de responsabilidade da CONTRATADA, desde que exista fundamento contratual ou legal para a retenção.</p>
         </div>
 
-        <!-- CLÁUSULA DÉCIMA QUARTA -->
+        <!-- CLÁUSULA DÉCIMA SEXTA -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA QUARTA – DO FORO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">14.1. Para dirimir quaisquer dúvidas ou controvérsias decorrentes deste contrato, fica eleito o foro de Brasília – Distrito Federal, ressalvadas as hipóteses de competência legal obrigatória.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA SEXTA – DO FORO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">16.1. Para dirimir quaisquer dúvidas ou controvérsias decorrentes deste contrato, fica eleito o foro de Brasília – Distrito Federal, ressalvadas as hipóteses de competência legal obrigatória.</p>
             </div>
         </div>
 
@@ -528,18 +614,7 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
             <p style="margin-top: 5mm;">Brasília – DF, ${new Date().getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())} de ${new Date().getFullYear()}.</p>
         </div>
 
-        <div style="margin: 30mm 0 20mm 0; page-break-inside: avoid;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm;">
-                <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                    <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">CONTRATADA</p>
-                    <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(company.name)}</p>
-                </div>
-                <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                    <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">CONTRATANTE</p>
-                    <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(customer.name)}</p>
-                </div>
-            </div>
-        </div>
+        ${buildSignaturesHtml(customer, company)}
 
         ${buildProposalAnnexHtml(order, customer, company)}
       </div>
