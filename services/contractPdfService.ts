@@ -106,6 +106,34 @@ const buildSuspensionClause = (title: string, n: number, lateFeeReference: strin
   `${n}.3. A suspensão não afasta a incidência dos encargos moratórios previstos ${lateFeeReference}.`
 ]);
 
+/** Garantia dos serviços (obra: com a garantia legal de solidez e segurança; manutenção: peças seguem a garantia do fabricante). */
+const buildWarrantyClause = (title: string, n: number, kind: 'work' | 'maintenance') => buildClauseHtml(title, kind === 'work' ? [
+  `${n}.1. A CONTRATADA garante os serviços e acabamentos executados pelo prazo de 90 (noventa) dias, contados do recebimento definitivo da obra, contra defeitos de execução.`,
+  `${n}.2. Sem prejuízo do prazo anterior, a CONTRATADA responde pela solidez e pela segurança da obra pelo prazo de 5 (cinco) anos, nos termos do art. 618 do Código Civil.`,
+  `${n}.3. Não estão cobertos pela garantia: danos decorrentes de mau uso, falta de manutenção adequada, intervenção de terceiros, desgaste natural, caso fortuito ou força maior, e materiais ou equipamentos fornecidos pelo CONTRATANTE.`,
+  `${n}.4. A garantia depende da regularidade dos pagamentos devidos pelo CONTRATANTE.`,
+  `${n}.5. Constatado defeito, o CONTRATANTE o comunicará por escrito em prazo razoável e permitirá a vistoria e a correção pela CONTRATADA, sob pena de perda da garantia quanto ao defeito não comunicado ou corrigido por terceiros.`
+] : [
+  `${n}.1. A CONTRATADA garante os serviços executados pelo prazo de 90 (noventa) dias, contados da conclusão de cada serviço, contra defeitos de execução.`,
+  `${n}.2. Peças, componentes e equipamentos fornecidos seguem a garantia dos respectivos fabricantes, cabendo à CONTRATADA prestar o auxílio necessário ao seu acionamento.`,
+  `${n}.3. Não estão cobertos pela garantia: danos decorrentes de mau uso, falta de manutenção adequada, intervenção de terceiros, desgaste natural, caso fortuito ou força maior, e materiais ou equipamentos fornecidos pelo CONTRATANTE.`,
+  `${n}.4. A garantia depende da regularidade dos pagamentos devidos pelo CONTRATANTE.`,
+  `${n}.5. Constatado defeito, o CONTRATANTE o comunicará por escrito em prazo razoável e permitirá a vistoria e a correção pela CONTRATADA, sob pena de perda da garantia quanto ao defeito não comunicado ou corrigido por terceiros.`
+]);
+
+/** Seguro; `liabilityReference` indica a cláusula de responsabilidade por danos. */
+const buildInsuranceClause = (title: string, n: number, liabilityReference: string) => buildClauseHtml(title, [
+  `${n}.1. Havendo exigência de apólice de seguro de responsabilidade civil ou de riscos de engenharia pelo CONTRATANTE, pelo condomínio ou por norma aplicável, a CONTRATADA a contratará, e o custo do prêmio será incluído no preço ou cobrado à parte, conforme previsto na proposta comercial ou ajustado por escrito entre as partes.`,
+  `${n}.2. Não havendo essa exigência, a CONTRATADA responde pelos danos comprovadamente causados por sua culpa, nos termos ${liabilityReference}.`
+]);
+
+/** ART/RRT; os dados do responsável técnico são preenchidos à mão no contrato impresso. */
+const buildTechnicalResponsibilityClause = (title: string, n: number) => buildClauseHtml(title, [
+  `${n}.1. Sempre que a legislação exigir, a CONTRATADA providenciará a Anotação de Responsabilidade Técnica (ART) ou o Registro de Responsabilidade Técnica (RRT), em nome de profissional habilitado, identificado a seguir:<span style="display:block; text-align:left; margin-top:3mm; white-space:nowrap;">Nome: <span style="display:inline-block; width:70mm; border-bottom:1px solid #64748b;">&nbsp;</span> &nbsp; CREA/CAU nº: <span style="display:inline-block; width:35mm; border-bottom:1px solid #64748b;">&nbsp;</span></span>`,
+  `${n}.2. O custo da ART ou RRT está incluído no preço contratado, salvo alteração de escopo que exija nova anotação.`,
+  `${n}.3. O CONTRATANTE fornecerá as informações e os documentos necessários à emissão da ART ou RRT.`
+]);
+
 /** Assinaturas das partes, com os dados dos representantes e duas testemunhas (preenchidos à mão). */
 const buildSignaturesHtml = (customer: any, company: CompanyProfile) => {
   const field = (label: string) =>
@@ -278,12 +306,7 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
         </div>
 
         <!-- CLÁUSULA 9 -->
-        <div style="margin-bottom: 3.5mm;">
-            <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 9ª – DA RESPONSABILIDADE TÉCNICA</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">9.1. Quando exigido pela natureza dos serviços, será providenciada ART ou RRT por profissional habilitado.</p>
-            </div>
-        </div>
+        ${buildTechnicalResponsibilityClause('CLÁUSULA 9ª – DA RESPONSABILIDADE TÉCNICA', 9)}
 
         <!-- CLÁUSULA 10 -->
         <div style="margin-bottom: 3.5mm;">
@@ -310,7 +333,10 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
               <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 13ª – DA MULTA E INADIMPLEMENTO</h4>
               <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">13.1. O atraso no pagamento implicará multa de 2% sobre o valor devido, juros de 1% ao mês e correção monetária pelo índice oficial vigente.</p>
             </div>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">13.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">13.2. Em caso de rescisão imotivada por parte do CONTRATANTE, será devida multa equivalente a 10% do valor restante do contrato.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">13.3. O atraso na conclusão dos serviços por culpa exclusiva da CONTRATADA, superior a 10 (dez) dias úteis além do prazo contratual, sujeitará a CONTRATADA a multa moratória de 0,2% (dois décimos por cento) ao dia sobre o valor do contrato, limitada a 5% (cinco por cento) desse valor.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">13.4. Não incidirá a multa do item anterior quando o atraso decorrer de falta de acesso ao local, condições climáticas adversas, atraso de pagamento ou de aprovação pelo CONTRATANTE, serviços adicionais, alteração de materiais ou acabamentos, condições preexistentes (Cláusula 11ª), suspensão por inadimplência (Cláusula 14ª), caso fortuito ou força maior.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">13.5. A multa do item 13.3 é o único encargo devido pela CONTRATADA em razão do atraso, e poderá ser compensada com valores a ela devidos.</p>
         </div>
 
         <!-- CLÁUSULA 14 -->
@@ -322,22 +348,29 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
           '15.2. A vistoria será realizada em até 10 (dez) dias úteis da comunicação de conclusão. Não realizada a vistoria nesse prazo por razão não imputável à CONTRATADA, a obra será considerada recebida provisoriamente.',
           '15.3. As pendências apontadas serão corrigidas pela CONTRATADA em prazo compatível com a sua natureza, ajustado entre as partes na própria relação de pendências.',
           '15.4. Corrigidas as pendências, será firmado o termo de recebimento definitivo da obra.',
-          '15.5. O recebimento da obra não afasta a responsabilidade da CONTRATADA por vícios ocultos, nos termos da legislação aplicável.'
+          '15.5. O recebimento da obra não afasta a responsabilidade da CONTRATADA por vícios ocultos, nos termos da legislação aplicável.',
+          '15.6. Caso a proposta comercial ou as condições de pagamento prevejam retenção de garantia, esta será de 5% (cinco por cento) do valor do contrato e será liberada em até 10 (dez) dias úteis após o recebimento definitivo da obra, podendo ser substituída, a critério da CONTRATADA, por garantia de 90 (noventa) dias sem retenção, nos termos da Cláusula 16ª.'
         ])}
 
         <!-- CLÁUSULA 16 -->
+        ${buildWarrantyClause('CLÁUSULA 16ª – DA GARANTIA', 16, 'work')}
+
+        <!-- CLÁUSULA 17 -->
+        ${buildInsuranceClause('CLÁUSULA 17ª – DO SEGURO', 17, 'da Cláusula 5ª, item 5.4')}
+
+        <!-- CLÁUSULA 18 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 16ª – DA RESCISÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">16.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 18ª – DA RESCISÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">18.1. O contrato poderá ser rescindido por descumprimento contratual mediante notificação escrita.</p>
             </div>
         </div>
 
-        <!-- CLÁUSULA 17 -->
+        <!-- CLÁUSULA 19 -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 17ª – DO FORO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">17.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA 19ª – DO FORO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">19.1. Fica eleito o foro da Comarca de <b>${escapeHtml(customer.city || 'Brasília')} - ${escapeHtml(customer.state || 'DF')}</b> para dirimir quaisquer controvérsias oriundas deste contrato.</p>
             </div>
         </div>
 
@@ -578,10 +611,19 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
         ${buildSuspensionClause('CLÁUSULA DÉCIMA QUARTA – DA SUSPENSÃO DOS SERVIÇOS POR INADIMPLÊNCIA', 14, 'na legislação aplicável')}
 
         <!-- CLÁUSULA DÉCIMA QUINTA -->
+        ${buildWarrantyClause('CLÁUSULA DÉCIMA QUINTA – DA GARANTIA', 15, 'maintenance')}
+
+        <!-- CLÁUSULA DÉCIMA SEXTA -->
+        ${buildInsuranceClause('CLÁUSULA DÉCIMA SEXTA – DO SEGURO', 16, 'da Cláusula Quarta, item 4.1.11')}
+
+        <!-- CLÁUSULA DÉCIMA SÉTIMA -->
+        ${buildTechnicalResponsibilityClause('CLÁUSULA DÉCIMA SÉTIMA – DA RESPONSABILIDADE TÉCNICA', 17)}
+
+        <!-- CLÁUSULA DÉCIMA OITAVA -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA QUINTA – DA RESCISÃO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">15.1. Sem prejuízo das demais hipóteses previstas em lei, constituem motivos para rescisão do presente contrato:</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA OITAVA – DA RESCISÃO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0 0 2mm 0;">18.1. Sem prejuízo das demais hipóteses previstas em lei, constituem motivos para rescisão do presente contrato:</p>
             </div>
             ${letteredList([
               'a) o descumprimento ou cumprimento irregular das cláusulas contratuais;',
@@ -591,21 +633,21 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
               'e) alteração societária ou modificação da finalidade ou estrutura da CONTRATADA que prejudique ou impossibilite a execução do objeto contratual;',
               'f) razões de interesse das partes devidamente formalizadas.'
             ])}
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">15.2. A rescisão poderá ocorrer:</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">18.2. A rescisão poderá ocorrer:</p>
             ${letteredList([
               'a) mediante ato unilateral e escrito do CONTRATANTE, quando houver descumprimento contratual grave imputável à CONTRATADA, observadas as garantias previstas neste instrumento e na legislação aplicável;',
               'b) por acordo entre as partes; ou',
               'c) por iniciativa de qualquer das partes, sem necessidade de apresentação de justa causa, mediante comunicação prévia por escrito com antecedência mínima de 30 (trinta) dias, sem prejuízo do pagamento dos serviços efetivamente prestados até a data do encerramento.'
             ])}
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">15.3. Na hipótese de rescisão decorrente de culpa comprovada da CONTRATADA, esta responderá pelos prejuízos diretamente decorrentes de sua conduta, desde que devidamente demonstrados.</p>
-            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">15.4. O CONTRATANTE poderá reter valores estritamente necessários à quitação de obrigações comprovadamente de responsabilidade da CONTRATADA, desde que exista fundamento contratual ou legal para a retenção.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 2mm 0;">18.3. Na hipótese de rescisão decorrente de culpa comprovada da CONTRATADA, esta responderá pelos prejuízos diretamente decorrentes de sua conduta, desde que devidamente demonstrados.</p>
+            <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:2mm 0 0 0;">18.4. O CONTRATANTE poderá reter valores estritamente necessários à quitação de obrigações comprovadamente de responsabilidade da CONTRATADA, desde que exista fundamento contratual ou legal para a retenção.</p>
         </div>
 
-        <!-- CLÁUSULA DÉCIMA SEXTA -->
+        <!-- CLÁUSULA DÉCIMA NONA -->
         <div style="margin-bottom: 3.5mm;">
             <div style="break-inside: avoid; page-break-inside: avoid;">
-              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA SEXTA – DO FORO</h4>
-              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">16.1. Para dirimir quaisquer dúvidas ou controvérsias decorrentes deste contrato, fica eleito o foro de Brasília – Distrito Federal, ressalvadas as hipóteses de competência legal obrigatória.</p>
+              <h4 style="font-size:15px; font-weight:900; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin:0 0 3mm 0; padding-top: 2mm; border-bottom: 2px solid #e2e8f0; padding-bottom: 2mm;">CLÁUSULA DÉCIMA NONA – DO FORO</h4>
+              <p style="font-size:14px; color:#475569; line-height:1.6; text-align:justify; margin:0;">19.1. Para dirimir quaisquer dúvidas ou controvérsias decorrentes deste contrato, fica eleito o foro de Brasília – Distrito Federal, ressalvadas as hipóteses de competência legal obrigatória.</p>
             </div>
         </div>
 
