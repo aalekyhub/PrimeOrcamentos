@@ -167,11 +167,11 @@ const buildInsuranceClause = (title: string, n: number, liabilityReference: stri
 const technicalResponsibleHtml = (company: CompanyProfile) => {
   const name = (company.technicalResponsibleName || '').trim();
   const registry = (company.technicalResponsibleRegistry || '').trim();
-  const blank = (width: number) => `<span style="display:inline-block; width:${width}mm; border-bottom:1px solid #64748b;">&nbsp;</span>`;
-  const value = (text: string, width: number) => text
-    ? `<b style="color:#0f172a;">${escapeHtml(text)}</b>`
-    : blank(width);
-  return `<span style="display:block; text-align:left; margin-top:3mm;">Nome: ${value(name, 70)} &nbsp; Registro profissional (CREA/CAU/CFT) nº: ${value(registry, 35)}</span>`;
+  // Cada dado em sua linha: preenchido em negrito, ou uma linha em branco até o fim da margem.
+  const row = (label: string, value: string) => `<span style="display:flex; align-items:flex-end; gap:2mm; margin-top:2.5mm; text-align:left;"><span style="white-space:nowrap;">${label}</span>${value
+    ? `<b style="color:#0f172a;">${escapeHtml(value)}</b>`
+    : '<span style="flex:1; height:5mm; border-bottom:1px solid #64748b;"></span>'}</span>`;
+  return `<span style="display:block; margin-top:1.5mm;">${row('Nome:', name)}${row('Registro profissional (CREA/CAU/CFT) nº:', registry)}</span>`;
 };
 
 /** ART/RRT/TRT; sem responsável cadastrado, os dados são preenchidos à mão no contrato impresso. */
@@ -183,31 +183,31 @@ const buildTechnicalResponsibilityClause = (title: string, n: number, company: C
 
 /** Assinaturas das partes, com os dados dos representantes e duas testemunhas (preenchidos à mão). */
 const buildSignaturesHtml = (customer: any, company: CompanyProfile) => {
+  const LINE = '#94a3b8';
+  // Rótulo à esquerda numa coluna fixa, para todas as linhas começarem no mesmo ponto.
   const field = (label: string) =>
-    `<p style="font-size:11px; color:#64748b; margin:3mm 0 0 0; display:flex; gap:2mm; align-items:flex-end;"><span>${label}</span><span style="flex:1; border-bottom:1px solid #cbd5e1;">&nbsp;</span></p>`;
+    `<div style="display:grid; grid-template-columns:34mm 1fr; column-gap:3mm; align-items:end; margin-top:6mm; font-size:11px; color:#64748b;"><span>${label}</span><span style="display:block; height:5mm; border-bottom:1px solid ${LINE};"></span></div>`;
+  // O espaço acima da linha é onde se assina.
+  const signatureLine = (content: string) =>
+    `<div style="padding-top:18mm;"><div style="border-top:1px solid ${LINE}; padding-top:3mm; text-align:center;">${content}</div>`;
+  const roleLabel = (text: string) =>
+    `<p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1.5mm 0;">${text}</p>`;
   const party = (role: string, name: string) => `
-                <div>
-                    <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                        <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 1mm 0;">${role}</p>
-                        <p style="font-size:14px; font-weight:700; text-transform:uppercase; color:#0f172a; margin:0;">${escapeHtml(name)}</p>
-                    </div>
+                ${signatureLine(`${roleLabel(role)}<p style="font-size:14px; font-weight:700; line-height:1.25; text-transform:uppercase; color:#0f172a; margin:0; min-height:11mm;">${escapeHtml(name)}</p>`)}
                     ${field('Representante legal:')}${field('CPF:')}${field('Cargo:')}
                 </div>`;
   const witness = (number: number) => `
-                <div>
-                    <div style="text-align:center; border-top: 1px solid #cbd5e1; padding-top: 3mm;">
-                        <p style="font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0;">TESTEMUNHA ${number}</p>
-                    </div>
+                ${signatureLine(roleLabel(`TESTEMUNHA ${number}`))}
                     ${field('Nome:')}${field('CPF:')}
                 </div>`;
 
   return `
-        <div style="margin: 22mm 0 14mm 0; page-break-inside: avoid; break-inside: avoid;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm;">
+        <div style="margin: 14mm 0 12mm 0; page-break-inside: avoid; break-inside: avoid;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; padding: 0 10mm;">
                 ${party('CONTRATADA', company.name)}
                 ${party('CONTRATANTE', customer.name)}
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; padding: 0 10mm; margin-top: 16mm;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16mm; padding: 0 10mm; margin-top: 6mm;">
                 ${witness(1)}
                 ${witness(2)}
             </div>
@@ -421,12 +421,13 @@ export const getContractHtml = (order: ServiceOrder, customer: any, company: Com
             </div>
         </div>
 
+        <div style="break-inside: avoid; page-break-inside: avoid;">
         <div style="margin-top: 10mm; font-size: 14px; color: #475569; line-height: 1.6;">
             <p>E por estarem justas e contratadas, assinam as partes o presente instrumento em duas vias de igual teor.</p>
             <p style="margin-top: 5mm;">${escapeHtml(customer.city || 'Brasília')}/${escapeHtml(customer.state || 'DF')}, ${new Date().getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())} de ${new Date().getFullYear()}.</p>
         </div>
-
         ${buildSignaturesHtml(customer, company)}
+        </div>
 
         ${buildProposalAnnexHtml(order, customer, company)}
       </div>
@@ -698,12 +699,13 @@ export const getMaintenanceContractHtml = (order: ServiceOrder, customer: any, c
             </div>
         </div>
 
+        <div style="break-inside: avoid; page-break-inside: avoid;">
         <div style="margin-top: 10mm; font-size: 14px; color: #475569; line-height: 1.6;">
             <p>E, por estarem justas e contratadas, as partes firmam o presente instrumento em 2 (duas) vias de igual teor e forma, para que produza todos os seus efeitos legais.</p>
             <p style="margin-top: 5mm;">Brasília – DF, ${new Date().getDate()} de ${new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())} de ${new Date().getFullYear()}.</p>
         </div>
-
         ${buildSignaturesHtml(customer, company)}
+        </div>
 
         ${buildProposalAnnexHtml(order, customer, company)}
       </div>
