@@ -1,29 +1,49 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { X, Printer, ZoomIn, ZoomOut, Maximize } from 'lucide-react';
+import { X, Printer, ZoomIn, ZoomOut, Maximize, FolderDown, Loader2 } from 'lucide-react';
 import { runOptimizePageBreaks } from '../services/budgetPdfService';
+import { isPdfFolderAvailable, buildPrintableDocument, savePdfToFolder } from '../services/pdfFolder';
+import { useNotify } from './ToastProvider';
 
 interface Props {
     onClose: () => void;
     title: string;
     htmlContent: string;
     filename?: string;
+    /** Mostra o botão que salva o PDF direto na pasta (quando o programa Prime Salvar PDF está rodando). */
+    saveToFolder?: boolean;
+    /** Salva o PDF na pasta sozinho, sem mostrar a prévia, e fecha (chama onClose) ao terminar. */
+    autoSave?: boolean;
 }
 
 const ReportPreview: React.FC<Props> = ({
     onClose,
     title,
     htmlContent,
-    filename = 'RELATORIO'
+    filename = 'RELATORIO',
+    saveToFolder = false,
+    autoSave = false
 }) => {
+    const { notify } = useNotify();
     const [zoom, setZoom] = React.useState(100);
+    const [folderReady, setFolderReady] = React.useState(false);
+    const [savingToFolder, setSavingToFolder] = React.useState(false);
     const previewRef = React.useRef<HTMLDivElement | null>(null);
+    const portalRef = React.useRef<HTMLDivElement | null>(null);
 
     React.useEffect(() => {
         if (previewRef.current) {
             runOptimizePageBreaks(previewRef.current);
         }
     }, [htmlContent]);
+
+    // O botão de salvar na pasta só aparece se o programa estiver rodando neste computador.
+    React.useEffect(() => {
+        if (!saveToFolder || autoSave) return;
+        let active = true;
+        isPdfFolderAvailable().then(ok => { if (active) setFolderReady(ok); });
+        return () => { active = false; };
+    }, [saveToFolder, autoSave]);
 
     const safeFileName = (name?: string) => {
         const base = (name || 'RELATORIO')
@@ -33,6 +53,33 @@ const ReportPreview: React.FC<Props> = ({
 
         return `${base || 'RELATORIO'}.pdf`;
     };
+
+    const saveToFolderNow = async (silentWhenUnavailable: boolean) => {
+        if (!portalRef.current) return false;
+        setSavingToFolder(true);
+        try {
+            if (silentWhenUnavailable && !(await isPdfFolderAvailable())) return false;
+            const name = safeFileName(filename).replace(/\.pdf$/i, '');
+            const result = await savePdfToFolder(name, buildPrintableDocument(portalRef.current, name));
+            if (result.ok) notify(`PDF salvo na pasta ${(result.pasta || '').split(/[\\/]/).pop()}.`);
+            else notify(`Não foi possível salvar o PDF na pasta: ${result.erro || 'erro desconhecido'}`, 'warning');
+            return result.ok;
+        } finally {
+            setSavingToFolder(false);
+        }
+    };
+
+    // Salvamento automático: espera imagens e ajuste de páginas, salva e fecha.
+    React.useEffect(() => {
+        if (!autoSave) return;
+        let active = true;
+        const timer = setTimeout(async () => {
+            await saveToFolderNow(true);
+            if (active) onClose();
+        }, 1500);
+        return () => { active = false; clearTimeout(timer); };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [autoSave]);
 
     const handlePrint = () => {
         try {
@@ -53,7 +100,11 @@ const ReportPreview: React.FC<Props> = ({
     const modalContent = (
         <div
             id="print-modal-portal"
-            className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+            ref={portalRef}
+            className={autoSave
+                ? 'fixed inset-0 z-[99999] flex items-center justify-center p-4 opacity-0 pointer-events-none'
+                : 'fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200'}
+            aria-hidden={autoSave || undefined}
         >
             <style>{`
                 /* =========================
@@ -460,6 +511,18 @@ const ReportPreview: React.FC<Props> = ({
                         </div>
 
                         <div className="flex items-center gap-3">
+                            {folderReady && (
+                                <button
+                                    onClick={() => saveToFolderNow(false)}
+                                    type="button"
+                                    disabled={savingToFolder}
+                                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-all font-bold shadow-md hover:shadow-lg active:scale-95"
+                                    title="Salva o PDF direto na pasta Orçamentos, sem abrir a janela de impressão"
+                                >
+                                    {savingToFolder ? <Loader2 size={18} className="animate-spin" /> : <FolderDown size={18} />}
+                                    {savingToFolder ? 'SALVANDO...' : 'SALVAR NA PASTA'}
+                                </button>
+                            )}
                             <button
                                 onClick={handlePrint}
                                 type="button"

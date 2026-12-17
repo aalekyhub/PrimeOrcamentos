@@ -108,6 +108,7 @@ const BudgetManager: React.FC<Props> = ({
   const [showImportModal, setShowImportModal] = useState(false);
   const [showPdfImport, setShowPdfImport] = useState(false);
   const [showClientPrices, setShowClientPrices] = useState(false);
+  const [autoSavePdf, setAutoSavePdf] = useState<ServiceOrder | null>(null);
   const [importSearch, setImportSearch] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedCatalogId, setSelectedCatalogId] = useState('');
@@ -466,6 +467,7 @@ const BudgetManager: React.FC<Props> = ({
       const result = await db.save('serviflow_orders', newList, data);
       if (result?.success) {
         notify('Orçamento salvo e sincronizado!');
+        setAutoSavePdf(data); // PDF na pasta Orçamentos (só se o programa Prime Salvar PDF estiver rodando)
       } else if ((result as any)?.error === 'quota_exceeded') {
         notify('ERRO DE ARMAZENAMENTO: limite excedido.', 'error');
       } else {
@@ -1071,8 +1073,23 @@ const BudgetManager: React.FC<Props> = ({
         </div>
       )}
 
+      {autoSavePdf && (
+        <ReportPreview
+          autoSave
+          title={`${autoSavePdf.id} - ${autoSavePdf.description}`}
+          htmlContent={generateBudgetReportHtml(
+            autoSavePdf,
+            company,
+            customers.find(c => c.id === autoSavePdf.customerId)?.document
+          )}
+          filename={`${autoSavePdf.customerName || 'CLIENTE'} - ${autoSavePdf.id} - ${autoSavePdf.description}`}
+          onClose={() => setAutoSavePdf(null)}
+        />
+      )}
+
       {previewBudget && (
         <ReportPreview
+          saveToFolder
           title={`${previewBudget.id} - ${previewBudget.description}`}
           htmlContent={generateBudgetReportHtml(
             previewBudget,
