@@ -184,9 +184,9 @@ const buildTechnicalResponsibilityClause = (title: string, n: number, company: C
 /** Assinaturas das partes, com os dados dos representantes e duas testemunhas (preenchidos à mão). */
 const buildSignaturesHtml = (customer: any, company: CompanyProfile) => {
   const LINE = '#94a3b8';
-  // Rótulo à esquerda numa coluna fixa, para todas as linhas começarem no mesmo ponto.
+  // A linha começa logo depois do rótulo e vai até o fim da coluna.
   const field = (label: string) =>
-    `<div style="display:grid; grid-template-columns:34mm 1fr; column-gap:3mm; align-items:end; margin-top:6mm; font-size:11px; color:#64748b;"><span>${label}</span><span style="display:block; height:5mm; border-bottom:1px solid ${LINE};"></span></div>`;
+    `<div style="display:flex; align-items:flex-end; gap:2mm; margin-top:6mm; font-size:11px; color:#64748b;"><span style="white-space:nowrap;">${label}</span><span style="flex:1; height:5mm; border-bottom:1px solid ${LINE};"></span></div>`;
   // O espaço acima da linha é onde se assina.
   const signatureLine = (content: string) =>
     `<div style="padding-top:18mm;"><div style="border-top:1px solid ${LINE}; padding-top:3mm; text-align:center;">${content}</div>`;
