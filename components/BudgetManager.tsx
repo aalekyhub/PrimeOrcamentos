@@ -34,7 +34,7 @@ import { getContractHtml, getMaintenanceContractHtml } from '../services/contrac
 import { roundMoney, toNumber } from '../services/formatUtils';
 import { buildPaymentText, refreshPaymentText, buildMeasurementText, parseMeasurementPlan, DEFAULT_MEASUREMENT_PLAN, MeasurementPlan } from '../services/paymentTerms';
 import { financeUtils } from '../services/financeUtils';
-import { buildPriceBook, findPrice, formatPriceDate } from '../services/clientPrices';
+import { buildPriceBook, findPrice, formatPriceDate, buildPriceUpdates, clientPriceId, normalizeDescription, ClientPrice, CLIENT_PRICES_KEY } from '../services/clientPrices';
 import { formatMoney } from '../services/formatUtils';
 // DocumentPreview and BudgetDocument are replaced by the unified system
 
@@ -108,6 +108,8 @@ const BudgetManager: React.FC<Props> = ({
   const [showImportModal, setShowImportModal] = useState(false);
   const [showPdfImport, setShowPdfImport] = useState(false);
   const [showClientPrices, setShowClientPrices] = useState(false);
+  const [clientPrices, setClientPrices] = useState<ClientPrice[]>(() => db.load(CLIENT_PRICES_KEY, []));
+  const [applyingPrices, setApplyingPrices] = useState(false);
   const [autoSavePdf, setAutoSavePdf] = useState<ServiceOrder | null>(null);
   const [importSearch, setImportSearch] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -222,10 +224,25 @@ const BudgetManager: React.FC<Props> = ({
     notify('Dados do planejamento importados com sucesso!');
   }, [prefilledData, onPrefilledDataConsumed, notify, resetForm]);
 
-  // Valores já cobrados deste cliente em orçamentos pendentes e aprovados (o orçamento aberto não conta).
+  // A tabela de preços dos clientes chega da nuvem na sincronização.
+  useEffect(() => {
+    const reload = () => setClientPrices(db.load(CLIENT_PRICES_KEY, []));
+    window.addEventListener('db-sync-complete', reload);
+    return () => window.removeEventListener('db-sync-complete', reload);
+  }, []);
+
+  // Tabela do cliente (editável) por cima dos valores já cobrados em orçamentos pendentes e aprovados
+  // (o orçamento aberto não conta no histórico).
   const priceBook = useMemo(
-    () => (selectedCustomerId ? buildPriceBook(orders, selectedCustomerId, editingBudgetId ? [editingBudgetId] : []) : null),
-    [orders, selectedCustomerId, editingBudgetId]
+    () => (selectedCustomerId ? buildPriceBook(orders, selectedCustomerId, editingBudgetId ? [editingBudgetId] : [], clientPrices) : null),
+    [orders, selectedCustomerId, editingBudgetId, clientPrices]
+  );
+
+  // Orçamentos pendentes do cliente com preço diferente da tabela. O que está aberto no formulário
+  // fica de fora: seus itens são atualizados na própria tela, para não sobrescrever ao salvar.
+  const priceUpdates = useMemo(
+    () => (selectedCustomerId ? buildPriceUpdates(orders, selectedCustomerId, clientPrices, editingBudgetId ? [editingBudgetId] : []) : []),
+    [orders, selectedCustomerId, clientPrices, editingBudgetId]
   );
 
   const subtotal = useMemo(() => {
@@ -573,6 +590,90 @@ const BudgetManager: React.FC<Props> = ({
     }
   }, [orders, setOrders, notify]);
 
+  // Grava o preço na tabela do cliente. O orçamento que está aberto na tela já muda na hora;
+  // os outros pendentes aparecem no aviso da janela para o administrador confirmar a atualização.
+  const handleSaveClientPrice = useCallback(async (item: { key: string; description: string; unit: string }, price: number) => {
+    if (!isAdmin) {
+      notify('Somente administradores podem alterar a tabela de preços do cliente.', 'error');
+      return;
+    }
+    if (!selectedCustomerId) return;
+
+    const row: ClientPrice = {
+      id: clientPriceId(selectedCustomerId, item.key),
+      customer_id: selectedCustomerId,
+      item_key: item.key,
+      description: item.description,
+      unit: item.unit || 'un',
+      price,
+      updated_at: new Date().toISOString()
+    };
+    const next = [...clientPrices.filter(r => r.id !== row.id), row];
+    setClientPrices(next);
+
+    const openOrder = editingBudgetId ? orders.find(o => o.id === editingBudgetId) : null;
+    if (!openOrder || openOrder.status === OrderStatus.PENDING) {
+      setItems(prev => prev.map(i =>
+        normalizeDescription(i.description) === item.key && roundMoney(i.unitPrice) !== price ? { ...i, unitPrice: price } : i
+      ));
+    }
+
+    const result = await db.save(CLIENT_PRICES_KEY, next, row);
+    if (result?.success) notify('Preço salvo na tabela do cliente.');
+    else notify(`Preço salvo só neste computador. Erro de sync: ${(result as any)?.error || 'desconhecido'}`, 'warning');
+  }, [isAdmin, selectedCustomerId, clientPrices, editingBudgetId, orders, notify]);
+
+  const handleRemoveClientPrice = useCallback(async (key: string) => {
+    if (!isAdmin || !selectedCustomerId) return;
+    if (!(await confirm({
+      title: 'Tirar da tabela',
+      message: 'Este serviço sai da tabela do cliente e volta a valer o último valor cobrado. Os orçamentos continuam como estão.',
+      confirmLabel: 'Tirar da tabela',
+      danger: false
+    }))) return;
+
+    const id = clientPriceId(selectedCustomerId, key);
+    setClientPrices(prev => prev.filter(r => r.id !== id));
+    const result = await db.remove(CLIENT_PRICES_KEY, id);
+    if (result?.success) notify('Serviço removido da tabela do cliente.');
+    else notify('Removido neste computador, mas houve falha na sincronização.', 'warning');
+  }, [isAdmin, selectedCustomerId, confirm, notify]);
+
+  // Aplica a tabela do cliente nos orçamentos pendentes (aprovados nunca mudam), depois de confirmar.
+  const handleApplyPriceUpdates = useCallback(async () => {
+    if (!isAdmin) {
+      notify('Somente administradores podem atualizar orçamentos.', 'error');
+      return;
+    }
+    if (priceUpdates.length === 0 || applyingPrices) return;
+
+    const lines = priceUpdates
+      .map(u => `${u.order.id}: R$ ${formatMoney(u.totalBefore)} → R$ ${formatMoney(u.totalAfter)}`)
+      .join('\n');
+    const ok = await confirm({
+      title: 'Atualizar orçamentos',
+      message: `Os preços da tabela do cliente serão aplicados em ${priceUpdates.length} ${priceUpdates.length === 1 ? 'orçamento pendente' : 'orçamentos pendentes'}, com os totais recalculados:\n\n${lines}\n\nOrçamentos aprovados não mudam.`,
+      confirmLabel: 'Atualizar',
+      danger: false
+    });
+    if (!ok) return;
+
+    const byId = new Map(priceUpdates.map(u => [u.order.id, u.updated] as const));
+    const newList = orders.map(o => byId.get(o.id) || o);
+    setOrders(newList);
+
+    setApplyingPrices(true);
+    try {
+      const result = await db.save('serviflow_orders', newList, Array.from(byId.values()));
+      if (result?.success) notify(`${byId.size} ${byId.size === 1 ? 'orçamento atualizado' : 'orçamentos atualizados'} e sincronizado${byId.size === 1 ? '' : 's'}.`);
+      else notify('Atualizado neste computador, mas houve falha na sincronização.', 'warning');
+    } catch (err) {
+      notify(`Falha ao atualizar os orçamentos: ${(err as any)?.message || 'erro desconhecido'}.`, 'error');
+    } finally {
+      setApplyingPrices(false);
+    }
+  }, [isAdmin, priceUpdates, applyingPrices, orders, setOrders, confirm, notify]);
+
   const handleDeleteBudget = useCallback(async (budget: ServiceOrder) => {
     if (!isAdmin) {
       notify("Somente administradores podem excluir orçamentos.", "error");
@@ -879,9 +980,9 @@ const BudgetManager: React.FC<Props> = ({
                                   disabled={editingBudgetId !== null && !isAdmin}
                                   onClick={() => updateItem(item.id, 'unitPrice', known.item.last.price)}
                                   className="mt-0.5 block w-full text-[10px] leading-tight font-medium text-amber-600 hover:underline"
-                                  title={`${known.exact ? 'Último valor' : `Item parecido (${known.item.description})`} neste cliente: R$ ${formatMoney(known.item.last.price)} em ${formatPriceDate(known.item.last.date)} (${known.item.last.orderId}). Clique para usar.`}
+                                  title={`${known.exact ? (known.item.table ? 'Valor da tabela' : 'Último valor') : `Item parecido (${known.item.description})`} neste cliente: R$ ${formatMoney(known.item.last.price)} em ${formatPriceDate(known.item.last.date)} (${known.item.last.orderId}). Clique para usar.`}
                                 >
-                                  {known.exact ? 'último' : 'parecido'}: {formatMoney(known.item.last.price)}
+                                  {known.exact ? (known.item.table ? 'tabela' : 'último') : 'parecido'}: {formatMoney(known.item.last.price)}
                                 </button>
                               );
                             })()}
@@ -980,6 +1081,12 @@ const BudgetManager: React.FC<Props> = ({
           customerName={customers.find(c => c.id === selectedCustomerId)?.name || ''}
           priceBook={priceBook}
           canAdd={editingBudgetId === null || isAdmin}
+          canEdit={isAdmin}
+          updates={priceUpdates}
+          applying={applyingPrices}
+          onSavePrice={handleSaveClientPrice}
+          onRemovePrice={handleRemoveClientPrice}
+          onApplyUpdates={handleApplyPriceUpdates}
           onClose={() => setShowClientPrices(false)}
           onAdd={entry => {
             setItems(prev => [...prev, {

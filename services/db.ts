@@ -69,6 +69,7 @@ const CLOUD_TABLES = [
   'serviflow_financial_accounts',
   'serviflow_financial_categories',
   'serviflow_account_entries',
+  'client_prices',
 ] as const;
 
 const REALTIME_TABLES = [
@@ -736,6 +737,7 @@ export const db = {
       'serviflow_financial_accounts',
       'serviflow_financial_categories',
       'serviflow_account_entries',
+      'serviflow_client_prices',
     ];
 
     let totalItems = 0;
