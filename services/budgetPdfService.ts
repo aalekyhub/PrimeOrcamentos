@@ -254,8 +254,11 @@ export const generateBudgetReportHtml = (
 };
 
 export const runOptimizePageBreaks = (container: HTMLElement) => {
-  const root = container.querySelector('.print-description-content');
-  if (!root) return;
+  // No download em lote o documento tem vários orçamentos: ajusta cada um.
+  Array.from(container.querySelectorAll('.print-description-content')).forEach(optimizeDescriptionBreaks);
+};
+
+const optimizeDescriptionBreaks = (root: Element) => {
 
   const content = root.querySelector('div:last-child');
   if (!content) return;

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Plus, Search, CheckCircle, Copy, Printer, FileDown, Trash2, ScrollText, Wrench } from 'lucide-react';
+import { Plus, Search, CheckCircle, Copy, Printer, FileDown, Trash2, ScrollText, Wrench, Download, Loader2 } from 'lucide-react';
 import { ServiceOrder, OrderStatus } from '../../types';
 
 interface BudgetListProps {
@@ -13,6 +13,9 @@ interface BudgetListProps {
     onGenerateMaintenanceContract: (budget: ServiceOrder) => void;
     onBill: (budget: ServiceOrder) => void;
     onDelete: (budget: ServiceOrder) => void;
+    onDownload: (budgets: ServiceOrder[]) => void;
+    /** Texto do andamento enquanto os PDFs são salvos; vazio quando não há download em curso. */
+    downloadProgress?: string;
     isAdmin?: boolean;
 }
 
@@ -38,6 +41,8 @@ const BudgetList: React.FC<BudgetListProps> = ({
     onGenerateMaintenanceContract,
     onBill,
     onDelete,
+    onDownload,
+    downloadProgress = '',
     isAdmin = true
 }) => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -64,6 +69,26 @@ const BudgetList: React.FC<BudgetListProps> = ({
             return matchesStatus && (o.customerName.toLowerCase().includes(term) || o.id.includes(searchTerm));
         });
     }, [orders, searchTerm, statusFilter]);
+
+    // Seleção para baixar vários PDFs de uma vez. Continua marcada ao trocar o filtro ou a busca.
+    const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+    const selected = useMemo(() => orders.filter(o => selectedIds.has(o.id)), [orders, selectedIds]);
+    const allVisibleSelected = budgets.length > 0 && budgets.every(b => selectedIds.has(b.id));
+
+    const toggleOne = (id: string) => setSelectedIds(prev => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+    });
+
+    const toggleAllVisible = () => setSelectedIds(prev => {
+        const next = new Set(prev);
+        budgets.forEach(b => { if (allVisibleSelected) next.delete(b.id); else next.add(b.id); });
+        return next;
+    });
+
+    const checkboxClass = 'w-4 h-4 rounded accent-blue-600 cursor-pointer align-middle';
 
     const filterTabs: { id: StatusFilter; label: string }[] = [
         { id: 'ALL', label: 'Todos' },
@@ -156,11 +181,48 @@ const BudgetList: React.FC<BudgetListProps> = ({
                 )}
             </div>
 
+            {(selected.length > 0 || downloadProgress) && (
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/40 rounded-2xl px-5 py-3">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-300">
+                        {downloadProgress || `${selected.length} ${selected.length === 1 ? 'orçamento selecionado' : 'orçamentos selecionados'}`}
+                    </p>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setSelectedIds(new Set())}
+                            className="px-4 py-2 rounded-xl text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-colors"
+                        >
+                            Limpar seleção
+                        </button>
+                        <button
+                            type="button"
+                            disabled={!!downloadProgress || selected.length === 0}
+                            onClick={() => onDownload(selected)}
+                            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-[11px] font-black uppercase tracking-widest flex items-center gap-2 transition-all"
+                        >
+                            {downloadProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                            Baixar PDF
+                        </button>
+                    </div>
+                </div>
+            )}
+
             <div className="md:hidden space-y-3">
+                {budgets.length > 0 && (
+                    <label className="flex items-center gap-2 px-4 text-[11px] font-bold uppercase text-slate-400">
+                        <input type="checkbox" className={checkboxClass} checked={allVisibleSelected} onChange={toggleAllVisible} />
+                        Selecionar todos
+                    </label>
+                )}
                 {budgets.map(budget => (
                     <div key={budget.id} onClick={() => onEdit(budget)} className="bg-white dark:bg-slate-900/50 rounded-2xl border dark:border-slate-800 shadow-sm p-4 space-y-3 cursor-pointer active:bg-blue-50/60 dark:active:bg-slate-800/50">
                         <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-mono font-black text-blue-600">{budget.id}</span>
+                            <span className="flex items-center gap-3">
+                                <label onClick={e => e.stopPropagation()} className="p-1 -m-1">
+                                    <input type="checkbox" className={checkboxClass} checked={selectedIds.has(budget.id)} onChange={() => toggleOne(budget.id)} aria-label={`Selecionar ${budget.id}`} />
+                                </label>
+                                <span className="text-[11px] font-mono font-black text-blue-600">{budget.id}</span>
+                            </span>
                             {budget.status === OrderStatus.APPROVED ? (
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full uppercase text-[11px] font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
                                     <CheckCircle className="w-3.5 h-3.5" /> Aprovado
@@ -194,6 +256,9 @@ const BudgetList: React.FC<BudgetListProps> = ({
                 <table className="w-full text-left">
                     <thead className="bg-slate-50 dark:bg-slate-800/50 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 border-b dark:border-slate-800">
                         <tr>
+                            <th className="pl-5 pr-0 py-3 w-8">
+                                <input type="checkbox" className={checkboxClass} checked={allVisibleSelected} onChange={toggleAllVisible} title="Selecionar todos" aria-label="Selecionar todos" />
+                            </th>
                             <th className="px-5 py-3 font-semibold">ORC</th>
                             <th className="px-5 py-3 font-semibold">STATUS</th>
                             <th className="px-5 py-3 font-semibold">CLIENTE</th>
@@ -205,6 +270,9 @@ const BudgetList: React.FC<BudgetListProps> = ({
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {budgets.map(budget => (
                             <tr key={budget.id} onClick={() => onEdit(budget)} className="hover:bg-blue-50/60 dark:hover:bg-slate-800/50 group transition-all cursor-pointer">
+                                <td className="pl-5 pr-0 py-1.5 w-8 cursor-default" onClick={e => e.stopPropagation()}>
+                                    <input type="checkbox" className={checkboxClass} checked={selectedIds.has(budget.id)} onChange={() => toggleOne(budget.id)} aria-label={`Selecionar ${budget.id}`} />
+                                </td>
                                 <td className="px-5 py-1.5 text-[11px] font-mono font-semibold text-blue-600 whitespace-nowrap">{budget.id}</td>
                                 <td className="px-5 py-1.5 whitespace-nowrap">
                                     <span className="inline-flex items-center gap-1.5 text-[11px] uppercase text-slate-500 dark:text-slate-400">
@@ -224,7 +292,7 @@ const BudgetList: React.FC<BudgetListProps> = ({
                         ))}
                         {budgets.length === 0 && (
                             <tr>
-                                <td colSpan={6} className="px-8 py-10 text-center text-slate-400 font-bold uppercase tracking-widest text-xs">
+                                <td colSpan={7} className="px-8 py-10 text-center text-slate-400 font-bold uppercase tracking-widest text-xs">
                                     Nenhum orçamento encontrado
                                 </td>
                             </tr>

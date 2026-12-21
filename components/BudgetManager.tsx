@@ -25,6 +25,7 @@ import BudgetList from './budget/BudgetList';
 import BudgetDescriptionEditor from './budget/BudgetDescriptionEditor';
 import BudgetSummarySidebar from './budget/BudgetSummarySidebar';
 import ReportPreview from './ReportPreview';
+import { isPdfFolderAvailable } from '../services/pdfFolder';
 import BillingModal from './budget/BillingModal';
 import ImportPdfModal, { PdfImportResult } from './budget/ImportPdfModal';
 import ClientPricesModal from './budget/ClientPricesModal';
@@ -111,6 +112,9 @@ const BudgetManager: React.FC<Props> = ({
   const [clientPrices, setClientPrices] = useState<ClientPrice[]>(() => db.load(CLIENT_PRICES_KEY, []));
   const [applyingPrices, setApplyingPrices] = useState(false);
   const [autoSavePdf, setAutoSavePdf] = useState<ServiceOrder | null>(null);
+  // Download de vários orçamentos: um por vez na pasta, ou todos num documento só.
+  const [batch, setBatch] = useState<{ list: ServiceOrder[]; index: number; saved: number; errors: string[] } | null>(null);
+  const [combinedBudgets, setCombinedBudgets] = useState<ServiceOrder[] | null>(null);
   const [importSearch, setImportSearch] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedCatalogId, setSelectedCatalogId] = useState('');
@@ -697,6 +701,36 @@ const BudgetManager: React.FC<Props> = ({
     setShowForm(true);
   }, [resetForm]);
 
+  const budgetHtml = useCallback(
+    (budget: ServiceOrder) => generateBudgetReportHtml(budget, company, customers.find(c => c.id === budget.customerId)?.document),
+    [company, customers]
+  );
+  const budgetFileName = (budget: ServiceOrder) => `${budget.customerName || 'CLIENTE'} - ${budget.id} - ${budget.description}`;
+
+  // Com o programa Prime Salvar PDF, grava um arquivo por orçamento na pasta. Sem ele (outro
+  // computador, celular), abre um documento único para salvar pela janela de impressão.
+  const handleDownloadBudgets = useCallback(async (list: ServiceOrder[]) => {
+    if (list.length === 0) return;
+    if (await isPdfFolderAvailable()) setBatch({ list, index: 0, saved: 0, errors: [] });
+    else setCombinedBudgets(list);
+  }, []);
+
+  useEffect(() => {
+    if (!batch || batch.index < batch.list.length) return;
+    if (batch.errors.length === 0) notify(`${batch.saved} ${batch.saved === 1 ? 'PDF salvo' : 'PDFs salvos'} na pasta Orçamentos.`);
+    else notify(`${batch.saved} de ${batch.list.length} PDFs salvos. Falharam: ${batch.errors.join('; ')}`, 'warning');
+    setBatch(null);
+  }, [batch, notify]);
+
+  const combinedHtml = useMemo(
+    () => (combinedBudgets || [])
+      .map((budget, index) => (index === 0 ? budgetHtml(budget) : `<div class="force-page-break lote-item">${budgetHtml(budget)}</div>`))
+      .join('') + '<style>@media screen { .lote-item { margin-top: 30px; } }</style>',
+    [combinedBudgets, budgetHtml]
+  );
+
+  const batchBudget = batch && batch.index < batch.list.length ? batch.list[batch.index] : null;
+
   const handleGenerateContract = (budget: ServiceOrder) => {
     setPreviewContract(budget);
   };
@@ -709,6 +743,8 @@ const BudgetManager: React.FC<Props> = ({
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {!showForm && (
         <BudgetList
+          onDownload={handleDownloadBudgets}
+          downloadProgress={batchBudget ? `Salvando PDF ${batch!.index + 1} de ${batch!.list.length}...` : ''}
           orders={budgets}
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
@@ -1179,6 +1215,29 @@ const BudgetManager: React.FC<Props> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {batchBudget && (
+        <ReportPreview
+          key={batchBudget.id}
+          autoSave
+          title={`${batchBudget.id} - ${batchBudget.description}`}
+          htmlContent={budgetHtml(batchBudget)}
+          filename={budgetFileName(batchBudget)}
+          onResult={ok => setBatch(prev => prev && (ok
+            ? { ...prev, saved: prev.saved + 1 }
+            : { ...prev, errors: [...prev.errors, batchBudget.id] }))}
+          onClose={() => setBatch(prev => prev && { ...prev, index: prev.index + 1 })}
+        />
+      )}
+
+      {combinedBudgets && (
+        <ReportPreview
+          title={`${combinedBudgets.length} ${combinedBudgets.length === 1 ? 'orçamento' : 'orçamentos'} em um documento`}
+          htmlContent={combinedHtml}
+          filename={`Orçamentos - ${new Set(combinedBudgets.map(b => b.customerId)).size === 1 ? combinedBudgets[0].customerName : 'vários clientes'} (${combinedBudgets.length})`}
+          onClose={() => setCombinedBudgets(null)}
+        />
       )}
 
       {autoSavePdf && (

@@ -14,6 +14,8 @@ interface Props {
     saveToFolder?: boolean;
     /** Salva o PDF na pasta sozinho, sem mostrar a prévia, e fecha (chama onClose) ao terminar. */
     autoSave?: boolean;
+    /** Usado no download em lote: recebe o resultado no lugar do aviso na tela. */
+    onResult?: (ok: boolean, error?: string) => void;
 }
 
 const ReportPreview: React.FC<Props> = ({
@@ -22,7 +24,8 @@ const ReportPreview: React.FC<Props> = ({
     htmlContent,
     filename = 'RELATORIO',
     saveToFolder = false,
-    autoSave = false
+    autoSave = false,
+    onResult
 }) => {
     const { notify } = useNotify();
     const [zoom, setZoom] = React.useState(100);
@@ -58,10 +61,14 @@ const ReportPreview: React.FC<Props> = ({
         if (!portalRef.current) return false;
         setSavingToFolder(true);
         try {
-            if (silentWhenUnavailable && !(await isPdfFolderAvailable())) return false;
+            if (silentWhenUnavailable && !(await isPdfFolderAvailable())) {
+                onResult?.(false, 'o programa de salvar PDF não respondeu');
+                return false;
+            }
             const name = safeFileName(filename).replace(/\.pdf$/i, '');
             const result = await savePdfToFolder(name, buildPrintableDocument(portalRef.current, name));
-            if (result.ok) notify(`PDF salvo na pasta ${(result.pasta || '').split(/[\\/]/).pop()}.`);
+            if (onResult) onResult(result.ok, result.erro);
+            else if (result.ok) notify(`PDF salvo na pasta ${(result.pasta || '').split(/[\\/]/).pop()}.`);
             else notify(`Não foi possível salvar o PDF na pasta: ${result.erro || 'erro desconhecido'}`, 'warning');
             return result.ok;
         } finally {
