@@ -138,6 +138,20 @@ const applyTombstonesToCache = () => {
   });
 };
 
+// Na nuvem o número do orçamento é único; uma segunda cópia com o mesmo número é sobra
+// local. Fica a primeira: depois da sincronização ela é a versão da nuvem.
+const removeDuplicateOrders = (key: string, data: any) => {
+  if (key !== 'serviflow_orders' || !Array.isArray(data)) return data;
+
+  const seen = new Set<string>();
+  return data.filter((item: any) => {
+    if (!item?.id) return true;
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+};
+
 const getDB = () => {
   if (!_dbPromise) {
     _dbPromise = openDB(DB_NAME, DB_VERSION, {
@@ -174,7 +188,7 @@ const persistArrayKey = async (key: string) => {
 };
 
 const setCacheValue = async (key: string, data: any) => {
-  const sanitized = filterDeletedItems(data);
+  const sanitized = removeDuplicateOrders(key, filterDeletedItems(data));
 
   if (isEqual(_cache[key], sanitized)) {
     return false;
@@ -393,6 +407,8 @@ const initCache = async () => {
   }
 
   applyTombstonesToCache();
+  _cache['serviflow_orders'] = removeDuplicateOrders('serviflow_orders', _cache['serviflow_orders']);
+  if (_cache['serviflow_orders'] === undefined) delete _cache['serviflow_orders'];
 
   for (const key of Object.keys(_cache)) {
     await persistKeyLocally(key, _cache[key]);
@@ -464,8 +480,19 @@ export const db = {
   },
 
   generateId(prefix: string) {
-    const random = Math.floor(1000 + Math.random() * 9000);
-    return `${prefix}-${random}`;
+    // Um número repetido gravaria por cima do registro antigo, e o de um excluído faria o
+    // novo sumir: sorteia de novo. Se os de 4 dígitos estiverem quase esgotados, usa 5.
+    const isTaken = (id: string) =>
+      _tombstones.has(id) ||
+      Object.values(_cache).some((list) => Array.isArray(list) && list.some((item: any) => item?.id === id));
+
+    let id = '';
+    let tries = 0;
+    do {
+      const range = tries++ < 50 ? 9000 : 99000;
+      id = `${prefix}-${Math.floor(1000 + Math.random() * range)}`;
+    } while (isTaken(id));
+    return id;
   },
 
   async save(key: string, data: any, singleItem?: any, skipCloud: boolean = false) {
@@ -617,8 +644,9 @@ export const db = {
             }
           });
 
-          results[response.table] = mergedList;
-          await setCacheValue(storageKey, mergedList);
+          const finalList = removeDuplicateOrders(storageKey, mergedList);
+          results[response.table] = finalList;
+          await setCacheValue(storageKey, finalList);
         }
         notifySyncComplete();
       } finally {
